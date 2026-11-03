@@ -457,7 +457,6 @@
   <block id="6fc0cd97e3282b970c695d7dbeebf3f2" category="list-text">vSphere 7.0u3 oder höher, mit virtueller Hardwareversion 19 oder höher</block>
   <block id="fea0f702d4271201382c08e403cebafd" category="admonition">Der Konsolenagent reserviert den UID- und GID-Bereich von 19000 bis 19200. Dieser Bereich ist fest und kann nicht geändert werden. Wenn auf Ihrem Host Drittanbietersoftware UIDs oder GIDs innerhalb dieses Bereichs verwendet, schlägt die Installation des Agenten fehl. NetApp empfiehlt die Verwendung eines Hosts ohne Drittanbietersoftware, um Konflikte zu vermeiden.</block>
   <block id="e19ab56fe7d068f23f59ec27ff41af1f" category="paragraph">NetApp Console lokale Bereitstellung verwendet einen festen Adressraum für die Kommunikation zwischen den Diensten. Die IP-Bereiche 10.42.0.0/16 und 10.43.0.0/16 werden für das interne Netzwerk verwendet. Vor der Bereitstellung der Console lokalen Bereitstellung ist sicherzustellen, dass diese IP-Bereiche nicht anderen VM-Instanzen, DHCP-Bereichen, DNS-Einträgen oder Load Balancer VIP-Pools in den für die Console lokale Bereitstellung verfügbaren VLANs zugewiesen sind.</block>
-  <block id="7f8d694395341d127a68a60f906b9eb5" category="paragraph">Im Knowledge Base Artikel „Agent IP conflict with existing network“ finden sich Anweisungen zum Ändern der IP-Adresse der Schnittstellen des Agenten.</block>
   <block id="1b21b0d71706897b69f108572c444d40" category="list-text">Hypervisor</block>
   <block id="06cfdcafd69514150ade31a714fa78db" category="list-text">Ein Bare Metal oder gehosteter Hypervisor, der für den Betrieb eines unterstützten Betriebssystems zertifiziert ist, ist erforderlich.</block>
   <block id="96c5b00de0b07499da2e803348fefa3a" category="list-text">[[podman-versions]]Betriebssystem- und Containeranforderungen</block>
@@ -3419,7 +3418,6 @@
   <block id="69c0257b1ba8a3ba7687d4f7a9883d7f" category="list-text">E-Mail- und Webhook-Benachrichtigungskanäle können so konfiguriert werden, dass Warnmeldungen die richtigen Teams erreichen, wenn sich die Speicherbedingungen ändern. Webhooks lassen sich in die bestehenden Überwachungs- und Incident-Management-Tools integrieren.</block>
   <block id="00c24ecc0e9a6f1c6a5202f40e8c96c1" category="paragraph">Die lokale Bereitstellung über die Konsole unterstützt On-Premises ONTAP Cluster sowie NetApp Backup and Recovery. Sie integriert sich in Active Directory für föderierte Authentifizierung und unterstützt Multi-Faktor-Authentifizierung für lokale Benutzer.</block>
   <block id="be6ca74d1ea996c7c4fe59d3f22d39a4" category="paragraph">Die lokale Bereitstellung über die Konsole eignet sich am besten für Organisationen mit großen On-Premises ONTAP Umgebungen, die eine richtlinienbasierte Bereitstellung, automatisierte Compliance-Prüfungen und vollständige Datenhoheit benötigen.</block>
-  <block id="70b86d6aa7fb00fd1d760b33b8607159" category="inline-link-macro">Informationen zur lokalen Bereitstellung der NetApp Console^.</block>
   <block id="0161e3d40bdbea6ca6998c8c60165b33" category="section-title">Funktionsvergleich</block>
   <block id="21021ea0e52be8e9c599f4dff41e5be0" category="cell">Funktion</block>
   <block id="23dad8eedc041cc12dbd56726f7f5a94" category="cell">Ja (erfordert Console agent)</block>
@@ -3455,7 +3453,6 @@
   <block id="5d888c34f4251b9bdd3ba8412b69ff87" category="cell">Marketplace-Abonnements und Bring-Your-Own-License</block>
   <block id="c7eca4d9dd171fc4b4a21c3425a47aa6" category="cell">Bring-your-own-License</block>
   <block id="5ceffe99385ecce35b5a538a16ca57cb" category="paragraph"><block ref="dc7c11e9da585b9fa1e35ca44da95ccc" category="inline-link-rx"></block>.</block>
-  <block id="f64bf1d04df251b82d06554b478f9ae4" category="paragraph"><block ref="f64bf1d04df251b82d06554b478f9ae4" category="inline-link-macro-rx"></block></block>
   <block id="955bb7127a670884e7aac906d810238a" category="sidebar">API-Referenz für die lokale Console-Bereitstellung</block>
   <block id="7886cf4f03a683503e8235a0eef59e73" category="list-text">*Anthropic* für die Claude-Modelle von Anthropic.</block>
   <block id="dc666edc3ed6edcb6babcae67d26fcd2" category="list-text">Die lokale Bereitstellungssoftware für die Konsole kann von der <block ref="5574d9b8352359225831a51c7e6c17ee" category="inline-link-macro-rx"></block> heruntergeladen werden.</block>
@@ -3744,4 +3741,8 @@
   <block id="73d0a6de3953116536b1666d0db7c78a" category="list-text">Ein Modell aus der Liste auswählen.</block>
   <block id="f646c307a4396cd41f6593ce84be57d7" category="list-text">Die Konfiguration kann überprüft und anschließend *Speichern* ausgewählt werden.</block>
   <block id="26033ba1ab8ce1319bdb0de963d1cdcc" category="paragraph">Vor dem Speichern der Konfiguration sollten der Anbietertyp, die Endpunkt-URL, der API-Schlüssel und das ausgewählte Modell überprüft werden.</block>
+  <block id="81d1e7a3b14de10c56b06058647a18fc" category="inline-link-macro">Informationen zum Ändern der IP-Adresse der Schnittstellen der VM.</block>
+  <block id="91e8c43ac47611ef9752c24803152f9b" category="paragraph"><block ref="91e8c43ac47611ef9752c24803152f9b" category="inline-link-macro-rx"></block></block>
+  <block id="52ae244e9f2a39b24f6e7062c06f1548" category="inline-link-macro">Informationen zum lokalen NetApp Console Deployment.</block>
+  <block id="a8f4a115cb2472a4344e18b6a59c28a7" category="paragraph"><block ref="a8f4a115cb2472a4344e18b6a59c28a7" category="inline-link-macro-rx"></block></block>
 </blocks>
