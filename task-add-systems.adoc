@@ -91,9 +91,17 @@ Die Installation eines gültigen Zertifikats auf einem StorageGRID System, das S
 
 Wenn Sie ohne Zertifikat fortfahren, wird im rechten Bereich eine Warnung angezeigt. Die Schaltfläche *Enter system* wird nicht angezeigt, solange das System den Status Pending hat, und ist nicht verfügbar, wenn das System den Status Degraded hat.
 
-Benutzer mit der Rolle „Super admin“, „Organization admin“ oder „Storage admin“ können Grid Manager über Console local deployment öffnen. .Schritte . Auf der Seite *Systems* erfolgt die Auswahl des StorageGRID Systems, anschließend die Auswahl von *Enter system* im rechten Bereich. . In Grid Manager ist ein gültiges Zertifikat zu installieren. Anweisungen dazu sind unter https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["Ein benutzerdefiniertes Managementoberfläche-Zertifikat hinzufügen"^]zu finden.
+Benutzer mit der Rolle „Super admin“, „Organization admin“ oder „Storage admin“ können Grid Manager über Console local deployment öffnen.
 
-+ *Configuration* und dann *Certificates* auswählen . *Go back* auswählen, um zur lokalen Console Deployment zurückzukehren . Im rechten Bereich in der Warnung den Link *update the certificate* auswählen oder das Menü (⋮) öffnen und *Update certificate* auswählen. Anschließend *Update* auswählen.
+.Schritte
+. Auf der Seite *Systems* erfolgt die Auswahl des StorageGRID Systems, anschließend die Auswahl von *Enter system* im rechten Bereich.
+. In Grid Manager ist ein gültiges Zertifikat zu installieren. Anweisungen dazu sind unter https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["Ein benutzerdefiniertes Managementoberfläche-Zertifikat hinzufügen"^]zu finden.
++
+Die Auswahl von *Configuration* und anschließend *Certificates* ist erforderlich.
+
+. *Go back* auswählen, um zur lokalen Console Deployment zurückzukehren
+. Im rechten Bereich in der Warnung den Link *update the certificate* auswählen oder das Menü (⋮) öffnen und *Update certificate* auswählen. Anschließend *Update* auswählen.
+
 
 
 
