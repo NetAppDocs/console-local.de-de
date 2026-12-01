@@ -16,6 +16,8 @@ summary: Nach der Registrierung für die lokale Bereitstellung der NetApp Consol
 [role="lead"]
 Sie können sich bei der lokalen NetApp Console-Bereitstellung anmelden, nachdem Ihr Organisationsadministrator Sie zu Ihrem Benutzerkonto für die lokale Console-Bereitstellung eingeladen hat. Für die Anmeldung wird die mit Ihrem Login verknüpfte E-Mail-Adresse verwendet.
 
+Wenn Sie der erste Benutzer sind, der sich bei einem neuen Deployment anmeldet, erhalten Sie automatisch die Rollen *Organization admin* und *Console operations admin* und keine weiteren. link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time["Was der erste Benutzer tun kann"].
+
 Wenn Sie sich anmelden, aber keine Ressourcen sehen, wenden Sie sich an Ihren Organisationsadministrator. link:task-user-settings.html#contact-admin["Wenden Sie sich an Ihren Organisationsadministrator"].
 
 .Schritte

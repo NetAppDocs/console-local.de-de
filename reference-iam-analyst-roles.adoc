@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-iam-analyst-roles.html 
-keywords: operations support analyst, analyst roles, read-only access, monitoring access, alert access, audit access, identity and access management, access roles, rbac, netapp console local 
-summary: Sie können Benutzern die Rolle des Operational Support Analyst zuweisen, um ihnen Zugriff auf Warnmeldungen und Überwachung zu ermöglichen. Benutzer mit dieser Rolle können auch Supportfälle eröffnen. 
+keywords: operational awareness, incident investigation, alert response, audit readiness, support efficiency, risk monitoring, Operations support analyst, alert monitoring, notification monitoring, audit activity, storage system visibility, role permissions, application roles 
+summary: Die Rolle des Operations Support Analysten ermöglicht Mitgliedern den Zugriff, um Warnmeldungen, Benachrichtigungen und Audit-Aktivitäten im lokalen NetApp Console Deployment zu überwachen. 
 ---
-= Zugriffsrolle für den Operational Support Analyst in der lokalen NetApp Console-Bereitstellung
+= Rolle als Operations Support Analyst für das lokale Deployment von NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,12 +14,17 @@ summary: Sie können Benutzern die Rolle des Operational Support Analyst zuweise
 
 
 [role="lead"]
-In der lokalen Bereitstellung von NetApp Console kann die Rolle des Operational support analyst Benutzern zugewiesen werden, um ihnen Zugriff auf Warnmeldungen und Überwachung zu ermöglichen.
+Die Rolle „Operations support analyst“ im lokalen Deployment von NetApp Console ermöglicht Mitgliedern den Zugriff, den sie benötigen, um Warnmeldungen, Benachrichtigungen und Audit-Aktivitäten zu überwachen.
+
+link:concept-iam-choose-roles.html#application-role-examples["Informationen zur Auswahl von Rollen für Storage-Management und -Überwachung"].
 
 
 
-[[operational-support-analyst]]
-== Analyst für operative Unterstützung
+[[operations-support-analyst-permissions]]
+[[operations-support-analyst]]
+== Berechtigungen für Analysten im Bereich Betriebssupport
+
+Die Berechtigungen der Operations-Support-Analysten zeigen, welche Aufgaben Mitglieder ausführen dürfen, die Warnmeldungen, Benachrichtigungen und Audit-Aktivitäten überwachen.
 
 [cols="1,2"]
 |===
@@ -32,5 +37,5 @@ In der lokalen Bereitstellung von NetApp Console kann die Rolle des Operational 
 | Die Seite „Audit“ und die Benachrichtigungen werden angezeigt | Ja 
 
 
-| Benachrichtigungen anzeigen, herunterladen und konfigurieren | Ja 
+| Warnmeldungen anzeigen und herunterladen sowie Regeln für Warnmeldungsbenachrichtigungen konfigurieren | Ja 
 |===

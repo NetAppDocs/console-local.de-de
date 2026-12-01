@@ -1,0 +1,37 @@
+---
+sidebar: sidebar 
+permalink: task-autosupport-enable.html 
+keywords: AutoSupport, storage system health, system logs, alerts, support messages, message schedule, ASUP, netapp console local deployment 
+summary: Konfiguration von AutoSupport im lokalen NetApp Console Deployment zum Senden von Storage-System-Protokollen und Warnmeldungen an den NetApp Support sowie Änderung des Nachrichtenzeitplans. 
+---
+= Konfiguration von AutoSupport
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Die Konfiguration von AutoSupport im lokalen NetApp Console Deployment ermöglicht das automatische Senden von Storage-System-Protokollen und Warnmeldungen an den NetApp Support für proaktive Überwachung und Problembehebung.
+
+Sie können bei Bedarf auch manuell AutoSupport Nachrichten senden. link:task-get-help.html["Informationen zum manuellen Senden von Protokolldateien, um sie mit dem NetApp Support zu teilen"].
+
+
+NOTE: Das lokale Deployment von Console aktiviert AutoSupport automatisch. Mit dieser Aufgabe können Sie die Konfiguration überprüfen oder ändern, wann Nachrichten gesendet werden.
+
+.Erforderliche Rollen
+Superadmin oder Console Operations-Administrator. link:reference-iam-console-operations-roles.html["Informationen zu Rollen für Console-Vorgänge"].
+
+.Bevor Sie beginnen
+* Es muss möglich sein, dass die lokale Deployment VM von Console  `https://support.netapp.com/put/AsupPut` über HTTPS (TCP 443) erreichen kann. link:reference-ports-on-prem.html#required-outbound-url-for-autosupport["Informationen zur erforderlichen ausgehenden URL für AutoSupport"].
+
+
+.Schritte
+. Unter *Administration > Console* ist die Seite „Systemkonfigurationen“ verfügbar.
+. Mit *Bearbeiten* auf der Kachel *AutoSupport Meldungen* öffnet sich die Konfigurationsseite für AutoSupport.
+. Die AutoSupport Einstellungen werden überprüft.
+. Zum Ändern der Einstellungen können Sie das Kästchen für die Aktivierung von AutoSupport Nachrichten oder den Tag und die Uhrzeit für deren Versand aktualisieren.
+. Mit *Speichern* speichern Sie die AutoSupport Konfiguration.
+

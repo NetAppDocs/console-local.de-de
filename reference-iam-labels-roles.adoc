@@ -1,0 +1,70 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-labels-roles.html 
+keywords: label governance, consistent metadata, storage organization, policy compliance, controlled label use, delegated labeling, Label admin, Label user, label catalog, labeling rules, label application, role assignment scope, application roles 
+summary: Die Rollen Label-Administrator und Label-Benutzer trennen die Label Governance vom Anwenden genehmigter Labels auf Storage-Ressourcen im lokalen Deployment von NetApp Console. 
+---
+= Label-Rollen für NetApp Console lokales Deployment
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Labelrollen in der lokalen Deployment-Steuerung von NetApp Console legen fest, wer die Label-Governance managt und wer genehmigte Labels auf Storage-Ressourcen anwendet.
+
+link:concept-iam-choose-roles.html#application-role-examples["Informationen zur Auswahl von Rollen für Storage-Management und -Überwachung"].
+
+
+
+[[label-role-responsibilities]]
+== Verantwortlichkeiten der Rolle „Label“
+
+* [[label-admin]]*Label admin*: Besitzt den Labelkatalog und die Labelregeln. Kann Labels und Labelregeln erstellen und managen sowie Labels auf Storage-Ressourcen anwenden. Nur auf Unternehmen Level zugewiesen.
+* [[label-user]]*Label-Benutzer*: Für den täglichen Betrieb konzipiert. Kann vorhandene Labels auf Storage-Ressourcen anwenden, aber keine Labels oder Labeling-Regeln erstellen. Eine Zuweisung ist auf Unternehmen-, Ordner- oder Storage-Umgebung-Level möglich, um festzulegen, welche Storage mit Labels versehen werden kann.
+
+
+
+
+[[label-role-permissions]]
+== Berechtigungen für die Rolle Label
+
+Ein Vergleich der Berechtigungen von Label admin und Label user zeigt, wer den Label-Katalog und die Regeln managt und wer genehmigte Labels auf Storage-Ressourcen anwendet.
+
+[cols="40,20a,20a"]
+|===
+| Funktion und Aktion | Label-Administrator | Benutzerbezeichnung 
+
+
+3+| *Etikettenkatalog* 
+
+
+| Label erstellen, bearbeiten oder löschen  a| 
+Ja
+ a| 
+Nein
+
+
+
+3+| *Beschriftungsregeln* 
+
+
+| Eine Kennzeichnungsregel erstellen, bearbeiten, löschen, aktivieren oder deaktivieren  a| 
+Ja
+ a| 
+Nein
+
+
+
+3+| *Labels anwenden* 
+
+
+| Eine vorhandene Bezeichnung während der Systemerkennung, bei der Provisionierung oder aus dem Inventar anwenden  a| 
+Ja
+ a| 
+Ja
+
+|===

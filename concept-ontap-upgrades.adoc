@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: concept-ontap-upgrades.html 
+keywords: ontap upgrade, fleet upgrade, upgrade orchestration, CVE, vulnerability, upgrade readiness, ontap version, netapp console local 
+summary: Nachverfolgung der ONTAP Versions-Compliance, der Exposition gegenüber Sicherheitslücken sowie der Upgrade-Bereitschaft und des Fortschritts in Ihrer gesamten Storage-Umgebung im lokalen Deployment von NetApp Console. 
+---
+= Informationen zu ONTAP Upgrades im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Console lokale Deployment bietet Ihnen eine einheitliche Sicht auf ONTAP Versions Compliance, die Gefährdung durch Schwachstellen und die Upgrade-Bereitschaft in Ihrer gesamten Storage-Umgebung, sodass Sie ONTAP Upgrades planen und verfolgen können, ohne Sicherheitswarnungen manuell mit einer Tabelle der Systeme abgleichen zu müssen.
+
+
+NOTE: Diese Dokumentation zu ONTAP Upgrades im NetApp Console local deployment wird als Technologievorschau bereitgestellt. Mit diesem Vorschauangebot behält sich NetApp das Recht vor, Angebotsdetails, Inhalte und den Zeitplan vor General Availability zu ändern.
+
+Ohne einen Gesamtüberblick über die gesamte Storage-Umgebung bedeutet die Identifizierung der Systeme, die einer bestimmten Schwachstelle ausgesetzt sind, dass Sicherheitshinweise für jedes System einzeln anhand der aktuellen Version überprüft werden müssen. Es gibt keine konsolidierte Übersicht darüber, welche Systeme für ein Upgrade bereit sind oder was ein erfolgreiches Upgrade verhindern könnte.
+
+Mit ONTAP Upgrades im lokalen Deployment von Console können Sie Folgendes tun:
+
+* Übersicht über die ONTAP Versionsverteilung und die Upgrade-Bereitschaft aller Systeme in Ihrer Storage-Umgebung.
+* Identifizierung der Systeme, die bekannten Sicherheitslücken (CVEs) ausgesetzt sind, sowie der Anzahl betroffener Systeme oder Storage-Umgebungen.
+* Vor dem Upgrade sollte für jedes System die Upgrade-Bereitschaft geprüft und etwaige Blocker behoben werden.
+* Den Status laufender Upgrades und die Upgrade-Historie können Sie nachverfolgen.
+
+
+
+NOTE: Upgrades für StorageGRID und E-Series Systeme werden nicht unterstützt. Diese Seite behandelt nur ONTAP Upgrades.
+
+
+
+[[upgrades-dashboard]]
+== Dashboard für Upgrades
+
+Das Upgrades Dashboard bietet Ihnen eine Übersicht für die tägliche Triage über den Upgrade-Status Ihrer Storage-Umgebung. Über die Bereichsauswahl können Sie das gesamte Unternehmen anzeigen oder nach einer bestimmten Storage-Umgebung filtern.
+
+Das Dashboard zeigt Folgendes an:
+
+* *Bereitschaft*: Wie viele Systeme für ein Upgrade bereit sind und wie viele blockiert sind.
+* *Schwachstellen*: Anzahl der offenen CVEs, die Ihre Storage-Umgebung betreffen, und Anzahl der Systeme mit kritischen Schwachstellen.
+* *Laufende Upgrades*: Wie viele Upgrades derzeit ausgeführt werden und wie viele pausiert sind.
+* Eine Zusammenfassung pro Storage-Umgebung mit der Bereitschaftsquote für Upgrades, der Anzahl kritischer Schwachstellen und der Anzahl laufender Upgrades für jede Storage-Umgebung.
+* Eine Übersicht über Schwachstellen in der gesamten Storage-Umgebung, einschließlich der Anzahl offener CVEs, betroffener Storage-Umgebungen und Systeme sowie einer Aufschlüsselung nach Schweregrad (Kritisch, Hoch, Mittel, Niedrig).
+* ONTAP Versionsverteilung und Hardwareverteilung innerhalb Ihrer Storage-Umgebung.
+
+
+
+
+[[ontap-upgrades-page]]
+== Seite für ONTAP Upgrades
+
+Auf der ONTAP Upgrade-Seite können Sie die Upgrade-Bereitschaft prüfen, laufende Upgrades überwachen und den Upgrade-Verlauf einsehen. Sie enthält drei Registerkarten:
+
+* *Bereitschaft*: Listet jedes System mit seiner aktuellen und angestrebten ONTAP Version, bekannten Sicherheitslücken und der Upgrade-Bereitschaft (Bereit oder Blockiert) auf. Ein System ist blockiert, bis alle Bereitschaftsprobleme behoben sind.
+* *Aktualisierung läuft*: Listet die aktuell aktualisierten Systeme auf, einschließlich der aktuellen Phase (z. B. Herunterladen des Aktualisierungsabbilds oder Installation von ONTAP), etwaiger aufgetretener Probleme und der verstrichenen Zeit.
+* *Upgrade-Verlauf*: Listet abgeschlossene und fehlgeschlagene Upgrades auf, einschließlich des Ergebnisses und etwaiger aufgetretener Probleme.
+
+
+.Verwandte Informationen
+* link:task-ontap-upgrades-monitor.html["Überwachung der ONTAP Upgrade-Bereitschaft und des Status"]
+* link:reference-ontap-upgrade-status.html["Informationen zu ONTAP Upgrade-Statuswerten"]
+

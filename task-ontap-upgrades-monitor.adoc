@@ -1,0 +1,147 @@
+---
+sidebar: sidebar 
+permalink: task-ontap-upgrades-monitor.html 
+keywords: ontap upgrade, fleet upgrade, upgrade readiness, upgrade status, upgrade history, vulnerabilities, cve, netapp console local 
+summary: ONTAP Versions-Compliance, Gefährdung durch Sicherheitslücken, Upgrade-Bereitschaft und Upgrade-Fortschritt in Ihrer gesamten Storage-Umgebung im lokalen NetApp Console Deployment. 
+---
+= Überwachung der ONTAP Upgrade-Bereitschaft und des Status im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Überwachung der ONTAP Versions Compliance, der Gefährdung durch Sicherheitslücken sowie der Upgrade-Bereitschaft und des Fortschritts in Ihrer gesamten Storage-Umgebung im lokalen NetApp Console Deployment.
+
+
+NOTE: Diese Dokumentation zu ONTAP Upgrades im NetApp Console local deployment wird als Technologievorschau bereitgestellt. Mit diesem Vorschauangebot behält sich NetApp das Recht vor, Angebotsdetails, Inhalte und den Zeitplan vor General Availability zu ändern.
+
+
+
+[[view-the-upgrades-dashboard]]
+== Dashboard für Upgrades
+
+Das Dashboard „Upgrades“ bietet eine tägliche Triage-Ansicht des Upgrade-Status Ihrer Storage-Umgebung.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. Die Auswahl erfolgt über *Upgrades > Dashboard*.
+. Im Bereichsauswahlmenü *Storage-Umgebung* steht *Alle Storage-Umgebungen* oder eine bestimmte Storage-Umgebung zur Auswahl.
+. Die Karten *Bereitschaft*, *Schwachstellen* und *Laufende Upgrades* enthalten eine Übersicht über Systeme, die für ein Upgrade bereit sind, blockierte Systeme, offene CVEs sowie laufende oder pausierte Upgrades.
+. Die Zusammenfassungskarten pro Storage-Umgebung zeigen für jede Storage-Umgebung das Verhältnis der für ein Upgrade bereiten Systeme, die Anzahl kritischer Schwachstellen und die Anzahl laufender Upgrades.
+. Im Abschnitt *Schwachstellen* gibt es eine Storage-umgebungsweite Übersicht über offene CVEs, betroffene Storage-Umgebungen und Systeme sowie eine Aufschlüsselung nach Schweregrad.
+. Die ONTAP Versionsverteilungs- und Hardwareverteilungsdiagramme zeigen, wie Versionen und Hardwaremodelle in Ihrer Storage-Umgebung verteilt sind.
+
+
+
+
+[[review-upgrade-readiness]]
+== Überprüfung der Upgrade-Bereitschaft
+
+Auf der Registerkarte „Bereitschaft“ können Sie sehen, welche Systeme für ein Upgrade bereit sind und welche blockiert sind.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. Die Auswahl erfolgt über *Upgrades > ONTAP Inventory*.
+. Im Bereichsauswahlmenü *Storage-Umgebung* steht *Alle Storage-Umgebungen* oder eine bestimmte Storage-Umgebung zur Auswahl.
+. Anschließend erfolgt die Auswahl der Registerkarte *Readiness*.
+. Unter *Ansicht nach* zeigt die Option *Systeme* die Bereitschaft pro System an, und *CVE-ID* zeigt jedes offene CVE mit dem zugehörigen Sicherheitshinweis, dem Schweregrad, den Versionen, in denen es behoben ist, sowie der Anzahl der betroffenen Systeme und Knoten an. Beim Erweitern eines CVE werden die betroffenen Systeme und eine Zielversion angezeigt, gefiltert auf die Versionen, die dieses CVE beheben.
+. Für jedes System ist eine Prüfung der Spalten *Schwachstellen*, *Aktuelle Version* und *Zielversion* erforderlich.
+. Die Spalte *Upgrade-Bereitschaft* zeigt den Bereitschaftsstatus an. Ein System wird als *Bereit* angezeigt, wenn keine offenen Bereitschaftsprobleme bestehen, oder als *Blockiert*, wenn Probleme behoben werden müssen, bevor es in ein Upgrade einbezogen werden kann.
++
+
+NOTE: Ein gesperrtes System kann erst dann für ein Upgrade ausgewählt werden, wenn die Probleme mit der Systembereitschaft behoben sind.
+
+
+
+
+
+[[review-a-systems-upgrade-details]]
+== Details zu einem System-Upgrade überprüfen
+
+Über einen Systemnamen in der Tabelle „Bereitschaft“ lassen sich die Upgrade-Bereitschaft, Schwachstellen und die Upgrade-Historie detaillierter prüfen.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. Die Auswahl erfolgt über *Upgrades > ONTAP Inventory*.
+. Anschließend erfolgt die Auswahl der Registerkarte *Readiness*.
+. Den Namen des Systems auswählen, das Sie überprüfen möchten.
+. Zusammenfassung der *aktuellen Version*, der *Upgrade-Bereitschaft*, der *Schwachstellen* und des *letzten Upgrades* für das System.
+. Weitere Details finden sich auf der Registerkarte *Upgrade-Bereitschaft*, *Schwachstellen* oder *Upgrade-Verlauf*.
+. Optional können Sie *Vorabprüfung ausführen* auswählen, um die Upgrade-Bereitschaft des Systems zu überprüfen, ohne ein Upgrade zu planen.
+
+
+
+
+[[upgrade-a-single-system]]
+== Upgrade eines einzelnen Systems
+
+Ein einzelnes System lässt sich direkt über die Registerkarte „Bereitschaft“ aktualisieren.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. Die Auswahl erfolgt über *Upgrades > ONTAP Inventory*.
+. Anschließend erfolgt die Auswahl der Registerkarte *Readiness*.
+. Für das System, das aktualisiert werden soll, erfolgt die Auswahl der gewünschten *Zielversion*. Die empfohlene Version ist standardmäßig ausgewählt.
++
+
+TIP: Mit *Vorteile anzeigen* lassen sich die Zielversionsoptionen detaillierter vergleichen. Das Bedienfeld zeigt eine Zusammenfassung der Highlights jeder Version sowie eine Registerkarte *Auswirkungen auf Sicherheitslücken*, die anzeigt, welche Risiken durch die jeweilige Version behoben werden, plus eine Schaltfläche *Upgrade planen*, sodass sich direkt im selben Bedienfeld eine Version auswählen und die Planung starten lässt.
+
+. Das Kontrollkästchen für das System auswählen.
+. Die Option *Plan upgrade* ist auszuwählen.
+. Das lokale Console Deployment führt eine Vorabprüfung für die ausgewählte Zielversion durch und öffnet ein Fenster mit den Ergebnissen.
++
+** Wenn keine Probleme gefunden werden, kann *Upgrade* ausgewählt werden.
+** Wenn Warnungen gefunden werden, sollten jede Warnung sowie die betroffenen Knoten und der Auswirkungsbereich überprüft werden. Anschließend kann zum Fortfahren *Upgrade mit Warnungen* oder zum Abbrechen und zum vorherigen Beheben der Warnungen *Schließen* ausgewählt werden.
++
+
+NOTE: Gesperrte Systeme können überhaupt nicht für ein Upgrade ausgewählt werden, sodass bei der Vorabprüfung in diesem Schritt nur Warnungen, nicht aber Blocker angezeigt werden. Ein System wird erst auswählbar, wenn seine Blocker behoben sind. <<review-upgrade-readiness,Mehr erfahren>>.
+
+
+
+. Auf der Seite *Image hochladen* kann optional der Standard-*Upgrade-Name* bearbeitet werden.
+. Unter *ONTAP images* ist die URL eines selbst gehosteten Images für die Zielversion des Systems anzugeben. Falls für die Image-Quelle eine Authentifizierung erforderlich ist, ist *Image source authentication* zu aktivieren, und die Anmeldeinformationen sind anzugeben.
+. *Weiter* auswählen.
+
+
+Der Fortschritt des Upgrades lässt sich auf der Registerkarte *Upgrade läuft* verfolgen <<monitor-upgrades-in-progress,Informationen zur Überwachung laufender Aktualisierungen>>.
+
+
+
+[[monitor-upgrades-in-progress]]
+== Überwachung laufender Upgrades
+
+Auf der Registerkarte „Upgrade in progress“ wird der Status von Upgrades angezeigt, die derzeit ausgeführt werden oder pausiert sind.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. Die Auswahl erfolgt über *Upgrades > ONTAP Inventory*.
+. Anschließend erfolgt die Auswahl der Registerkarte *Upgrade in progress*.
+. Unter *Gruppieren nach* ist mit *Systeme* der Fortschritt pro System und mit *Upgrade name* der nach Upgrade-Plan gruppierte Fortschritt zu sehen.
+. In der Spalte *Status* wird die aktuelle Phase jedes Systems angezeigt, z. B. das Herunterladen des Upgrade-Images oder die Installation von ONTAP. Bei einem pausierten Upgrade wird angezeigt, in welcher Phase es angehalten wurde, z. B. bei Vorprüfungen oder Nachprüfungen.
+. Wenn in der Spalte *Probleme* eine Warnung oder ein Fehler angezeigt wird, lassen sich die Details über *Anzeigen* prüfen.
+
+
+
+
+[[review-upgrade-history]]
+== Upgrade-Verlauf überprüfen
+
+Auf der Registerkarte „Upgrade history“ können Sie die Ergebnisse abgeschlossener und fehlgeschlagener Upgrades prüfen.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. Die Auswahl erfolgt über *Upgrades > ONTAP Inventory*.
+. Anschließend erfolgt die Auswahl der Registerkarte *Upgrade-Verlauf*.
+. In der Spalte *Status* ist das Upgrade-Ergebnis jedes Systems aufgeführt.
+. Wenn in der Spalte *Probleme* ein Fehler angezeigt wird, finden Sie weitere Informationen in der Meldung oder unter *Anzeigen*.
+. In den Problemdetails kann *Vorabprüfung ausführen* ausgewählt werden, um die Bereitschaft erneut zu überprüfen, oder *Mit Warnungen fortfahren*, um das Upgrade trotz verbleibender Warnungen fortzusetzen.
+
+
+.Verwandte Informationen
+* link:concept-ontap-upgrades.html["Informationen zu ONTAP Upgrades"]
+* link:reference-ontap-upgrade-status.html["Informationen zu ONTAP Upgrade-Statuswerten"]
+

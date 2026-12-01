@@ -14,7 +14,7 @@ summary: Informationen zur Verwendung von Ordnern und Speicherflotten zur Organi
 
 
 [role="lead"]
-In der lokalen NetApp Console-Bereitstellung werden Ordner und Speicherflotten verwendet, um NetApp Ressourcen zu organisieren und den Zugriff entsprechend der Unternehmensstruktur zu steuern, etwa nach Standort, Abteilung oder Workload-Typ.
+Im lokalen Deployment von NetApp Console dienen Ordner und Storage-Umgebungen dazu, Ihre NetApp Ressourcen zu organisieren und den Zugriff nach Standort, Abteilung oder Workload-Typ zu steuern.
 
 Diese Seite dient Hierarchiestrategien und Flottendesignmustern. Ein vollständiges IAM-Modell mit Mitgliedern, Rollen und Ressourcenumfang befindet sich link:concept-identity-and-access-management.html["Informationen zur Identitäts- und Zugriffsverwaltung in der lokalen NetApp Console-Bereitstellung"].
 
@@ -28,7 +28,7 @@ NOTE: Sie benötigen die Rolle „Organisationsadministrator“, „Ordneradmini
 [[organizational-components]]
 == Organisationskomponenten
 
-Die organisatorischen Komponenten (Organisation, Ordner und Flotten) bilden eine Hierarchie, die festlegt, wie Ressourcen gruppiert und wie der Zugriff delegiert wird.
+Das Unternehmen, die Ordner und die Storage-Umgebungen bilden eine Hierarchie, die festlegt, wie Ressourcen gruppiert und wie Zugriffsrechte delegiert werden.
 
 Organisation:: Eine Organisation bildet die oberste Ebene der NetApp Console lokalen Bereitstellungshierarchie und repräsentiert typischerweise Ihr Unternehmen. Ihre Organisation besteht aus Ordnern, Flotten, Mitgliedern, Rollen und Ressourcen. Ressourcen sind Flotten zugeordnet, und Mitgliedern werden Rollen auf Organisations-, Ordner- oder Flottenebene zugewiesen.
 Ordner:: Ordner gruppieren zusammengehörige Fahrzeugflotten, um sie nach Standort, Niederlassung oder Geschäftsbereich zu organisieren. Speichersysteme können nicht direkt mit Ordnern verknüpft werden, aber die Zuweisung einer Rolle auf Ordnerebene gibt einem Mitglied Zugriff auf alle Flotten in diesem Ordner.
@@ -64,38 +64,11 @@ link:task-iam-manage-resources.html["Informationen dazu, wie Ressourcen Flotten 
 [[members-and-roles]]
 == Mitglieder und Rollen
 
-Mitglieder sind die Benutzer und Dienstkonten in Ihrer Organisation. Rollen definieren, welche Aktionen sie auf welcher Hierarchieebene (Organisation, Ordner oder Flotte) ausführen können.
+Mitglieder sind die Benutzer, Verbundgruppen und Dienstkonten in Ihrem Unternehmen. Sie müssen jedes Mitglied explizit hinzufügen und ihm mindestens eine Rolle zuweisen, bevor dieses Mitglied auf das lokale Console Deployment zugreifen kann. Sie weisen Rollen auf Unternehmen-, Ordner- oder Storage-Umgebung Level zu, und die Bereiche unterhalb dieses Levels übernehmen sie, sodass die Gestaltung Ihrer Ordner und Ihrer Storage-Umgebung bestimmt, wie weitreichend die einzelnen Zuweisungen gelten.
 
-Mitglieder:: Die Mitglieder Ihrer Organisation sind Benutzerkonten oder Dienstkonten. Ein Dienstkonto wird typischerweise von einer Anwendung verwendet, um bestimmte Aufgaben ohne menschliches Eingreifen auszuführen.
-+
---
-Benutzer mit der Rolle „Organisation Admin“ können neue Mitglieder zu Ihrer Organisation hinzufügen. Alle Benutzer (einschließlich Dienstkonten und Active Directory Benutzer) müssen explizit hinzugefügt und mit mindestens einer Rolle versehen werden, um auf die lokale Console Bereitstellung zugreifen zu können.
+* link:concept-iam-rbac.html["Informationen zur rollenbasierten Zugriffssteuerung in der lokalen NetApp Console-Bereitstellung"].
+* link:task-iam-manage-members-permissions.html["Informationen zum Hinzufügen von Mitgliedern zu Ihrer Organisation"].
 
---
-
-
-link:task-iam-manage-members-permissions.html["Informationen zum Hinzufügen von Mitgliedern zu Ihrer Organisation"].
-
-Zugriffsrollen:: Die lokale Bereitstellung der Konsole bietet Zugriffsrollen, die den Mitgliedern Ihrer Organisation zugewiesen werden können.
-+
---
-Wenn Sie einem Mitglied eine Rolle zuweisen, kann diese Rolle für die gesamte Organisation, einen bestimmten Ordner oder eine bestimmte Flotte vergeben werden. Die ausgewählte Rolle gewährt einem Mitglied Berechtigungen für die Ressourcen im ausgewählten Teil der Hierarchie.
-
-Die lokale Bereitstellung der NetApp Console bietet granulare Rollen, die dem Prinzip der minimalen Berechtigungen folgen, was bedeutet, dass die Zugriffsrollen so gestaltet sind, dass Mitglieder nur Zugriff auf das erhalten, was sie benötigen.
-
-Benutzer können im Zuge der Erweiterung ihrer Aufgaben mehrere Rollen übernehmen.
-
---
-
-
-
-
-[[role-inheritance]]
-=== Rollenvererbung
-
-Wenn Sie eine Rolle auf Organisations- oder Ordnerebene zuweisen, erben die darunter liegenden Ordner, Flotten und Ressourcen diese Rolle, sodass Ihre Ordner- und Flottenstruktur bestimmt, wie weitreichend die jeweilige Zuweisung gilt.
-
-link:concept-iam-rbac.html#role-inheritance["Informationen zur Rollenvererbung in der lokalen Bereitstellung der NetApp Console"].
 
 
 
@@ -133,7 +106,7 @@ Für große Organisationen mit regionalen Niederlassungen und spezialisierten Te
 *Beispiel: XYZ Corporation (multinationales Unternehmen)*
 
 * *Struktur*: Organisation > Regionale Ordner (Nordamerika, Europa, Asien-Pazifik) > Flotten pro Region
-* *Plattformrollen*:
+* *Administrationsrollen*:
 +
 ** 1 Organisation Admin: Globale Aufsicht und Richtlinienmanagement
 ** 3 Ordner- oder Flottenadministratoren: Regionale Kontrolle (einer pro Region)
@@ -152,24 +125,18 @@ Für große Organisationen mit regionalen Niederlassungen und spezialisierten Te
 
 
 
-[[departmental-specialization-strategy]]
-=== Strategie der Fachbereichsspezialisierung
+[[departmental-hierarchy-strategy]]
+=== Strategie der Abteilungshierarchie
 
-Für Organisationen mit spezialisierten Teams, die einen bestimmten Zugriff benötigen, bieten sich gezielte Rollenzuweisungen auf der Grundlage funktionaler Verantwortlichkeiten an.
+Ordner für Abteilungen sind sinnvoll, wenn spezialisierte Teams unterschiedliche Storage-Umgebungen und Ressourcen managen.
 
-*Beispiel: TechCorp (mittelgroßes Technologieunternehmen)*
+*Beispiel: Ein Technologieunternehmen mit separaten IT-, Sicherheits- und Entwicklungsteams*
 
-* *Struktur*: Organisation > Abteilungsordner (IT, Sicherheit, Entwicklung) > flottenspezifische Ressourcen
-* *Spezialisierte Rollen*:
-+
-** Sicherheitsteam: Administrator für Ransomware-Resilienz und Klassifizierungs-Viewer-Rollen
-** Backup-Team: Superadministrator für Backup und Wiederherstellung für umfassende Backup-Operationen
-** Entwicklungsteam: Speicheradministrator für die Verwaltung der Testumgebung
-** Compliance-Team: Analyst für operative Unterstützung bei der Überwachung und dem Support-Fallmanagement
+* *Struktur*: Unternehmen > Abteilungsordner > Storage-Umgebungen für die Ressourcen jedes Teams
+* *Vorteile*: Klare Ressourcengrenzen, gezielter Zugriff auf die Storage-Umgebung und delegierte Verwaltung für jede Abteilung
 
 
-* *Vorteile*: Maßgeschneiderte Zugangskontrolle, verbesserte betriebliche Effizienz und klare Verantwortlichkeit für spezialisierte Aufgaben
-
+link:concept-iam-choose-roles.html["Auswahl von Zugriffsrollen"].
 
 
 
@@ -179,5 +146,6 @@ Für Organisationen mit spezialisierten Teams, die einen bestimmten Zugriff ben�
 * link:task-iam-manage-folders-fleets.html["Ordner und Speicherflotten erstellen"]
 * link:task-iam-manage-resources.html["Ressourcen mit Ordnern und Flotten verknüpfen"]
 * link:task-iam-users-fleets-assign.html["Flottenzugriffszuweisungen verwalten"]
+* link:concept-iam-choose-roles.html["Auswahl von Zugriffsrollen"]
 * link:task-audit-console-activity.html["Überwachung oder Protokollierung von lokalen Bereitstellungsaktionen der Konsole"]
 

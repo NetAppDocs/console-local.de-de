@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Vor dem Hinzufügen von Mitgliedern sollte ein E-Mail-Server konfiguriert sein, da das lokale Console Deployment Einladungen darüber versendet. Für das Hinzufügen von Verzeichnisbenutzern oder -gruppen ist außerdem die Integration Ihres Verzeichnisdienstes erforderlich. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Informationen zur Konfiguration eines E-Mail-Servers"]. link:task-iam-active-directory-integrate.html["Informationen zur Integration mit Ihrem Verzeichnisdienst."].

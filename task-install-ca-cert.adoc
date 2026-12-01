@@ -1,0 +1,93 @@
+---
+sidebar: sidebar 
+permalink: task-install-ca-cert.html 
+keywords: CA-signed HTTPS certificate, certificate authority, certificate signing request, NetApp Console local deployment 
+summary: Installation oder Erneuerung eines CA-signierten HTTPS-Zertifikats für das lokale Deployment von NetApp Console. 
+---
+= Installation eines von einer Zertifizierungsstelle signierten HTTPS-Zertifikats für das lokale Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Zur Erfüllung der Sicherheitsanforderungen Ihres Unternehmens für den Zugriff auf das lokale Deployment von NetApp Console ist die Installation eines von einer Zertifizierungsstelle signierten HTTPS-Zertifikats erforderlich.
+
+Standardmäßig verwendet die Console ein selbstsigniertes Zertifikat für den HTTPS-Zugriff auf die lokale Deployment von NetApp Console. Sie können es durch ein von einer Zertifizierungsstelle (CA) signiertes Zertifikat ersetzen.
+
+Sie können in der Console eine Zertifikatsignierungsanforderung (CSR) erstellen oder ein vorhandenes, von einer Zertifizierungsstelle signiertes Zertifikat installieren.
+
+
+
+[[generate-a-csr-and-install-a-ca-signed-certificate]]
+[[generate-csr]]
+== Erstellung einer CSR und Installation eines CA-signierten Zertifikats
+
+Wenn in der Console eine certificate signing request (CSR) generiert wird, speichert diese das Schlüsselpaar im lokalen Deployment der Console und ruft den privaten Schlüssel beim Installieren des Zertifikats ab.
+
+.Schritte
+. *Administration > Konsole* auswählen.
+. Auf der Seite *Konfiguration* erfolgt die Auswahl von *Bearbeiten* in der Kachel *Zertifikat*.
+. Auf der Seite *Sicherheitszertifikat konfigurieren* folgt die Eingabe des Hostnamens oder DNS des lokalen Deployment-Hosts der Console (sein Common Name); anschließend wird *CSR generieren* ausgewählt.
++
+Die Console zeigt eine Zertifikatsignierungsanforderung an.
+
+. Der CSR dient dazu, eine Zertifikatsanforderung an eine CA zu senden.
++
+Es ist sicherzustellen, dass das von Ihnen installierte Zertifikat im Privacy Enhanced Mail (PEM) Base-64-kodierten X.509-Format vorliegt.
+
+. Laden Sie die Zertifikatsdatei hoch und wählen Sie anschließend *Install* aus.
+
+
+
+
+[[install-an-existing-ca-signed-certificate]]
+[[install-existing-certificate]]
+== Installation eines vorhandenen, von einer Zertifizierungsstelle signierten Zertifikats
+
+Wenn Sie die CSR außerhalb der Console erstellt haben, müssen Sie bei der Installation das Zertifikat und den extern gespeicherten privaten Schlüssel angeben.
+
+.Schritte
+. *Administration > Konsole* auswählen.
+. Auf der Seite *Konfiguration* erfolgt die Auswahl von *Bearbeiten* in der Kachel *Zertifikat*.
+. Auf der Seite *Sicherheitszertifikat konfigurieren* erfolgt die Auswahl von *CA-signiertes Zertifikat installieren*.
++
+Es ist sicherzustellen, dass das von Ihnen installierte Zertifikat im Privacy Enhanced Mail (PEM) Base-64-kodierten X.509-Format vorliegt.
+
+. Nach dem Laden der Zertifikatsdatei und des privaten Schlüssels wird *Install* ausgewählt.
+
+
+
+
+[[renew-the-ca-signed-certificate]]
+== Erneuerung des von der Zertifizierungsstelle signierten Zertifikats
+
+Eine Erneuerung des Zertifikats vor seinem Ablauf vermeidet eine Warnung, wenn Benutzer auf das lokale Deployment von NetApp Console zugreifen.
+
+.Schritte
+. *Administration > Konsole* auswählen.
+. Auf der Seite *Konfiguration* erfolgt die Auswahl von *Bearbeiten* in der Kachel *Zertifikat*.
++
+Details zur Zertifikatsanzeige, einschließlich des Ablaufdatums.
+
+. Die Schritte in <<generate-csr,Erstellung einer CSR und Installation eines CA-signierten Zertifikats>> oder <<install-existing-certificate,Installation eines vorhandenen, von einer Zertifizierungsstelle signierten Zertifikats>> sind zu befolgen.
+
+
+
+
+[[view-the-details-for-the-ca-signed-certificate]]
+== Details zum CA-signierten Zertifikat
+
+Sie können die Details des CA-signierten Zertifikats einsehen, um das Ablaufdatum und andere relevante Informationen zu überprüfen.
+
+.Schritte
+. *Administration > Konsole* auswählen.
+. Auf der Seite *Konfiguration* erfolgt die Auswahl von *Ansicht* in der Kachel *Zertifikat*.
++
+Details zur Zertifikatsanzeige, einschließlich des Ablaufdatums.
+
+. Die Schritte in <<generate-csr,Erstellung einer CSR und Installation eines CA-signierten Zertifikats>> oder <<install-existing-certificate,Installation eines vorhandenen, von einer Zertifizierungsstelle signierten Zertifikats>> sind zu befolgen.
+

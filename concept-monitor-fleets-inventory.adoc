@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-monitor-fleets-inventory.html 
-keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
+keywords: inventory, fleet inventory, systems, volumes, capacity, security, performance, protection, health, monitoring, ONTAP, clusters, fleet visibility, capacity planning, storage governance, netapp console local 
 summary: Die Bestandsverwaltung dient zur Überwachung des Flottenzustands und zur Untersuchung der Speicherressourcen in der lokalen Bereitstellung der NetApp Console. 
 ---
 = Flotten mithilfe des Inventars in der lokalen NetApp Console-Bereitstellung überwachen
@@ -14,9 +14,9 @@ summary: Die Bestandsverwaltung dient zur Überwachung des Flottenzustands und z
 
 
 [role="lead"]
-In der lokalen NetApp Console-Bereitstellung ermöglicht die Bestandsverwaltung die Überwachung des Zustands der Speicherflotte und die Untersuchung der Speicherressourcen in der Umgebung. Die Bestandsverwaltung bietet Ansichten zu Kapazität, Sicherheit und Leistung, die bei der Identifizierung von Problemen, dem Verständnis der Ressourcenauslastung und der Nachverfolgung verwalteter Speichersysteme unterstützen.
+In der lokalen Deployment von NetApp Console wird die Bestandsverwaltung verwendet, um den Systemstatus der Storage-Umgebung zu überwachen und Storage-Ressourcen in der gesamten Umgebung zu untersuchen. Die Bestandsverwaltung bietet Ansichten zu Kapazität, Sicherheit, Performance, Schutz und Systemstatus, die dabei helfen, Probleme zu identifizieren, die Ressourcenauslastung zu verstehen und verwaltete Storage-Systeme nachzuverfolgen.
 
-Die Inventarverwaltung dient primär der Information und Diagnose. Im Inventar können Systeme, Volumes und andere Speicherobjekte Ihrer Flotten überprüft und gängige Aktionen wie die Bereitstellung von Speicherressourcen durchgeführt werden. Für erweiterte Speicherverwaltungsoperationen leitet die lokale Bereitstellung der NetApp Console zum System Manager weiter.
+Inventory ist in erster Linie ein Informations- und Diagnosearbeitsbereich. In Inventory können Sie Systeme, Volumes und andere Storage-Objekte in Ihren Storage-Umgebungen überprüfen und gängige Aktionen wie die Provisionierung von Storage-Ressourcen durchführen. Für erweiterte Storage-Managementvorgänge leitet das lokale Deployment von Console Sie zu System Manager weiter.
 
 
 
@@ -40,11 +40,13 @@ Je nachdem, wo Sie *Inventar* aufrufen, kann der angezeigte Umfang auf Organisat
 *Inventory* bietet verschiedene Ansichten, die bei der Analyse unterschiedlicher Aspekte Ihrer Storage-Umgebung unterstützen.
 
 Kapazität:: Kapazitätsauslastung anzeigen und Systeme, Volumes sowie andere Speicherobjekte identifizieren, die Speicherressourcen verbrauchen.
+Schutz:: Überprüfung der Schutzabdeckung und des Systemstatus von Beziehungen über verwaltete Storage-Ressourcen hinweg.
+Systemzustand:: Prüfung von Hardwarefehlern und des operativen Systemstatus in verwalteten Storage-Ressourcen.
 Sicherheit:: Sicherheitsrelevante Informationen und den Compliance-Status der verwalteten Speicherressourcen einsehen.
 Performance:: Leistungsbezogene Kennzahlen werden analysiert und Ressourcen identifiziert, die möglicherweise weiterer Untersuchungen bedürfen.
 
 
-Die angezeigten Informationen variieren je nach ausgewählter Ansicht und Objekttyp.
+Die angezeigten Informationen variieren je nach ausgewählter Dimension und Objektregisterkarte.
 
 
 
@@ -58,6 +60,8 @@ Die angezeigten Informationen variieren je nach ausgewählter Ansicht und Objekt
 * Verwaltete Speichersysteme nachverfolgen
 * Volumen und andere Objekte identifizieren, die Kapazität beanspruchen
 * Mögliche Sicherheits- oder Leistungsprobleme untersuchen
+* Prüfung der Schutzabdeckung und des Beziehungsstatus
+* Hardwarefehler und andere betriebliche Systemstatusprobleme identifizieren
 * Ressourcen, die administrative Aufmerksamkeit erfordern, identifizieren
 
 

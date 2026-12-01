@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-iam-manage-members-permissions.html 
-keywords: user, directory user, directory users, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services 
-summary: Mitglieder können hinzugefügt und Rollen zugewiesen werden, um Berechtigungen auf verschiedenen Ebenen der Ressourcenhierarchie Ihrer Organisation bereitzustellen. 
+keywords: user, local user, directory user, directory users, federated group, federated groups, service account, member, role, permissions, organization, fleet, folder, iam, identity and access management, access roles, add members, grant permissions, AD, Active Directory, directory services, onboard user, onboard users, assign role to Active Directory group, service account client secret 
+summary: Benutzern, Dienstkonten und föderierten Gruppen kann in einem Schritt Zugriff gewährt werden, indem sie hinzugefügt und ihnen Rollen auf dem Unternehmen-, Ordner- oder Storage-Umgebung-Level zugewiesen werden. 
 ---
-= Mitglieder zur lokalen NetApp Console-Bereitstellungsorganisation hinzufügen
+= Mitglieder hinzufügen und Rollen in der lokalen NetApp Console-Bereitstellung zuweisen
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,7 +14,7 @@ summary: Mitglieder können hinzugefügt und Rollen zugewiesen werden, um Berech
 
 
 [role="lead"]
-Mitglieder können zur lokalen NetApp Console-Bereitstellungsorganisation hinzugefügt und Rollen zugewiesen werden, um Benutzern, Dienstkonten und Verzeichnisbenutzern Zugriff auf Organisations-, Ordner- oder Flottenebene zu ermöglichen.
+Beim Hinzufügen lassen sich Mitgliedern Rollen zuweisen, damit sie in Ihrem Unternehmen, in Ihren Ordnern oder in Ihren Storage-Umgebungen den benötigten Zugriff erhalten.
 
 .Erforderliche Zugriffsrollen
 Superadministrator, Organisationsadministrator oder Ordner- bzw. Flottenadministrator (für die von ihnen verwalteten Ordner und Flotten). link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
@@ -24,22 +24,21 @@ Superadministrator, Organisationsadministrator oder Ordner- bzw. Flottenadminist
 [[before-you-begin]]
 == Bevor Sie beginnen
 
+Ihre Ordner, Storage-Umgebungen und Ressourcen sollten so vorbereitet sein, dass jedes Mitglied Zugriff auf den richtigen Bereich erhält.
+
 * Die Ordner- und Flottenhierarchie, die zu Ihrer Organisation passt, kann erstellt werden. link:task-iam-manage-folders-fleets.html["Informationen zur Organisation Ihrer Ressourcen mit Ordnern und Flotten"].
 * Ressourcen sollten den richtigen Flotten zugeordnet werden, bevor Mitgliedern Zugriffsrechte zugewiesen werden. link:task-iam-manage-resources.html["Informationen zur Verwaltung von Ressourcen in Ordnern und Flotten"].
-* Wenn ein Verzeichnisbenutzer hinzugefügt wird, sollte zuerst der Verzeichnisdienst integriert werden. link:task-iam-active-directory-integrate.html["Informationen zur Integration mit Ihrem Verzeichnisdienst."].
 
 
 
 
-[[understand-how-access-is-granted-in-netapp-console-local-deployment]]
-== Informationen darüber, wie der Zugriff in der lokalen NetApp Console-Bereitstellung gewährt wird
+[[choose-the-scope-for-each-role]]
+== Auswahl des Geltungsbereichs für jede Rolle
 
-NetApp Console verwendet rollenbasierte Zugriffssteuerung (RBAC) zur Verwaltung von Berechtigungen. Rollen werden Mitgliedern zugewiesen, um den erforderlichen Zugriff bereitzustellen. Jede Rolle definiert zulässige Aktionen für bestimmte Ressourcen.
+Der Zuweisungsbereich sollte sorgfältig gewählt werden, damit jedes Mitglied nur dort Zugriff hat, wo es ihn benötigt.
 
-Folgendes ist bei der Zugriffsgewährung in der lokalen NetApp Console-Bereitstellung zu beachten:
-
-* Sie müssen jeden Benutzer explizit zu Ihrer Organisation hinzufügen und mindestens eine Rolle zuweisen, bevor dieser Benutzer auf Ressourcen zugreifen kann.
-* Eine Rolle, die auf Organisations- oder Ordnerebene zugewiesen wird, wird an untergeordnete Bereiche vererbt, daher sollte der Zuweisungsbereich sorgfältig gewählt werden, damit das Mitglied nur dort Zugriff erhält, wo dies erforderlich ist. link:concept-iam-rbac.html#role-inheritance["Informationen zur Rollenvererbung in der lokalen Bereitstellung der NetApp Console"].
+* Sie müssen jedes Mitglied explizit zu Ihrem Unternehmen hinzufügen und ihm mindestens eine Rolle zuweisen, bevor dieses Mitglied auf Ressourcen zugreifen kann.
+* Eine Rolle, die Sie auf dem Level Unternehmen oder Ordner zuweisen, wird an untergeordnete Bereiche vererbt. link:concept-iam-rbac.html#role-inheritance["Informationen zur Rollenvererbung in der lokalen Bereitstellung der NetApp Console"].
 
 
 
@@ -48,48 +47,41 @@ Folgendes ist bei der Zugriffsgewährung in der lokalen NetApp Console-Bereitste
 [[add-members]]
 == Mitglieder zur Organisation hinzufügen
 
-NetApp Console unterstützt drei Arten von Mitgliedern: Benutzerkonten, Verzeichnisbenutzer und Dienstkonten.
+Jedes Mitglied lässt sich auf einer Seite hinzufügen, und dort lassen sich auch seine ersten Rollen zuweisen.
 
 
-NOTE: Bevor Benutzer hinzugefügt werden können, muss zunächst ein E-Mail-Server für die lokale Bereitstellung mit Console konfiguriert werden.link:task-console-configure-notifications-delivery.html["Informationen zur Konfiguration eines E-Mail-Servers."]
+NOTE: Vor dem Hinzufügen von Mitgliedern sollte ein E-Mail-Server konfiguriert sein, da das lokale Console Deployment Einladungen darüber versendet. Für das Hinzufügen von Verzeichnisbenutzern oder -gruppen ist außerdem die Integration Ihres Verzeichnisdienstes erforderlich. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Informationen zur Konfiguration eines E-Mail-Servers"]. link:task-iam-active-directory-integrate.html["Informationen zur Integration mit Ihrem Verzeichnisdienst."].
 
-Verzeichnisbenutzer authentifizieren sich über Ihren integrierten Verzeichnisdienst, jedoch muss weiterhin jeder Verzeichnisbenutzer einzeln hinzugefügt und ihm in der lokalen NetApp Console Bereitstellung Rollen zugewiesen werden. Dienstkonten werden direkt in der NetApp Console erstellt.
-
-Allen Mitgliedern muss mindestens eine Rolle explizit zugewiesen sein, um auf die lokale NetApp Console-Bereitstellung zugreifen zu können.
-
-Beim Hinzufügen eines Mitglieds wird die Organisation, der Ordner oder die Flotte ausgewählt, auf die das Mitglied Zugriff benötigt, und die benötigte(n) Startrolle(n) zugewiesen.
+Verzeichnisbenutzer und föderierte Gruppen authentifizieren sich über Ihren integrierten Verzeichnisdienst, aber Sie müssen jede Person weiterhin einzeln hinzufügen und im lokalen Console Deployment Rollen zuweisen.
 
 
 
-[[add-a-user-account]]
-=== Benutzerkonto hinzufügen
+[[add-a-local-user]]
+=== Lokalen Benutzer hinzufügen
 
-Sie benötigen die Rolle „Organization admin“, „Folder admin“ oder „fleet admin“, um einen Benutzer zu einer Organisation, einem Ordner oder einer Flotte hinzuzufügen, damit dieser auf Ressourcen zugreifen kann.
+Durch das Hinzufügen eines lokalen Benutzers kann sich ein Teammitglied beim lokalen Deployment von Console anmelden und mit den Ressourcen arbeiten, die seine Rollen zulassen.
 
 .Schritte
 . *Verwaltung > Identität und Zugriff* auswählen.
 . *Mitglieder* auswählen.
-. *Mitglied hinzufügen* auswählen.
-. Für *Mitgliedstyp* bleibt *Benutzer* ausgewählt.
-. Für *Benutzer-E-Mail* die E-Mail-Adresse des Benutzers angeben, die mit dem von ihm erstellten Login verknüpft ist.
-. Im Abschnitt *Organisation, Ordner oder Flotte auswählen* wird ausgewählt, wo das Mitglied Zugriff benötigt.
-+
-Dabei ist Folgendes zu beachten:
-
+. Die Option *Benutzer hinzufügen* auswählen.
+. Bei *Mitgliedstyp* ist die Option *Lokaler Benutzer* auszuwählen.
+. Der Name und die E-Mail-Adresse des Benutzers sind einzugeben.
+. Im Bereich *Ressourcen auswählen* erfolgt die Auswahl des Unternehmens, des Ordners oder der Storage-Umgebung, auf die das Mitglied Zugriff benötigt.
 +
 ** Sie können nur die Ordner und Flotten auswählen, für die Sie Berechtigungen haben.
-** Wenn Sie eine Organisation oder einen Ordner auswählen, erteilen Sie dem Mitglied Berechtigungen für alle darin enthaltenen Inhalte.
-** Die Rolle *Organization admin* kann nur auf Organisationsebene zugewiesen werden.
+** Wenn Sie das Unternehmen oder einen Ordner auswählen, erhält das Mitglied die Rollen für alles, was darin enthalten ist.
 
 
-. *Wählen Sie eine Kategorie* und wählen Sie dann eine *Rolle* aus, die dem Mitglied die erforderlichen Startberechtigungen für die von Ihnen ausgewählte Organisation, den Ordner oder die Flotte zuweist.
+. Im Bereich *Rollen auswählen* können Sie eine oder mehrere Rollen auswählen, die dem Mitglied die Berechtigungen für die von Ihnen ausgewählten Ressourcen geben, die es benötigt. Mit *Suche nach Rollennamen* lässt sich eine Rolle finden. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+. Die Auswahl erfolgt über *Rolle hinzufügen*.
 +
-link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+Die Ressourcen und Rollen erscheinen in der Tabelle *Ausgewählte Rollen*.
 
-. Um Zugriff auf weitere Ordner, Flotten oder Rollen zu gewähren, *Rolle hinzufügen* auswählen, die Ordner-, Flotten- oder Rollenkategorie wählen und eine Rolle auswählen.
+. Optional: Um dem Mitglied Zugriff auf weitere Ressourcen oder andere Rollen für eine andere Ressource zu gewähren, werden die Ressourcen und Rollen erneut ausgewählt und anschließend *Rolle hinzufügen* gewählt.
 . Wählen Sie *Add*.
 +
-Die Konsole sendet dem Benutzer eine E-Mail mit Anweisungen.
+Beim lokalen Deployment sendet Console dem Benutzer per E-Mail Anweisungen zum Festlegen eines Passworts.
 
 
 
@@ -98,68 +90,94 @@ NOTE: Lokale Einladungslinks für Benutzer sind nur einmal verwendbar und verfal
 
 
 
-[[add-a-service-account]]
-[[service-account]]
-=== Ein Dienstkonto hinzufügen
+[[add-a-directory-user-from-active-directory]]
+[[add-a-directory-user]]
+=== Hinzufügen eines Verzeichnisbenutzers aus Active Directory
 
-Ein Dienstkonto wird hinzugefügt, wenn Aufgaben automatisiert oder eine sichere Verbindung zu den Console-APIs hergestellt werden soll. Nach der Erstellung des Kontos sind die Client-ID und das Client-Geheimnis für die Integration zu kopieren, die dieses Konto verwendet.
+Einer Active Directory-Benutzerin bzw. einem Active Directory-Benutzer werden die ersten Rollen zugewiesen, damit sie bzw. er mit den von Ihnen zugewiesenen Ressourcen arbeiten kann.
 
 .Schritte
 . *Verwaltung > Identität und Zugriff* auswählen.
 . *Mitglieder* auswählen.
-. *Mitglied hinzufügen* auswählen.
-. Für *Mitgliedstyp* die Option *Dienstkonto* auswählen.
-. Geben Sie einen Namen für das Servicekonto ein.
-. Im Abschnitt *Organisation, Ordner oder Flotte auswählen* wird ausgewählt, wo das Dienstkonto Zugriff benötigt.
+. Die Option *Benutzer hinzufügen* auswählen.
+. Für *Mitgliedstyp* die Option *Verzeichnisbenutzer* auswählen.
+. Einzugeben ist die E-Mail-Adresse des Verzeichnisbenutzers. Sie muss mit der E-Mail-Adresse in Ihrem Verzeichnis übereinstimmen.
+. Im Bereich *Ressourcen auswählen* erfolgt die Auswahl des Unternehmens, des Ordners oder der Storage-Umgebung, auf die das Mitglied Zugriff benötigt.
 +
-Dabei ist Folgendes zu beachten:
-
-+
-** Sie können nur aus den Ordnern und Flotten auswählen, für die Sie Berechtigungen haben.
-** Durch die Auswahl einer Organisation oder eines Ordners erhält das Mitglied Berechtigungen für alle darin enthaltenen Inhalte.
-** Die Rolle *Organization admin* kann nur auf Organisationsebene zugewiesen werden.
+** Sie können nur die Ordner und Flotten auswählen, für die Sie Berechtigungen haben.
+** Wenn Sie das Unternehmen oder einen Ordner auswählen, erhält das Mitglied die Rollen für alles, was darin enthalten ist.
 
 
-. Eine *Kategorie* auswählen und dann eine *Rolle* auswählen, die dem Dienstkonto die erforderlichen Startberechtigungen für die ausgewählte Organisation, den Ordner oder die Flotte zuweist.
+. Im Bereich *Rollen auswählen* können Sie eine oder mehrere Rollen auswählen, die dem Mitglied die Berechtigungen für die von Ihnen ausgewählten Ressourcen geben, die es benötigt. Mit *Suche nach Rollennamen* lässt sich eine Rolle finden. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+. Die Auswahl erfolgt über *Rolle hinzufügen*.
 +
-link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+Die Ressourcen und Rollen erscheinen in der Tabelle *Ausgewählte Rollen*.
 
-. Um Zugriff auf weitere Ordner, Flotten oder Rollen zu gewähren, *Rolle hinzufügen* auswählen, die Ordner-, Flotten- oder Rollenkategorie wählen und eine Rolle auswählen.
-. Die Client-ID und das Client-Geheimnis können heruntergeladen oder kopiert werden.
+. Optional: Um dem Mitglied Zugriff auf weitere Ressourcen oder andere Rollen für eine andere Ressource zu gewähren, werden die Ressourcen und Rollen erneut ausgewählt und anschließend *Rolle hinzufügen* gewählt.
+. Wählen Sie *Add*.
+
+
+
+
+[[add-a-service-account]]
+[[service-account]]
+=== Ein Dienstkonto hinzufügen
+
+Durch Hinzufügen eines Dienstkontos können Automatisierungen und Integrationen die lokalen Deployment APIs von Console nur mit den Rollen aufrufen, die Sie gewähren.
+
+.Schritte
+. *Verwaltung > Identität und Zugriff* auswählen.
+. *Mitglieder* auswählen.
+. Die Option *Benutzer hinzufügen* auswählen.
+. Als *Mitgliedstyp* wird *Dienstkonto* ausgewählt.
+. Für das Servicekonto wird ein Name benötigt. Der Name darf maximal 40 Zeichen lang sein: Buchstaben, Zahlen, Unterstriche (_), Punkte (.) und Bindestriche (-).
+. Im Bereich *Ressourcen auswählen* erfolgt die Auswahl des Unternehmens, des Ordners oder der Storage-Umgebung, auf die das Mitglied Zugriff benötigt.
 +
-Die Konsole zeigt das Client-Geheimnis nur einmal an. Es sollte sicher kopiert werden; eine spätere Neuerstellung ist möglich, falls es verloren geht.
+** Sie können nur die Ordner und Flotten auswählen, für die Sie Berechtigungen haben.
+** Wenn Sie das Unternehmen oder einen Ordner auswählen, erhält das Mitglied die Rollen für alles, was darin enthalten ist.
+
+
+. Im Bereich *Rollen auswählen* können Sie eine oder mehrere Rollen auswählen, die dem Mitglied die Berechtigungen für die von Ihnen ausgewählten Ressourcen geben, die es benötigt. Mit *Suche nach Rollennamen* lässt sich eine Rolle finden. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+. Die Auswahl erfolgt über *Rolle hinzufügen*.
++
+Die Ressourcen und Rollen erscheinen in der Tabelle *Ausgewählte Rollen*.
+
+. Optional: Um dem Mitglied Zugriff auf weitere Ressourcen oder andere Rollen für eine andere Ressource zu gewähren, werden die Ressourcen und Rollen erneut ausgewählt und anschließend *Rolle hinzufügen* gewählt.
+. Wählen Sie *Add*.
+. Die Client-ID und das Client-Secret können kopiert oder heruntergeladen werden.
++
+Beim lokalen Deployment der Console wird das Clientgeheimnis nur einmal angezeigt. Eine sichere Kopie sollte erstellt werden; bei Verlust kann es später neu erstellt werden.
 
 . *Schließen* auswählen.
 
 
 
 
-[[add-a-directory-user-to-your-organization]]
-== Einen Verzeichnisbenutzer zur Organisation hinzufügen
+[[add-a-federated-group-from-active-directory]]
+[[add-a-federated-group]]
+=== Hinzufügen einer Verbundgruppe aus Active Directory
 
-Fügen Sie einen Benutzer aus Ihrem integrierten Verzeichnisdienst hinzu und weisen Sie ihm die ersten Rollen zu. Beispielsweise kann ein neuer Speichertechniker aus Active Directory hinzugefügt und die Rolle Storage admin für die  `Production-US-East` fleet zugewiesen werden, sodass er in dieser fleet arbeiten kann.
+Mitglieder einer Active Directory-Gruppe erhalten zunächst ihre ersten Rollen, damit sie mit den Ressourcen arbeiten können, die Sie ihnen zuweisen.
 
-Sie müssen zuerst Ihren Verzeichnisdienst konfigurieren, bevor Sie Verzeichnisbenutzer hinzufügen können. link:task-iam-active-directory-integrate.html["Informationen zur Integration mit Ihrem Verzeichnisdienst."].
+Rollen sind additiv. Ein Verzeichnisbenutzer, der über eine eigene Rolle verfügt und einer föderierten Gruppe angehört, die über eine Rolle verfügt, erhält beim Anmelden beide Rollen.
 
 .Schritte
 . *Verwaltung > Identität und Zugriff* auswählen.
 . *Mitglieder* auswählen.
-. *Mitglied hinzufügen* auswählen.
-. Für *Mitgliedstyp* die Option *Verzeichnisbenutzer* auswählen.
-. Für *Benutzer-E-Mail* ist die E-Mail-Adresse des Verzeichnisbenutzers einzugeben, den Sie hinzufügen möchten. Diese E-Mail-Adresse muss mit der E-Mail-Adresse übereinstimmen, die mit dem Login des Benutzers in Ihrem Verzeichnis verknüpft ist.
-. Im Abschnitt *Organisation, Ordner oder Flotte auswählen* wird ausgewählt, wo der Verzeichnisbenutzer Zugriff benötigt.
+. Die Option *Benutzer hinzufügen* auswählen.
+. Auswahl für *Mitgliedstyp*: *Verbundgruppe*.
+. Hier ist der Name der Active Directory-Gruppe anzugeben, die hinzugefügt werden soll. Dieser Name muss mit dem Namen übereinstimmen, der in Ihrem Verzeichnis dem Login der Gruppe zugeordnet ist.
+. Im Bereich *Ressourcen auswählen* erfolgt die Auswahl des Unternehmens, des Ordners oder der Storage-Umgebung, auf die das Mitglied Zugriff benötigt.
 +
-Dabei ist Folgendes zu beachten:
+** Sie können nur die Ordner und Flotten auswählen, für die Sie Berechtigungen haben.
+** Wenn Sie das Unternehmen oder einen Ordner auswählen, erhält das Mitglied die Rollen für alles, was darin enthalten ist.
 
+
+. Im Bereich *Rollen auswählen* können Sie eine oder mehrere Rollen auswählen, die dem Mitglied die Berechtigungen für die von Ihnen ausgewählten Ressourcen geben, die es benötigt. Mit *Suche nach Rollennamen* lässt sich eine Rolle finden. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+. Die Auswahl erfolgt über *Rolle hinzufügen*.
 +
-** Sie können nur aus den Ordnern und Flotten auswählen, für die Sie Berechtigungen haben.
-** Durch die Auswahl einer Organisation oder eines Ordners erhält das Mitglied Berechtigungen für alle darin enthaltenen Inhalte.
-** Die Rolle *Organization admin* kann nur auf Organisationsebene zugewiesen werden.
+Die Ressourcen und Rollen erscheinen in der Tabelle *Ausgewählte Rollen*.
 
-
-. Wählen Sie eine *Kategorie* aus und anschließend eine *Rolle*, die dem Verzeichnisbenutzer die erforderlichen Startberechtigungen für die von Ihnen ausgewählte Organisation, den Ordner oder die Flotte erteilt.
-+
-link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
-
-. Um dem Benutzer zusätzlichen Zugriff auf andere Ordner, Flotten oder Rollen zu geben, *Rolle hinzufügen* auswählen, den Ordner oder die Flotte, die Rollenkategorie und eine Rolle auswählen.
+. Optional: Um dem Mitglied Zugriff auf weitere Ressourcen oder andere Rollen für eine andere Ressource zu gewähren, werden die Ressourcen und Rollen erneut ausgewählt und anschließend *Rolle hinzufügen* gewählt.
+. Wählen Sie *Add*.
 

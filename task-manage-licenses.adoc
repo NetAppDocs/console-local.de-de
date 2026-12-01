@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-manage-licenses.html 
-keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license 
-summary: Verwaltung direkter Lizenzen für NetApp Backup and Recovery in der lokalen Bereitstellung von NetApp Console. 
+keywords: licenses, licensing, NetApp Backup and Recovery, NetApp Disaster Recovery, NetApp Console local deployment, BYOL, bring-your-own-license, direct license 
+summary: Hinzufügen, Aktualisieren und Entfernen von BYOL-Lizenzen für NetApp Backup and Recovery und NetApp Disaster Recovery im lokalen Deployment von NetApp Console. 
 ---
 = Verwaltung von Lizenzen in der lokalen Bereitstellung von NetApp Console
 :hardbreaks:
@@ -14,10 +14,7 @@ summary: Verwaltung direkter Lizenzen für NetApp Backup and Recovery in der lok
 
 
 [role="lead"]
-Die NetApp Backup and Recovery Lizenz kann in der lokalen Bereitstellung von NetApp Console verwaltet werden. Dabei handelt es sich um eine Floating-Lizenz, die für alle Systeme verwendet werden kann, die Ihrer NetApp Console Organisation zugeordnet sind. Wenn die Lizenz eine ausreichende Backup-Kapazität bietet, muss keine weitere Lizenz erworben werden. Die Lizenz kann hinzugefügt, aktualisiert und entfernt werden, und die verbrauchte Kapazität, die Lizenzkapazität sowie das Ablaufdatum der Lizenz können eingesehen werden.
-
-
-NOTE: NetApp Console lokale Bereitstellung erfordert keine Lizenz. NetApp Backup and Recovery ist derzeit der einzige Dienst, der die direkte Lizenzierung in der NetApp Console lokalen Bereitstellung unterstützt. Diese Lizenz wird auch als Bring-Your-Own-License-Lizenz (BYOL) bezeichnet. Weitere Informationen sind in der link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["NetApp Backup and Recovery Lizenzierungsdokumentation"^] zu finden.
+Lizenzierung von NetApp Backup and Recovery und NetApp Disaster Recovery im lokalen Deployment von NetApp Console durch Hinzufügen und Verwalten von BYOL-Lizenzen (bring-your-own-license).
 
 .Erforderliche Zugriffsrollen
 Sie benötigen die Rolle „Super admin“ oder „Organization admin“, um Lizenzen in der lokalen Bereitstellung von Console zu verwalten.
@@ -30,7 +27,7 @@ Sie benötigen die Rolle „Super admin“ oder „Organization admin“, um Liz
 Eine Lizenz wird Ihrer Console Organisation durch Hochladen einer Lizenzdatei hinzugefügt.
 
 .Bevor Sie beginnen
-Sie benötigen die Seriennummer Ihres Cloud-Dienstes und die Organisations-ID der NetApp Console, um die Lizenzdatei zu generieren.
+Sie benötigen die Seriennummer Ihres Cloud-Dienstes und die Unternehmen-ID der NetApp Console, um die Lizenzdatei zu generieren. Informationen zu  https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["Lizenzierung für Datensicherung und Wiederherstellung"^] und  https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["Lizenzierung für Disaster Recovery"^].
 
 .Schritte
 . *Administration > Lizenzen* auswählen.
@@ -80,7 +77,7 @@ Nach der Aktualisierung der Lizenz zeigt die ausgewählte Zeile die neue Lizenzk
 [[remove-a-license]]
 == Entfernen einer Lizenz
 
-Eine Lizenz wird aus Ihrer Console-Organisation entfernt. Das Entfernen einer Lizenz ist endgültig. Eine entfernte Lizenz trägt weder zur Kapazität noch zur Dauer von NetApp Backup and Recovery bei. Wenn die Lizenz abläuft, werden Backups aus bestehenden Richtlinien und Wiederherstellungen fortgesetzt, Sie können jedoch keine neuen Backup-Richtlinien erstellen oder den Schutz auf zusätzliche Workloads und Datenspeicher ausweiten.
+Eine Lizenz aus Ihrem Console Unternehmen entfernen. Das Entfernen einer Lizenz ist endgültig. Informationen dazu, was passiert, wenn eine Lizenz in https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html["Lizenzierung für Datensicherung und Wiederherstellung"^] und https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["Lizenzierung für Disaster Recovery"^] abläuft.
 
 .Schritte
 . *Administration > Lizenzen* auswählen.

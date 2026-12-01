@@ -1,0 +1,6 @@
+= 
+:allow-uri-read: 
+
+
+
+NOTE: Wenn Sie von Active IQ Unified Manager migriert haben, zeigen einige Diagramme Ihren importierten Verlauf an. link:reference-aiqum-metrics-mapping.html["Hier erfahren Sie, welche Diagramme den importierten Verlauf anzeigen und welcher Verlauf nicht übernommen wird."]

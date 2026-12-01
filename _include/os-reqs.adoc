@@ -24,15 +24,15 @@ Der Console-Agent benötigt diesen Speicherplatz in `/var`, da Docker oder Podma
 --
 
 
-* CPU: 16 Kerne oder 16 vCPUs (reserviert)
-* Arbeitsspeicher: 64 GB (reserviert)
-* Speicherplatz: 596 GB (Thick Provisioning empfohlen)
+* CPU: die vCPUs für Ihre Deployment-Größe (reserviert)
+* RAM: der Speicher für Ihre Deployment-Größe (reserviert)
+* Speicherplatz: 900 GB (Thick Provisioning empfohlen)
 * vSphere 7.0u3 oder höher, mit virtueller Hardwareversion 19 oder höher
 
 
 [NOTE]
 ====
-* CPU und Arbeitsspeicher werden auf dem ESXi-Host beim Einschalten der VM reserviert, nicht nur zugewiesen. Der Zielhost muss mindestens 16 CPU-Kerne und 64 GB als reservierte Kapazität verfügbar haben. Vorhandene VM-Reservierungen auf dem Host reduzieren die verfügbare Kapazität.
+* CPU und Arbeitsspeicher werden auf dem ESXi-Host beim Einschalten der VM reserviert, nicht nur zugewiesen. Auf dem Zielhost müssen mindestens die vCPUs und der Arbeitsspeicher für Ihre Deployment Größe als reservierte Kapazität verfügbar sein. Vorhandene VM-Reservierungen auf dem Host reduzieren die verfügbare Kapazität.
 * Der Datenspeicher muss eine Mindestleistung beim Schreiben auf die Festplatte erbringen: fsync p99 Schreiblatenz ≤ 20 ms und 4K Random Write IOPS ≥ 200. Eine Latenz über 50 ms oder IOPS unter 30 führt zu einem Bereitstellungsfehler.
 * IPv6 wird nicht unterstützt. Eine statische IPv4-Adresse ist erforderlich.
 * Die lokale Bereitstellung der NetApp Console sollte in einer vCenter Umgebung und nicht direkt auf einem ESXi-Host erfolgen.
@@ -42,9 +42,7 @@ Der Console-Agent benötigt diesen Speicherplatz in `/var`, da Docker oder Podma
 
 NOTE: Der Konsolenagent reserviert den UID- und GID-Bereich von 19000 bis 19200. Dieser Bereich ist fest und kann nicht geändert werden. Wenn auf Ihrem Host Drittanbietersoftware UIDs oder GIDs innerhalb dieses Bereichs verwendet, schlägt die Installation des Agenten fehl. NetApp empfiehlt die Verwendung eines Hosts ohne Drittanbietersoftware, um Konflikte zu vermeiden.
 
-NetApp Console lokale Bereitstellung verwendet einen festen Adressraum für die Kommunikation zwischen den Diensten. Die IP-Bereiche 10.42.0.0/16 und 10.43.0.0/16 werden für das interne Netzwerk verwendet. Vor der Bereitstellung der Console lokalen Bereitstellung ist sicherzustellen, dass diese IP-Bereiche nicht anderen VM-Instanzen, DHCP-Bereichen, DNS-Einträgen oder Load Balancer VIP-Pools in den für die Console lokale Bereitstellung verfügbaren VLANs zugewiesen sind.
-
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["Informationen zum Ändern der IP-Adresse der Schnittstellen der VM."^]
+Standardmäßig verwendet das lokale Deployment von NetApp Console die Bereiche 10.42.0.0/16 und 10.43.0.0/16 für seine internen Pod- und Service-Netzwerke. Vor dem Deployment sollten diese Bereiche auf den VLANs, die vom lokalen Deployment von Console verwendet werden, keinen anderen VMs, DHCP-Bereichen, DNS-Einträgen oder VIP-Pools von Load Balancern zugewiesen sein. Ist dies der Fall, können Sie zunächst das lokale Deployment von Console durchführen und anschließend die CIDRs der Pod- und Service-Netzwerke ändern. link:task-console-local-vm-config.html#change-pod-service-network-cidrs["Informationen zum Ändern der CIDRs des Pod- und Service-Netzwerks"].
 
 Hypervisor:: Ein Bare Metal oder gehosteter Hypervisor, der für den Betrieb eines unterstützten Betriebssystems zertifiziert ist, ist erforderlich.
 

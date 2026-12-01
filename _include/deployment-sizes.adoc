@@ -1,0 +1,21 @@
+= 
+:allow-uri-read: 
+
+
+[cols="1,1,1,2"]
+|===
+| Deployment-Größe | Reservierte vCPUs | Reservierter Speicher | Systeme, die Sie managen können 
+
+
+| Klein | 12 | 48 GB | Bis zu etwa 10 Systeme 
+
+
+| Mittel | 16 | 64 GB | Etwa 10 bis 40 Systeme 
+
+
+| Groß (Vorschau) | 24 | 80 GB | Etwa 40 bis 80 Systeme 
+|===
+Die tatsächliche Kapazität hängt von der Systemgröße und der Auslastung ab. Hinweise zur Dimensionierung erhalten Sie von Ihrem NetApp Kundenbetreuer.
+
+
+NOTE: Large wird als Technologievorschau bereitgestellt. Mit diesem Vorschauangebot behält sich NetApp das Recht vor, Angebotsdetails, Inhalte und den Zeitplan vor der allgemeinen Verfügbarkeit zu ändern.

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-fleet-mgmt-get-started.html 
 keywords: iam, quick start, get started, get started with iam, identity and access management 
-summary: Identität und Zugriff in der lokalen NetApp Console-Bereitstellung werden eingerichtet, indem die Ordner- und Flottenhierarchie erstellt, Mitglieder hinzugefügt, Ressourcen hinzugefügt und diese Ressourcen den richtigen Flotten zugeordnet werden. 
+summary: Identität und Zugriff im lokalen Deployment von NetApp Console werden eingerichtet, indem Ordner und Storage-Umgebungen erstellt, Ressourcen hinzugefügt und Mitglieder mit den benötigten Rollen hinzugefügt werden. 
 ---
 = Erste Schritte mit Identität und Zugriff in der lokalen NetApp Console-Bereitstellung
 :hardbreaks:
@@ -14,45 +14,58 @@ summary: Identität und Zugriff in der lokalen NetApp Console-Bereitstellung wer
 
 
 [role="lead"]
-Bei der lokalen Bereitstellung der NetApp Console werden die Ordner- und Flottenhierarchie eingerichtet, Mitglieder und Startberechtigungen hinzugefügt sowie Ressourcen in den richtigen Flotten platziert, sodass die entsprechenden Teams darauf zugreifen und sie verwalten können.
+Ordner und Storage-Umgebungen erstellen, ihnen Ressourcen hinzufügen und Mitgliedern die benötigten Rollen im lokalen Deployment von NetApp Console zuweisen.
 
 .Erforderliche Zugriffsrollen
-Superadministrator, Organisationsadministrator oder Ordner- oder Flottenadministrator. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+Organisationsadministrator oder Superadministrator. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
 
-Für die Ersteinrichtung ist die Rolle *Organisationsadministrator* oder *Superadministrator* erforderlich. Nach der Einrichtung lassen sich Ressourcen, Mitgliederzugriffe und Flottenzugriffe entsprechend den Änderungen Ihrer Organisation verwalten.
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Eins"]Ressourcen hinzufügen oder entdecken
+
+[[sign-in-for-the-first-time]]
+== Zum ersten Mal anmelden
+
+Der erste Benutzer, der sich beim lokalen Deployment von NetApp Console anmeldet, erhält automatisch nur die Rollen *Organization admin* und *Console operations admin*. Mit diesen Rollen fügt dieser Benutzer weitere Mitglieder hinzu und konfiguriert auf der Seite Console > System configurations alles, beispielsweise den E-Mail-Server, der zum Hinzufügen von Mitgliedern erforderlich ist. Dieser Benutzer kann außerdem ohne Hinzufügen einer Rolle von Active IQ Unified Manager migrieren. link:task-aiqum-migrate-console.html["Informationen zur Migration von Active IQ Unified Manager"].
+
+Nachdem Sie weitere Administratoren hinzugefügt haben, stellt sich die Frage, ob der erste Benutzer diese Rollen behält oder ob sie einem oder mehreren anderen Benutzern zugewiesen werden. link:concept-iam-choose-roles.html#plan-first-user-roles["Auswahl von Zugriffsrollen"].
+
+
+
+[[set-up-your-organization]]
+== Einrichtung Ihres Unternehmens
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Eins"]Erstellung der Ordner- und Flottenhierarchie
 [role="quick-margin-para"]
-Systeme zur lokalen NetApp Console-Bereitstellung hinzufügen. Während der Ersteinrichtung werden Systeme in der Regel hinzugefügt, wenn die Standardflotte ausgewählt ist.
-
-[role="quick-margin-para"]
-Informationen zum Erstellen oder Auffinden von Ressourcen:
-
-[role="quick-margin-list"]
-* https://docs.netapp.com/us-en/storage-management-ontap-onprem/index.html["On-premises ONTAP Cluster"^]
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Zwei"]Erstellung der Ordner- und Flottenhierarchie
-[role="quick-margin-para"]
-Zusätzliche Flotten und Ordner, die der Unternehmenshierarchie entsprechen, können erstellt werden.
+Ordner und Storage-Umgebungen sollten Ihrer Unternehmensstruktur entsprechen. Ein lokales Console Deployment erstellt eine Standard-Storage-Umgebung, sodass kleinere Unternehmen diesen Schritt überspringen können.
 
 [role="quick-margin-para"]
 link:task-iam-manage-folders-fleets.html["Informationen zur Organisation Ihrer Ressourcen mit Ordnern und Flotten"].
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Drei"]Ressourcen den richtigen Flotten zuordnen
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Zwei"] Ressourcen zu den richtigen Storage-Umgebungen hinzufügen
 [role="quick-margin-para"]
-Beim Hinzufügen oder Erkennen eines Systems in der lokalen NetApp Console-Bereitstellung wird die Ressource automatisch der aktuell ausgewählten Flotte zugeordnet. Damit ein System den richtigen Teams zur Verfügung steht, sollte es den entsprechenden Flotten in Ihrer Hierarchie zugeordnet werden.
+Nach Auswahl der Storage-Umgebung können Sie Ihre Systeme hinzufügen. Das lokale Console Deployment ordnet jedes System automatisch der ausgewählten Storage-Umgebung zu. Bei der Ersteinrichtung ist in der Regel die Standard-Storage-Umgebung ausgewählt. Damit ein System anderen Storage-Umgebungen zur Verfügung steht, muss es ihnen zugeordnet werden.
 
 [role="quick-margin-list"]
-* link:task-iam-manage-resources.html["Informationen zur Verwaltung von Ressourcen in Ordnern und Flotten"].
+* link:task-add-systems.html["Speichersysteme zur lokalen NetApp Console-Bereitstellung hinzufügen"]
+* link:task-iam-manage-resources.html["Informationen zur Verwaltung von Ressourcen in Ordnern und Flotten"]
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Vier"]Mitglieder hinzufügen und Startberechtigungen zuweisen
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Drei"] Mitglieder hinzufügen und Rollen zuweisen
 [role="quick-margin-para"]
-Mitglieder können hinzugefügt und ihnen Rollen auf Organisations-, Ordner- oder Flottenebene entsprechend ihrer Zuständigkeit zugewiesen werden.
+Das Hinzufügen von Mitgliedern und die Zuweisung von Rollen auf Ebene des Unternehmens, des Ordners oder der Storage-Umgebung erfolgt abhängig davon, was die einzelnen Mitglieder managen.
+
+
+NOTE: Vor dem Hinzufügen von Mitgliedern sollte ein E-Mail-Server konfiguriert sein, da das lokale Console Deployment Einladungen darüber versendet. Für das Hinzufügen von Verzeichnisbenutzern oder -gruppen ist außerdem die Integration Ihres Verzeichnisdienstes erforderlich. link:task-console-configure-notifications-delivery.html#configure-an-email-server["Informationen zur Konfiguration eines E-Mail-Servers"]. link:task-iam-active-directory-integrate.html["Informationen zur Integration mit Ihrem Verzeichnisdienst."].
 
 [role="quick-margin-para"]
-link:task-iam-manage-members-permissions.html["Informationen zur Verwaltung von Mitgliedern und deren Berechtigungen"].
+Zuerst erfolgt die Planung der Rollen, anschließend werden die Mitglieder hinzugefügt:
+
+[role="quick-margin-list"]
+* link:concept-iam-choose-roles.html["Auswahl der Zugriffsrollen für Benutzer des lokalen Deployments von NetApp Console"]
+* link:task-iam-manage-members-permissions.html["Informationen zur Verwaltung von Mitgliedern und deren Berechtigungen"]
+
+
+[role="quick-margin-para"]
+Wenn ein anderer Benutzer die Einrichtung einer bestimmten Storage-Umgebung abschließen soll, benötigt dieser Benutzer dafür die Rolle *Ordner- oder Storage-Umgebungsadministrator*.
 
 
 

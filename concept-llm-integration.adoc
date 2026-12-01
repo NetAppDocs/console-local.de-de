@@ -14,7 +14,7 @@ summary: Es wird erläutert, wie die lokale Bereitstellung der NetApp Console mi
 
 
 [role="lead"]
-NetApp Console lokale Bereitstellung verbindet sich mit einem umfangreichen Sprachmodell (LLM) für KI-gestütztes Speichermanagement. Nach der Einrichtung kann natürliche Sprache für Speicherhinweise, Analysen, Bereitstellung und unterstützte Vorgänge verwendet werden.
+Zu entscheiden ist, ob ein großes Sprachmodell (LLM) an das lokale Deployment von NetApp Console angebunden werden soll, damit Benutzer in einfacher Sprache nach Storage-Hinweisen, Analysen, Provisionierung und unterstützten Vorgängen fragen können.
 
 
 NOTE: Diese Dokumentation zur Verbindung eines LLM mit dem Konsolenassistenten zur Aktivierung von KI-Funktionen wird als Technologievorschau bereitgestellt. Mit diesem Vorschauangebot behält sich NetApp das Recht vor, Angebotsdetails, Inhalte und Zeitplan vor der allgemeinen Verfügbarkeit zu ändern.
@@ -30,10 +30,9 @@ Die lokale Bereitstellung über die Console sendet LLM-Anfragen nur an den von I
 
 Bei aktivierter LLM-Integration stellt die NetApp Console lokale Bereitstellung diese Funktionen über den Console Assistant bereit:
 
-* *Speicherbereitstellung* Die Anforderungen an die Arbeitslast werden in einfacher Sprache beschrieben. Die lokale Bereitstellung über die NetApp Console empfiehlt und führt einen Bereitstellungsplan basierend auf den Speicherklassen aus.
+* *Storage Provisionierung* Beschreibung der Workload-Anforderungen in einfacher Sprache. Console local deployment empfiehlt einen Plan aus Ihren Storage-Klassen. Sie entscheiden, ob Sie das Volume vor seiner Erstellung überprüfen oder die Änderung ausführen lassen.
 * *Kennzahlen und Analysen* Fragen zu Speicherkapazität, Leistung und anderen unterstützten Kennzahlen im aktuellen Flottenstatus sind möglich. Diese Funktion ist schreibgeschützt.
-* *Alarmreaktion* Die lokale NetApp Console-Bereitstellung wird aufgefordert, einen aktiven Alarm zu untersuchen. Das Problem wird analysiert und basierend auf den zugewiesenen Berechtigungen wird eine unterstützte Aktion vorgeschlagen oder ausgeführt.
-* *ONTAP Verwaltung* Der Assistent kann unterstützte Verwaltungsvorgänge auf registrierten ONTAP Systemen anzeigen oder durchführen. Schreibvorgänge erfordern eine Überprüfung und Bestätigung.
+* *ONTAP Verwaltung* Der Assistent kann unterstützte Verwaltungsvorgänge auf registrierten ONTAP Systemen anzeigen oder durchführen.
 * *Suche und Anleitung* Es können Fragen zur Speicherumgebung oder zur ONTAP Administration gestellt werden. Die lokale NetApp Console-Bereitstellung liefert kontextbezogene Antworten aus der Dokumentation und dem aktuellen Flottenstatus.
 
 
@@ -44,8 +43,8 @@ Bei aktivierter LLM-Integration stellt die NetApp Console lokale Bereitstellung 
 
 Nutzer wählen einen Zugriffsmodus für den Assistenten je nach gewünschtem Ergebnis:
 
-* *Nur-Lese-Modus* zur Anleitung und Untersuchung, ohne Infrastrukturänderungen vorzunehmen.
-* *Lesen/Schreiben*-Modus für die geführte Ausführung. Die lokale Bereitstellung über die NetApp Console zeigt die vorgeschlagene Aktion, fordert eine Bestätigung an und führt dann die Änderung aus.
+* *Nur-Lese-Modus* zur Hilfestellung und Untersuchung, ohne Änderungen an der Infrastruktur vorzunehmen.
+* *Lese-/Schreibmodus*, wenn der Assistent Storage ändern können soll. Die Genehmigung hängt vom Autonomie-Level der jeweiligen Funktion ab.
 
 
 
@@ -58,7 +57,7 @@ Die lokale Bereitstellung der Console steuert die Aktionen des Console-Assistent
 * Rollenbasierte Zugriffskontrollen begrenzen, was jeder Benutzer sehen und tun kann.
 * Speicherrichtlinien schränken die Bereitstellung und damit verbundene Aktionen ein.
 * Der Assistent nutzt den Berechtigungsbereich des angemeldeten Benutzers beim Zugriff auf Flotten, Systeme und Speicherressourcen.
-* Der Konsolenassistent verlangt eine Bestätigung, bevor er speicherverändernde Aktionen ausführt.
+* Das Autonomie Level für jede Fähigkeit steuert, ob der Assistent vor einer Storage Änderung um Genehmigung bittet. Wenn *Manage storage* auf *Allow* gesetzt ist, erfolgt ein Schreibvorgang ohne Genehmigung. link:task-console-asst-use.html#console-assistant-capabilities["Hier wird erläutert, wie Sie festlegen, wann die Console fragt, bevor sie handelt."].
 
 
 

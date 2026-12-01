@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-configure-notifications-delivery.html 
-keywords: console local, SMTP, email server, webhook,  notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
-summary: Die Zustellungskanäle für Benachrichtigungen für die lokale Bereitstellung der NetApp Console konfigurieren. 
+keywords: console local, SMTP, email server, webhook, webhook destination, audit logs, export audit logs, edit webhook, refresh webhook destination, remove webhook destination, notifications delivery, alert routing, incident response, operational awareness, third-party integration, SIEM 
+summary: Konfiguration von E-Mail und Webhooks für Warnbenachrichtigungen und den Revisionsprotokoll-Export sowie Bearbeitung, Aktualisierung oder Entfernung von Webhook-Zielen in der lokalen Deployment von NetApp Console. 
 ---
-= Benachrichtigungszustellungskanäle in der lokalen NetApp Console-Bereitstellung einrichten
+= Einrichtung der Delivery von Benachrichtigungen und Audit-Protokollen per E-Mail und Webhook in der lokalen Deployment von NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,10 +14,10 @@ summary: Die Zustellungskanäle für Benachrichtigungen für die lokale Bereitst
 
 
 [role="lead"]
-In der lokalen NetApp Console-Bereitstellung können mehrere Kanäle für Benachrichtigungen eingerichtet werden, darunter E-Mail und Webhooks.
+E-Mail- und Webhook-Kanäle werden in der lokalen NetApp Console Deployment eingerichtet, damit Warnungsbenachrichtigungen und Revisionsprotokolle die Personen und Tools erreichen, die darauf reagieren.
 
 .Erforderliche Zugriffsrollen
-Super Admin oder Organisationsadministrator. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+Superadministrator, Organisationsadministrator oder Console Betriebsadministrator link:reference-iam-console-operations-roles.html["Informationen zu Rollen für Console-Vorgänge"].
 
 Standardmäßig werden Benachrichtigungen bei der lokalen Bereitstellung der Console über das integrierte Benachrichtigungssystem angezeigt. Die Konfiguration zusätzlicher Zustellungskanäle ermöglicht den Empfang von Benachrichtigungen auf die Weise, die am besten zum eigenen Workflow passt.
 
@@ -83,10 +83,14 @@ Falls der Test fehlschlägt, sollten die eingegebenen Einstellungen erneut über
 
 Webhooks können eingerichtet werden, um Benachrichtigungen von der lokalen Console Bereitstellung an andere Tools oder Dienste zu senden. Es ist möglich, mehrere Webhooks zu konfigurieren, die jeweils auf einen anderen Endpunkt verweisen. Zum Beispiel einen für ein SIEM und einen weiteren für einen On-Call-Paging-Dienst.
 
+Webhooks können auch Revisionsprotokolle empfangen link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Informationen zum Exportieren von Audit-Logs an einen Webhook"].
+
 Nachdem ein Webhook erstellt wurde, können Benutzer mit der Rolle Storage admin diesen bestimmten Alarmregeln zuweisen. Beispielsweise ist es möglich, kritische Alarme per E-Mail zu versenden, während alle Alarme über einen Webhook an ein Drittanbieter-Überwachungstool weitergeleitet werden.
 
 
-NOTE: Bei der lokalen Bereitstellung über die Konsole wird keine Zugriffskontrolle für Webhook-Endpunkte erzwungen. Jeder Benutzer oder jedes System, das die Endpunkt-URL erreichen kann, erhält die Alarmdaten. Es sollte sichergestellt sein, dass der Zugriff auf die empfangende Anwendung durch die Zugriffskontrollen dieser Anwendung auf autorisierte Benutzer beschränkt ist.
+NOTE: Das lokale Console Deployment erzwingt keine Zugriffskontrolle für Webhook-Endpunkte. Jeder Benutzer oder jedes System, das die Endpunkt-URL erreichen kann, erhält die Warn- oder Revisionsdaten. Die empfangende Applikation sollte den Zugriff mithilfe ihrer eigenen Zugriffskontrollen auf autorisierte Benutzer beschränken.
+
+Webhook-Zugangsdaten wie Authentifizierungsheader und Token werden im Secrets Vault des Console lokalen Deployments gespeichert. Nur Benutzer mit der Rolle „Super admin“ oder „Organization admin“ können die Werte der Zugangsdaten einsehen; andere Rollen sehen nur den Webhook-Namen, den Endpunkt und den Delivery-Status. Die Rotation einer Webhook-Zugangsdaten ist eine manuelle, vom Administrator initiierte Aktion, das Console lokale Deployment rotiert Zugangsdaten nicht automatisch.
 
 .Bevor Sie beginnen
 Es sollte bestätigt werden, dass die lokale Console-Bereitstellung die empfangende Anwendung über das Netzwerk erreichen kann, und die Endpunkt-URL, die HTTP-Methode sowie alle von dieser Anwendung benötigten Authentifizierungs- oder Zertifikatsdetails sollten erfasst werden.
@@ -98,6 +102,7 @@ Es sollte bestätigt werden, dass die lokale Console-Bereitstellung die empfange
 . Geben Sie die erforderlichen Details für den Webhook ein:
 +
 ** Ein beschreibender Name für den Webhook.
+** *Beschreibung*: Wofür der Webhook verwendet wird, z. B. für die Weiterleitung von Benachrichtigungen oder von Revisionsprotokollen.
 ** Die von der empfangenden Anwendung bereitgestellte Endpoint-URL.
 ** HTTP-Methode
 ** Optional: Ein selbstsigniertes Zertifikat im PEM-Format.
@@ -114,3 +119,61 @@ JSON wird für allgemeine Webhooks und benutzerdefinierte REST-Endpunkte verwend
 Nach dem Speichern des Webhooks steht er Benutzern zur Auswahl zur Verfügung, wo Webhooks unterstützt werden, wie beispielsweise bei den Optionen zur Benachrichtigungszustellung. link:task-alert-rules-manage.html["Informationen zum Erstellen von Alarmregeln und zum Zuweisen von Webhooks für die Alarmzustellung."]
 
 
+
+Jeder konfigurierte Webhook zeigt den Zeitpunkt der letzten erfolgreichen Delivery, den letzten Fehler mit einer Fehlerzusammenfassung und die Erfolgsrate der Deliverys in den letzten 24 Stunden an, sodass Sie bestätigen können, dass ein Webhook funktioniert, ohne die Konfigurationsseite verlassen zu müssen.
+
+
+
+[[edit-a-webhook-destination]]
+[[edit-a-webhook]]
+=== Ein Webhook-Ziel bearbeiten
+
+Durch das Aktualisieren des Endpunkts, des Zertifikats, der Header oder des Formats eines Webhooks erhält die empfangende Applikation weiterhin Revisionsprotokolle.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Audit > Webhooks*.
+. Am Ende der Zeile für den Webhook erfolgt die Auswahl des Menüs *...* und anschließend von *Ziel bearbeiten*.
+. Sie haben die Möglichkeit, die Endpunkt-URL, das Zertifikat, die Header oder das Format zu ändern.
++
+Sie können weder den Namen noch die HTTP-Methode ändern.
+
+. Zur Prüfung, ob die empfangende Applikation erreichbar ist, steht *Test webhook* zur Verfügung.
+. *Speichern* auswählen.
+
+
+.Ergebnis
+Sie kehren zur Seite *Webhooks* zurück, und das lokale Console Deployment zeigt die Meldung *Webhook-Konfiguration aktualisiert.* an.
+
+
+
+[[refresh-a-webhook-destination]]
+=== Aktualisierung eines Webhook-Ziels
+
+Durch Aktualisieren des Status lässt sich prüfen, ob ein Webhook-Ziel Revisionsprotokolle empfängt. Die Seite *Webhooks* zeigt für jedes Ziel *Verbindungsstatus*, *Zuletzt erfolgreich in die Warteschlange eingereiht* und *Letzter Fehler beim Einreihen in die Warteschlange* an.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Audit > Webhooks*.
+. Am Ende der Zeile für den Webhook erfolgt die Auswahl des Menüs *...* und anschließend von *Ziel aktualisieren*.
+
+
+.Ergebnis
+Die lokale Console Deployment zeigt die Meldung *Refreshed the webhook destination.* an und aktualisiert den Status des Ziels.
+
+
+
+[[remove-a-webhook-destination-from-audit-log-export]]
+=== Webhook-Ziel aus dem Revisionsprotokoll-Export entfernen
+
+Beenden des Sendens von Revisionsprotokollen an ein Webhook-Ziel, das nicht mehr verwendet wird, ohne den Webhook zu löschen.
+
+
+CAUTION: Die Übertragung von Revisionsprotokollen an das Ziel stoppt sofort. Ereignisse, die auftreten, während das Ziel entfernt ist, werden nicht übermittelt, selbst wenn Sie es später wieder hinzufügen.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Audit > Webhooks*.
+. Am Ende der Zeile für den Webhook erfolgt die Auswahl des Menüs *...* und anschließend von *Ziel entfernen*.
+. Im Dialogfeld *Ziel entfernen* erfolgt die Auswahl der Option *Entfernen*.
+
+
+.Ergebnis
+Das Ziel empfängt keine Revisionsprotokolle mehr. Der Webhook wird nicht gelöscht, und Sie können link:task-audit-console-activity.html#select-existing-webhook-destinations["erneut als Ziel auswählen"].

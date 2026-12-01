@@ -29,6 +29,19 @@ Warnungen in der lokalen NetApp Console-Bereitstellung dienen dazu:
 
 
 
+[[alerts-and-events]]
+== Warnmeldungen und Ereignisse
+
+Beim lokalen Deployment von Console wird zwischen zwei Arten von Signalen unterschieden:
+
+* *Warnungen* sind zustandsbehaftete Bedingungen mit einem Lebenszyklus von offen bis gelöst, beispielsweise wenn sich ein Volume einem Kapazitätsschwellenwert nähert. Eine Warnung bleibt aktiv, bis die zugrunde liegende Bedingung nicht mehr besteht oder Sie sie beheben. Durch das Beheben einer Warnung wird die entsprechende Warnungsinstanz geschlossen, die Warnung wird nicht in den Ereignisfeed verschoben.
+* *Ereignisse* sind diskrete, zeitpunktgenaue Vorkommnisse ohne offenen oder gelösten Status, wie beispielsweise der Start, Abschluss oder das Fehlschlagen eines Backup-Auftrags. Ein Ereignis kann zwar Nachbearbeitung erfordern, es gibt jedoch auf der Seite „Ereignisse“ nichts, das abgeschlossen oder gelöst werden könnte.
+
+
+link:concept-alert-event-rules.html["Informationen zu Alarm- und Ereignismonitoren"] und link:task-console-events-monitor.html["Informationen zur Seite „Ereignisse“"].
+
+
+
 [[alert-severity-and-impact-areas]]
 == Schweregrad und Auswirkungsbereiche von Warnungen
 
@@ -45,7 +58,7 @@ Jede Warnmeldung enthält einen Schweregrad und einen Betroffenenbereich:
 
 * *ONTAP-Warnungen* stammen aus dem ONTAP Event Management System (EMS) auf den lokalen Clustern, die von der lokalen Console-Bereitstellung erkannt wurden, sowie aus Überwachungsmetriken, die von ONTAP erfasst werden. link:https://docs.netapp.com/us-en/ontap-ems/acp-auto-events.html["Weitere Informationen zu ONTAP EMS und den verfügbaren Warnmeldungen."^]
 * *NetApp Backup and Recovery-Warnungen* stammen aus Backup and Recovery-Aktionen.link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["Weitere Informationen zu NetApp Backup and Recovery-Warnungen."^]
-* Ihre Berechtigungen bestimmen, welche Flotten Sie anzeigen können. Die Ansicht kann auf die gesamte Organisation, eine bestimmte Flotte oder ein einzelnes System beschränkt werden. Die Registerkarte *Systemstatus* zeigt den Status der einzelnen Systeme an und die Registerkarte *Warnungen* zeigt die aktuelle Warnliste für den ausgewählten Bereich.
+* Ihre Berechtigungen bestimmen, welche Storage-Umgebungen Sie anzeigen können. Im Bereichsauswahlfeld steht *Alle* oder eine bestimmte Storage-Umgebung zur Auswahl. Der Bereich gilt für die Registerkarten *Warnungen*, *Ereignisse* und *Systemstatus*.
 * Der CSV-Export spiegelt den aktuellen Suchbereich, den Suchtext und die Filter wider.
 
 
@@ -54,7 +67,9 @@ Jede Warnmeldung enthält einen Schweregrad und einen Betroffenenbereich:
 [[notification-rules]]
 == Benachrichtigungsregeln
 
-Benachrichtigungsregeln legen fest, welche Warnmeldungen Benachrichtigungen auslösen und wer diese erhält. Eine Benachrichtigungsregel hat folgende Eigenschaften:
+Benachrichtigungsregeln legen fest, welche Warnungen Benachrichtigungen auslösen und wer diese erhält. Eine Benachrichtigungsregel hat folgende Eigenschaften:
+
+Storage-Administratoren können Alert-Benachrichtigungsregeln anzeigen, erstellen, ändern und löschen. Storage-Betrachter können Benachrichtigungen anzeigen, aber Alert-Benachrichtigungsregeln nicht managen. link:reference-iam-storage-roles.html["Informationen zu Berechtigungen für Storage-Rollen"].
 
 * Es gleicht Warnmeldungen zum Dienst (z. B. ONTAP Management oder NetApp Backup and Recovery), Schweregrad, Auswirkungsbereich und Zielsystem ab.
 * Bei der E-Mail-Zustellung werden Benachrichtigungen an Benutzer mit den angegebenen Zugriffsrollen gesendet. Bei der Webhook-Zustellung werden Alarmdaten an den konfigurierten Endpunkt gesendet, der Zugriff auf diese Daten wird von der empfangenden Anwendung und nicht von der lokalen Console Bereitstellung gesteuert.
@@ -62,12 +77,17 @@ Benachrichtigungsregeln legen fest, welche Warnmeldungen Benachrichtigungen ausl
 * Es kann während eines geplanten Wartungsfensters stummgeschaltet werden, um erwartete Warnmeldungen zu unterdrücken.
 
 
-Die lokale Bereitstellung der Console beinhaltet eine Standardbenachrichtigungsregel, die direkt nach der Installation aktiv ist. Die Standardregel überwacht alle Dienste und Systeme auf Warnmeldungen mit Schweregrad "Critical" und sendet Benachrichtigungen ausschließlich an das Console Benachrichtigungscenter, E-Mail- oder Webhook-Benachrichtigungen werden erst nach entsprechender Einrichtung konfiguriert. Diese Regel kann angezeigt und angepasst werden, zudem lassen sich benutzerdefinierte Regeln erstellen, die auf Ihre Umgebung abgestimmt sind.
+Die lokale Console Deployment umfasst eine Standardbenachrichtigungsregel, die unmittelbar nach der Installation aktiv ist. Die Standardregel überwacht alle Services auf Warnmeldungen mit dem Schweregrad „Kritisch“ und sendet Benachrichtigungen ausschließlich an das Console Notification Center; eine E-Mail- oder Webhook-Delivery ist erst nach Ihrer Konfiguration eingerichtet. Sie können diese Regel anzeigen und anpassen sowie benutzerdefinierte Regeln erstellen, die zu Ihrer Umgebung passen.
 
 Warnmeldungen der Stufe „Info“ sind auf der Warnmeldungsseite sichtbar, werden aber nicht per Benachrichtigung zugestellt, es sei denn, Sie erstellen explizit eine Regel, die den Schweregrad „Info“ enthält.
 
 .Verwandte Informationen
 * link:task-alerts-monitor.html["Warnmeldungen überwachen und untersuchen"]
+* link:task-console-events-monitor.html["Ereignisse anzeigen"]
+* link:concept-alert-event-rules.html["Informationen zu Alarm- und Ereignismonitoren"]
 * link:task-alert-rules-manage.html["Benachrichtigungsregeln erstellen und verwalten"]
 * link:reference-ontap-alerts.html["Informationen zu ONTAP Warnungen in der lokalen NetApp Console-Bereitstellung"]
+* link:reference-e-series-alerts.html["Informationen zu E-Series Warnungen in der lokalen NetApp Console Deployment"]
+* link:reference-storagegrid-alerts.html["Informationen zu StorageGRID Warnungen im lokalen Deployment von NetApp Console"]
+* link:reference-vm-alerts.html["Informationen zu Console lokalen Deployment-VM-Warnungen"]
 

@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: task-disaster-rec-setup.html 
+keywords: disaster recovery, set up, get started, license, BYOL, roles, replication plans, failover, failback, data services, netapp console local 
+summary: Die Einrichtung von NetApp Disaster Recovery im lokalen Deployment von NetApp Console umfasst das Zuweisen von Rollen, das Hinzufügen einer Lizenz sowie das anschließende Einrichten und Verwenden des Service. 
+---
+= Einrichten von NetApp Disaster Recovery im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Mit NetApp Disaster Recovery lassen sich Ihre VMware- und Kubernetes-Anwendungen schützen und nach einem Ausfall, einem Fehler oder geplanten Wartungsarbeiten schnell wiederherstellen. In der lokalen NetApp Console Deployment erfolgen die Zuweisung von Rollen und das Hinzufügen einer Lizenz; anschließend lassen sich Replikation und Wiederherstellung im Service einrichten.
+
+.Erforderliche Zugriffsrollen
+Unternehmensadministrator oder Superadministrator zum Zuweisen von Rollen und Hinzufügen einer Lizenz. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+
+
+
+[[control-who-can-use-disaster-recovery-in-console-local-deployment]]
+== Festlegen, wer Disaster Recovery im lokalen Console Deployment verwenden kann
+
+Jedes Mitglied erhält den für seine Wiederherstellungsaufgaben erforderlichen Disaster Recovery Zugriff, damit es im Service arbeiten kann.
+
+* Auszuwählen ist die Disaster Recovery Rolle, die den Wiederherstellungsaufgaben der einzelnen Mitglieder entspricht. link:reference-iam-disaster-rec-roles.html["Überprüfung der Rollen für die Notfallwiederherstellung"].
+* Die Rollenzuweisung erfolgt auf Unternehmens-, Ordner- oder Storage-Umgebung Level link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Informationen zum Hinzufügen einer Zugriffsrolle für ein Mitglied"].
+
+
+
+
+[[license-disaster-recovery-in-console-local-deployment]]
+== Lizenzierung von Disaster Recovery in einem lokalen Console Deployment
+
+Hinzufügen einer Disaster Recovery-Lizenz zum lokalen Console Deployment, damit der Service genutzt werden kann.
+
+Disaster Recovery unterstützt nur die Lizenzierung vom Typ bring-your-own-license (BYOL).
+
+* Die Lizenzdatei in Console local deployment hochladen. link:task-manage-licenses.html#add-a-license["So fügen Sie eine Lizenz hinzu"].
+* https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-licensing.html["Informationen zur Lizenzierung von Disaster Recovery"^].
+
+
+
+
+[[protect-and-recover-workloads-with-disaster-recovery]]
+== Schutz und Wiederherstellung von Workloads mit Disaster Recovery
+
+Die Einrichtung der Replikation und die Wiederherstellung Ihrer Workloads im Service sorgen dafür, dass Ihre Anwendungen geschützt bleiben.
+
+Lokales Console Deployment verwendet keinen Console Agenten. Die Voraussetzung für den Console Agenten in der Disaster Recovery Dokumentation kann übersprungen werden.
+
+* Vorbereitung Ihrer Umgebung, Erstellung von Replikationsplänen und Wiederherstellung von Workloads. https://docs.netapp.com/us-en/data-services-disaster-recovery/get-started/dr-quick-start.html["Informationen zum Einrichten und Wiederherstellen von Workloads"^].
+

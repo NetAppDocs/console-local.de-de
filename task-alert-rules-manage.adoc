@@ -14,16 +14,25 @@ summary: Benachrichtigungsregeln in der lokalen Bereitstellung der NetApp Consol
 
 
 [role="lead"]
-Benachrichtigungsregeln in der lokalen Bereitstellung der NetApp Console konfigurieren, um zu steuern, welche Warnungen Benachrichtigungen auslösen, wer sie erhält und wie sie zugestellt werden.
+In der lokalen Deployment von NetApp Console können Benachrichtigungsregeln so konfiguriert werden, dass gesteuert wird, welche Warnungen und Ereignisse Benachrichtigungen auslösen, wer sie erhält und wie sie zugestellt werden.
 
 .Erforderliche Zugriffsrollen
 Superadministrator, Organisationsadministrator, Speicheradministrator, Analyst für Betriebssupport oder eine der Administratorrollen für NetApp Backup and Recovery. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
 
-Benachrichtigungsregeln ermöglichen das Weiterleiten der passenden Warnmeldungen über die für Ihre Umgebung geeigneten Kanäle an die richtigen Personen, während gleichzeitig die Anzahl nicht relevanter Warnmeldungen reduziert wird. Benachrichtigungsregeln ergänzen die Alerts-Seite: Die Warnmeldung wird im Alerts-Workflow untersucht oder behoben, anschließend lässt sich mit Regeln steuern, wie ähnliche Warnmeldungen künftig zugestellt werden.
+Storage-Viewer können Benachrichtigungen anzeigen, aber keine Regeln für Alert-Benachrichtigungen erstellen, ändern oder löschen.
 
-Eine Benachrichtigungsregel ordnet Warnmeldungen anhand von Bedingungen, die Sie definieren, wie Dienst, Schweregrad und Auswirkungsbereich, zu und sendet anschließend eine Benachrichtigung über die von Ihnen ausgewählten Kanäle. Die lokale Console-Bereitstellung enthält eine Standard-Benachrichtigungsregel, die angezeigt und angepasst werden kann, und es besteht die Möglichkeit, eigene benutzerdefinierte Regeln zu erstellen. Regeln können außerdem stummgeschaltet werden, um Benachrichtigungen während geplanter Ereignisse wie Wartungsfenstern vorübergehend zu unterdrücken.
+Mithilfe von Benachrichtigungsregeln leiten Sie die richtigen Warnungen und Ereignisse über die passenden Kanäle an die richtigen Personen weiter und reduzieren gleichzeitig Signale, die für Sie nicht relevant sind. Benachrichtigungsregeln ergänzen die Seiten „Warnungen“ und „Ereignisse“: Sie untersuchen oder beheben eine Warnung oder überprüfen ein Ereignis und steuern anschließend mithilfe von Regeln, wie ähnliche Signale zukünftig zugestellt werden.
+
+Eine Benachrichtigungsregel gilt für *nur Warnungen*, *nur Ereignisse* oder *Warnungen und Ereignisse* sowie für von Ihnen definierte Bedingungen wie Service und Schweregrad und sendet dann eine Benachrichtigung über die von Ihnen ausgewählten Kanäle. Warnungsspezifische Bedingungen, wie z. B. der Auswirkungsbereich, gelten nur, wenn die Regel Warnungen zugeordnet ist. Ereignisspezifische Bedingungen, wie z. B. die Ereigniskategorie, gelten nur, wenn die Regel Ereignissen zugeordnet ist. Das lokale Console Deployment enthält eine Standardbenachrichtigungsregel für kritische Warnungen. Sie können sie anzeigen und anpassen sowie benutzerdefinierte Regeln erstellen. Sie können Regeln auch stummschalten, um Benachrichtigungen während geplanter Ereignisse wie Wartungsfenstern vorübergehend zu unterdrücken.
+
+Benachrichtigungsregeln ändern nicht die Monitore auf der Seite „Monitore“. Sie steuern lediglich Delivery. link:concept-alert-event-rules.html["Informationen zu Alarm- und Ereignismonitoren"].
+
+Mehrere übereinstimmende Regeln können für dieselbe Warnung oder dasselbe Ereignis unabhängig voneinander eine Zustellung auslösen. Die Regeln haben keinen Vorrang voreinander. Wenn also mehr als eine Regel zutrifft, erhält jeder konfigurierte Delivery-Kanal eine Benachrichtigung.
 
 * link:reference-ontap-alerts.html["Informationen zu ONTAP Warnungen in der lokalen NetApp Console-Bereitstellung"]
+* link:reference-e-series-alerts.html["Informationen zu E-Series Warnungen in der lokalen NetApp Console Deployment"]
+* link:reference-storagegrid-alerts.html["Informationen zu StorageGRID Warnungen im lokalen Deployment von NetApp Console"]
+* link:reference-vm-alerts.html["Informationen zu Console lokalen Deployment-VM-Warnungen"]
 
 
 
@@ -48,8 +57,8 @@ Die Seite mit den Benachrichtigungsregeln ist der zentrale Ort, um alle für Ihr
 .Schritte
 . In der linken Navigation *Health > Alerts* auswählen.
 . *Benachrichtigungsregeln* auswählen.
-. Überprüfen Sie die Regeln in der Liste. Jede Regel zeigt ihren aktiven Status, ihren Namen, die überwachten Dienste und Schweregrade, die Rollen, die zum Empfang von Benachrichtigungen berechtigt sind, die aktivierten Zustellungskanäle, das Datum der letzten Änderung und einen eventuell geplanten Stummschaltungszeitraum an.
-. Um eine bestimmte Regel zu finden, können die Filter- und Suchsteuerelemente verwendet werden, um nach aktivem Status, Dienst, Schweregrad, Rolle, Kanal oder Stummschaltungsstatus zu filtern.
+. In der Liste sind die Regeln aufgeführt. Jede Regel zeigt ihren aktiven Status, ihren Namen, die Services und Schweregrade, die sie überwacht, die Rollen, die zum Empfang von Benachrichtigungen berechtigt sind, ihre Auswirkungsbereiche, die aktivierten Delivery-Kanäle, den Zeitpunkt der letzten Änderung und ihren Stummschaltungsstatus.
+. Zum Auffinden einer bestimmten Regel stehen die Filter- und Suchsteuerelemente zum Filtern nach aktivem Status, Services, Schweregrad, Rolle, Auswirkungsbereich, Kanal oder Stummschaltungsstatus zur Verfügung.
 
 
 
@@ -59,8 +68,7 @@ Die Seite mit den Benachrichtigungsregeln ist der zentrale Ort, um alle für Ihr
 
 Erstellen Sie eine Benachrichtigungsregel, um die Bedingungen zu definieren, die eine Benachrichtigung auslösen, und wie diese Benachrichtigung zugestellt wird.
 
-
-NOTE: Die Benachrichtigungsregeln gelten für alle Systeme in der Organisation.
+Eine Benachrichtigungsregel kann auf das gesamte Unternehmen, auf eine oder mehrere Storage-Umgebungen oder auf bestimmte Systeme beschränkt werden, anstatt sie auf jedes System im Unternehmen anzuwenden.
 
 .Beispiel einer Benachrichtigungsregel für kritische Warnmeldungen in allen Systemen
 Angenommen, Sie möchten sicherstellen, dass keine kritische Warnung unbemerkt bleibt, unabhängig davon, von welchem System sie stammt. Es kann eine allgemeine Regel erstellt werden, die alle kritischen Warnungen an die Benachrichtigungen der Console UI für Storage-Administratoren weiterleitet.
@@ -92,26 +100,34 @@ Mit dieser Regel sendet Console local deployment allen Speicheradministratoren d
 .Schritte
 . In der linken Navigation *Health > Alerts* auswählen.
 . *Benachrichtigungsregeln* auswählen und dann *Regel hinzufügen* auswählen.
-. Definieren Sie die Bedingungen, auf die die Regel zutrifft:
+. Unter *Allgemein* ist ein *Regelname* (erforderlich) und optional eine *Regelbeschreibung* einzugeben.
+. Unter *Signaltyp* den *Regeltyp* auswählen: *Nur Benachrichtigungen*, *Nur Ereignisse* oder *Benachrichtigungen und Ereignisse*.
+. Unter *Regelbedingungen* werden die Bedingungen definiert, auf die die Regel zutrifft:
 +
-** *Regelname*: Geben Sie einen kurzen, aussagekräftigen Namen ein. Dieses Feld ist erforderlich.
-** *Regelbeschreibung*: Optional kann zusätzlicher Kontext zum Zweck der Regel eingegeben werden.
 ** *Dienste*: Es kann ein oder mehrere ONTAP oder Plattformdienste ausgewählt werden, auf die die Regel angewendet wird.
-** *Rollen*: Die Zugriffsrollen, die Benutzer haben müssen, um Benachrichtigungen zu erhalten, wenn die Regel ausgelöst wird, können ausgewählt werden.
-** *Schweregrade*: Es kann ausgewählt werden, welche Schweregrade die Regel überwacht, wie zum Beispiel Kritisch, Warnung, Fehler oder Information.
-** *Wirkungsbereiche*: die entsprechenden operativen Bereiche wie Kapazität oder Leistung auswählen.
-** *Warnungen*: Gibt an, dass alle Warnungen gemäß der Richtlinie gemeldet werden.
-** *Systeme*: Gibt an, dass Warnmeldungen, die für alle Systeme in der Organisation gemeldet werden, gemäß der Richtlinie benachrichtigt werden.
+** *Schweregrade*: Hier wird festgelegt, welche Schweregrade die Regel überwacht, z. B. Kritisch, Warnung oder Information.
+** *Storage-Umgebungen*: Optional ist die Auswahl einer oder mehrerer Storage-Umgebungen möglich. Standardwert ist *Alle Storage-Umgebungen*.
+** *Systeme*: Optional können Sie ein oder mehrere Systeme auswählen. Standardmäßig sind *Alle Systeme* ausgewählt.
+** *Storage-Klasse*: Optional können Sie eine Storage-Klasse auswählen, um den Umfang weiter einzugrenzen. Dieses Feld ist nicht verfügbar, wenn der Regeltyp *Nur Ereignisse* lautet.
 
 
-. Wählen Sie die Zustellungskanäle für die Benachrichtigung aus:
+. Unter *Warnbedingungen* (angezeigt, wenn der Regeltyp Warnungen enthält) oder *Ereignisbedingungen* (angezeigt, wenn der Regeltyp Ereignisse enthält) kann die Regel weiter eingeschränkt werden:
++
+** *Auswirkungsbereiche* (Alarmbedingungen): Es werden die entsprechenden Betriebsbereiche ausgewählt, z. B. Kapazität oder Leistung.
+** *Warnungsnamen*: Optional können Sie bestimmte Warnungen auswählen. Standardmäßig ist *Alle Warnungen* ausgewählt.
+** *Ereigniskategorien* (Ereignisbedingungen): Auswahl der abzugleichenden Ereigniskategorien.
+** *Ereignisnamen*: Optional ist die Auswahl bestimmter Ereignisse möglich. Standardmäßig ist *Alle Ereignisse* ausgewählt.
+
+
+. Unter *Wer wird benachrichtigt* werden die *Rollen* ausgewählt, die Benutzer haben müssen, um Benachrichtigungen zu erhalten, wenn die Regel ausgelöst wird.
+. Unter *Zustellungskanäle* erfolgt die Auswahl, wie die Benachrichtigung zugestellt wird:
 +
 ** *E-Mail-Benachrichtigungen*: Sendet Benachrichtigungs-E-Mails an Benutzer mit den ausgewählten Rollen. Erfordert einen konfigurierten E-Mail-Server.
 ** *Webhook Integrationen*: Sendet Alarmdaten an ein externes System. Die Auswahl einer konfigurierten Webhook Integration ist erforderlich.
 ** *Konsolen-UI-Benachrichtigungen*: Zeigt Echtzeit-Benachrichtigungen für Benutzer mit den ausgewählten Rollen an.
 
 
-. Optional kann die Benachrichtigung dieser Regel während eines geplanten Zeitraums, wie zum Beispiel eines Wartungsfensters, unterdrückt werden, indem ein Zeitplan für *Benachrichtigungen stummschalten* festgelegt und eine Wiederholung ausgewählt wird, falls der Stummschaltungszeitraum wiederholt werden soll. Mehrere Stummschaltungsfenster können pro Regel hinzugefügt werden, was für wiederkehrende Wartungszyklen wie wöchentliche Patches nützlich ist.
+. Optional können Sie Benachrichtigungen aus dieser Regel während eines geplanten Zeitraums, z. B. eines Wartungsfensters, unterdrücken, indem Sie einen *Benachrichtigungen stummschalten*-Zeitplan festlegen und einen *Wiederholungstyp* auswählen, wenn sich der Stummschaltungszeitraum wiederholen soll. Sie können pro Regel mehrere Stummschaltungsfenster hinzufügen, was für wiederkehrende Wartungszyklen wie wöchentliche Patches nützlich ist.
 . *Erstellen* auswählen.
 
 
@@ -147,10 +163,10 @@ Sie können einer einzelnen Regel mehrere Stummschaltungsfenster hinzufügen und
 . In der linken Navigation *Health > Alerts* auswählen.
 . *Benachrichtigungsregeln* auswählen.
 . In der Regelliste die Regel suchen, die stummgeschaltet werden soll, und das Aktionsmenü für diese Regel auswählen.
-. *Bearbeiten* auswählen.
+. *Regel bearbeiten* auswählen.
 . Im Abschnitt *Benachrichtigungen stummschalten* das Start- und Enddatum sowie die Uhrzeit für das Stummschaltungsfenster festlegen.
-. Optional kann eine Wiederholung ausgewählt werden, um das Fenster nach einem Zeitplan zu wiederholen.
-. Zum Hinzufügen weiterer Stummschaltfenster *Stummschaltfenster hinzufügen* auswählen und die vorherigen Schritte wiederholen.
+. Optional können Sie einen *Wiederholungstyp* auswählen, um das Fenster nach einem Zeitplan zu wiederholen.
+. Weitere Stummschaltungsfenster lassen sich hinzufügen, indem Sie *Neue Stummschaltungsbenachrichtigung hinzufügen* auswählen und die vorherigen Schritte wiederholen.
 . *Speichern* auswählen.
 
 
@@ -165,7 +181,7 @@ Löschen Sie eine Benachrichtigungsregel, wenn Sie sie nicht mehr benötigen. Du
 . In der linken Navigation *Health > Alerts* auswählen.
 . *Benachrichtigungsregeln* auswählen.
 . In der Regelliste die Regel suchen, die gelöscht werden soll, und das Aktionsmenü für diese Regel auswählen.
-. Im Aktionsmenü die Option *Löschen* auswählen.
+. Im Aktionsmenü erfolgt die Auswahl von *Regel löschen*.
 
 
 
@@ -174,6 +190,8 @@ Löschen Sie eine Benachrichtigungsregel, wenn Sie sie nicht mehr benötigen. Du
 == Verwandte Informationen
 
 * link:task-console-configure-notifications-delivery.html["Benachrichtigungszustellung konfigurieren"]
-* link:concept-console-alerts.html["Informationen zu Konsolenwarnungen"]
+* link:concept-console-alerts.html["Informationen zu Warnungen und Ereignissen"]
+* link:concept-alert-event-rules.html["Informationen zu Alarm- und Ereignismonitoren"]
 * link:task-alerts-monitor.html["Benachrichtigungen anzeigen"]
+* link:task-console-events-monitor.html["Ereignisse anzeigen"]
 

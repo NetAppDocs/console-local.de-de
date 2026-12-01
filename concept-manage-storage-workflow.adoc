@@ -52,19 +52,14 @@ RBAC-Zugriff erforderlich. Es sollte bestätigt sein, dass Zugriff auf die Flott
 * Einheitliche Vorlagen gewährleisten, dass Arbeitslasten gemäß Ihren Standards bereitgestellt werden.
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Vier"]Speicherklassen mit Flotten verknüpfen
-[role="quick-margin-list"]
-* Speicherklassen den Flotten zuordnen, für die sie gelten.
-* Klassen werden den richtigen Flotten zugeordnet, sodass bei der Bereitstellung die korrekten Optionen erscheinen.
-
-
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Fünf"]Volumes oder LUNs bereitstellen
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Vier"]Volumes oder LUNs bereitstellen
 [role="quick-margin-list"]
 * Volumes oder LUNs werden mit der Methode bereitgestellt, die dem jeweiligen Betriebsmodell entspricht.
 * Den Workflow auswählen, der den Vorgehensweisen Ihrer Teams bei der Anforderung, Genehmigung und Bereitstellung von Storage entspricht.
+* Sie können auch eine Storage-Klasse mit einem bereits vorhandenen Volume verknüpfen und diese Verknüpfung später wieder aufheben.
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-6.png["Sechs"]Arbeitslasten überwachen und Abweichungen beheben
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Fünf"]Arbeitslasten überwachen und Abweichungen beheben
 [role="quick-margin-list"]
 * Arbeitslasten werden überwacht, um Abweichungen von den definierten Richtlinien zu erkennen.
 * Nicht konforme Konfigurationen korrigieren, um die Richtlinieneinhaltung wiederherzustellen.

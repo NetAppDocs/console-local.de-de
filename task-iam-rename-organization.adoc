@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-rename-organization.html 
 keywords: rename organization, change organization name, name change, rename, change name, iam, ID, integration, fleet, organization, API, identity and access management 
-summary: Bei Bedarf kann der Name der lokalen NetApp Console-Bereitstellungsorganisation geändert werden. 
+summary: Umbenennen des Unternehmens Ihrer lokalen NetApp Console Deployment sowie Ermitteln der Unternehmens- und Storage-Umgebungs-IDs, die Integrationen und die API erfordern. 
 ---
 = Verwaltung der NetApp Console lokalen Bereitstellungsorganisation und Flotten-IDs
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Bei Bedarf kann der Name der lokalen NetApp Console-Bereitstellungsorga
 
 
 [role="lead"]
-In der lokalen NetApp Console-Bereitstellung hat Ihre NetApp Console-Organisation einen Namen und eine ID. Ein Name für Ihre Organisation kann gewählt werden, um sie zu identifizieren. Möglicherweise ist auch die Organisations-ID für bestimmte Integrationen erforderlich.
+Umbenennen Ihres Unternehmens im lokalen Deployment von NetApp Console sowie Ermitteln der IDs für Unternehmen und Storage-Umgebung, die für Integrationen und die API erforderlich sind.
 
 .Erforderliche Zugriffsrollen
 Super Admin oder Organisationsadministrator. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].

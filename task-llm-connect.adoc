@@ -4,7 +4,7 @@ permalink: task-llm-connect.html
 keywords: LLM, AI, connect, large language model, console assistant, openai, openai-compatible proxy, netapp console 
 summary: Ein unterstützter LLM-Endpunkt kann verbunden werden, um den Konsolenassistenten und die KI-gestützte Verwaltung in der lokalen NetApp Console Bereitstellung zu ermöglichen. 
 ---
-= LLM verbinden und den NetApp Console Assistenten in der NetApp Console lokalen Bereitstellung aktivieren
+= Verbindung Ihres LLM und Aktivierung des Console Assistenten im lokalen NetApp Console Deployment
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -22,10 +22,10 @@ NOTE: Diese Dokumentation zur Verbindung eines LLM mit dem Konsolenassistenten z
 .Erforderliche Zugriffsrollen
 Super Admin oder Organisationsadministrator. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
 
-Nach der Einrichtung öffnen die Benutzer den Konsolenassistenten über das Dashboard und wählen einen Zugriffsmodus aus:
+Nach der Einrichtung öffnen die Benutzer den Console Assistenten im Dashboard und wählen einen Modus aus:
 
 * Im *Nur-Lese-Modus* beantwortet der Assistent Fragen und gibt Hilfestellungen, ohne Änderungen vorzunehmen.
-* Im *Lese/Schreib*-Modus kann der Assistent auf die Speicherinfrastruktur zugreifen. Vor jeder Änderung werden Details zur Überprüfung und Bestätigung angezeigt. Für asynchrone Vorgänge, wie die Volume-Erstellung, wird ein Auftrag erstellt, den Benutzer über den Assistenten einsehen können.
+* Im Lese-/Schreibmodus kann der Assistent auf die Storage-Infrastruktur einwirken. Ob er vor einer Änderung eine Genehmigung anfordert, hängt vom für die jeweilige Fähigkeit ausgewählten Autonomie Level ab. Für asynchrone Operationen, wie z. B. die Erstellung von Volumes, erstellt er einen Job, den Benutzer im Assistenten prüfen können. link:task-console-asst-use.html#console-assistant-capabilities["Hier wird erläutert, wie Sie festlegen, wann die Console fragt, bevor sie handelt."].
 
 
 Um Ihr LLM zu verbinden, einen Anbieterpfad auswählen, Endpunktdetails und API-Schlüssel eingeben und anschließend ein Modell unter *Administration > AI Tools* auswählen. Assistentenaktionen bleiben innerhalb Ihrer Speicherrichtlinien und rollenbasierten Zugriffskontrollen.
@@ -54,7 +54,6 @@ link:reference-llm-supported-models.html["Informationen zu unterstützten LLM-An
 Assistentenfunktionen werden durch eine validierte Anbieterkonfiguration aktiviert, wobei die administrative Kontrolle über die Endpunkt-Anmeldeinformationen erhalten bleibt.
 
 .Schritte
-. Anmeldung bei der lokalen NetApp Console-Bereitstellung.
 . *Administration > AI Tools* auswählen.
 . Das Menü auswählen und anschließend *Bearbeiten* wählen.
 . Unter *Anbietertyp* einen Anbietertyp auswählen.
@@ -72,9 +71,6 @@ link:concept-llm-integration.html["Informationen zur LLM-Integration in der loka
 . Im Feld *API-Schlüssel* den API-Schlüssel aus dem Pfad des ausgewählten Anbieters einfügen.
 . Ein Modell aus der Liste auswählen.
 . Die Konfiguration kann überprüft und anschließend *Speichern* ausgewählt werden.
-+
-Vor dem Speichern der Konfiguration sollten der Anbietertyp, die Endpunkt-URL, der API-Schlüssel und das ausgewählte Modell überprüft werden.
-
 
 
 
@@ -85,8 +81,8 @@ Vor dem Speichern der Konfiguration sollten der Anbietertyp, die Endpunkt-URL, d
 Die Verfügbarkeit des Assistenten und das Genehmigungsverhalten werden bestätigt, sodass sich die Benutzer bei kontrollierten Vorgängen auf die konfigurierte Integration verlassen können.
 
 .Schritte
-. Den *Konsolenassistenten* im *Read only*-Modus öffnen und eine einfache Abfrage ausführen.
-. Den *Konsolenassistenten* im *Lese-/Schreibmodus* öffnen und bestätigen, dass speicherverändernde Aktionen vor der Ausführung eine Benutzerbestätigung erfordern.
+. Der *Console Assistent* kann im Modus *Read-only* geöffnet werden, um eine einfache Abfrage auszuführen.
+. Sie sollten in den *Lese-/Schreibmodus* wechseln, *Storage managen* auf *Fragen* setzen und bestätigen, dass der Assistent vor Änderungen am Storage um Genehmigung bittet.
 . Es sollte überprüft werden, dass die Benutzer, die Aktionsworkflows benötigen, über die erforderlichen rollenbasierten Zugriffskontrollen verfügen.
 
 

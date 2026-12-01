@@ -14,7 +14,7 @@ summary: Referenz für die Kategorien der Sicherheitskonformität von Storage-VM
 
 
 [role="lead"]
-Diese Referenz dient zur Überprüfung der in der lokalen NetApp Console-Bereitstellung angezeigten Sicherheitskonformitätskategorien für Storage VMs (SVM), einschließlich des empfohlenen Werts und der Information, ob sich die einzelnen Kategorien auf den Gesamtkonformitätsstatus auswirken.
+Prüfung der Sicherheits-Compliance-Kategorien der Storage VM (SVM), die im lokalen Deployment von NetApp Console angezeigt werden, einschließlich des empfohlenen Werts und der Angabe, ob sich die jeweilige Kategorie auf den allgemeinen Compliance-Status auswirkt.
 
 Diese Kategorien basieren auf den Sicherheitsstatusprüfungen von ONTAP.
 

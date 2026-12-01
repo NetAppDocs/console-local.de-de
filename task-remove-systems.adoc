@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: task-remove-systems.html 
+keywords: remove storage systems, delete storage systems, permanently delete, fleet, storage management, ONTAP, StorageGRID, E-Series, netapp console local 
+summary: Entfernen eines Storage-Systems aus einer Storage-Umgebung oder dauerhaftes Löschen aus dem lokalen Deployment von NetApp Console. 
+---
+= Entfernen von Storage-Systemen aus dem lokalen NetApp Console Deployment
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Ein Storage-System aus einer Storage-Umgebung zu entfernen, ist dann sinnvoll, wenn es nicht mehr im Rahmen dieser Storage-Umgebung gemanagt werden muss, oder ein System dauerhaft aus dem Unternehmen zu löschen, wenn die lokale Deployment von NetApp Console es überhaupt nicht mehr managen soll.
+
+.Erforderliche Zugriffsrolle
+Unternehmensadministrator oder Superadministrator. link:reference-iam-platform-roles.html#organization-admin-roles["Informationen zu den Administratorberechtigungen des Unternehmens"]. link:reference-iam-platform-roles.html#super-admin-roles["Informationen zu Berechtigungen für Super admin"].
+
+Ein Organisationsadministrator oder Superadministrator kann ein System aus einer Storage-Umgebung entfernen oder dauerhaft aus dem Unternehmen löschen.
+
+
+
+[[remove-a-system-from-a-fleet]]
+== Ein System aus einer Storage-Umgebung entfernen
+
+Eingrenzen des Umfangs einer Storage-Umgebung, ohne das Storage-System selbst oder dessen Zugehörigkeit zu anderen Storage-Umgebungen zu beeinträchtigen.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. *Systeme* auswählen.
+. Mit dem Filter *Storage-Umgebung* wählen Sie die Storage-Umgebung aus, die das System enthält, das Sie entfernen möchten.
+. Nach Auswahl des Systems wird im Aktionsmenü image:icon-action.png["Ein Symbol, das aus drei nebeneinanderliegenden Punkten besteht"] die Option *System entfernen* ausgewählt.
+. Die Option *Aus Storage-Umgebung entfernen* ist auszuwählen.
++
+Das System wird aus der ausgewählten Storage-Umgebung entfernt. Wenn das System zu anderen Storage-Umgebungen gehört, bleibt es in diesen Storage-Umgebungen sichtbar, und das zugrunde liegende Storage-System selbst ist davon nicht betroffen. Wenn das System später wieder zur Storage-Umgebung hinzugefügt werden soll, ist auf der Seite *Systems* die Option *Associate system* auszuwählen.
+
+
+
+
+
+[[permanently-delete-a-system-from-the-organization]]
+== Ein System dauerhaft aus dem Unternehmen löschen
+
+Ein System kann dauerhaft gelöscht werden, wenn es nirgendwo im Unternehmen mehr gemanagt werden soll. Dabei ist zu beachten, dass es zum Managen erneut hinzugefügt werden muss.
+
+
+NOTE: Diese Option ist nur verfügbar, wenn das System zu einer einzigen Storage-Umgebung gehört und Sie die Rolle des Unternehmensadministrators oder Superadministrators haben.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. *Systeme* auswählen.
+. Mit dem Filter *Storage-Umgebung* wählen Sie die Storage-Umgebung aus, die das System enthält, das Sie entfernen möchten.
+. Nach Auswahl des Systems wird im Aktionsmenü image:icon-action.png["Ein Symbol, das aus drei nebeneinanderliegenden Punkten besteht"] die Option *System entfernen* ausgewählt.
+. Das Kontrollkästchen *Dieses System aus der Storage-Umgebung und dem Unternehmen entfernen. Die Daten werden nach Ablauf der Aufbewahrungsfrist gelöscht.*
+. Die Option *Aus Unternehmen entfernen* auswählen.
++
+Das System wird aus der Storage-Umgebung und dem Unternehmen entfernt. NetApp Console lokales Deployment löscht die Systemdaten, wenn die Aufbewahrungsfrist abläuft. Wenn das System vorher wieder hinzugefügt wird, werden seine Daten und sein Verlauf wiederhergestellt.
+
++
+** link:task-add-systems.html["Informationen zum Hinzufügen von Storage-Systemen"]
+** link:task-update-system-credentials.html["Informationen zum Aktualisieren der Zugangsdaten für das Storage-System"]
+
+
+

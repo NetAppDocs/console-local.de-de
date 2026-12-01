@@ -72,5 +72,8 @@ Kapazitätsanalyse:: Anzeigen, wie sich der physische Speicherplatz und der verf
 
 Die Prognosefunktion in jedem Analysebereich ermöglicht eine Erweiterung des Diagrammzeitraums über den aktuellen Zeitpunkt hinaus und eine Projektion zukünftiger Werte basierend auf dem beobachteten Trend. Eine gestrichelte Linie unterscheidet Prognosewerte von Ist-Daten. Der Analysator zeigt zudem eine Hinweisnachricht an, wenn die Prognose auf eine wahrscheinliche Überschreitung eines Schwellenwerts hinweist, einschließlich einer geschätzten Zeit bis zur Überschreitung.
 
+
+NOTE: Wenn Sie von Active IQ Unified Manager migriert haben, zeigen einige Diagramme Ihren importierten Verlauf an. link:reference-aiqum-metrics-mapping.html["Hier erfahren Sie, welche Diagramme den importierten Verlauf anzeigen und welcher Verlauf nicht übernommen wird."]
+
 .Verwandte Informationen
 link:task-analyzer-volume-latency-investigate.html["Hohe Latenz auf einem Volumen untersuchen"]. link:task-analyzer-volume-throughput-investigate.html["Untersuchung hoher Anforderungen an den Durchsatz eines Volumes"]. link:task-analyzer-volume-capacity-investigate.html["Kapazitätswachstum eines Volumens untersuchen"]. link:reference-workload-analyzer-metrics.html["Informationen zu den Metriken des Workload Analyzers in der lokalen NetApp Console-Bereitstellung"].

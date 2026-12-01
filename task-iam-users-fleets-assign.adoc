@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-users-fleets-assign.html 
 keywords: assign members, fleet, folder, access control, roles, storage management, netapp console 
-summary: Mitgliedszugriffszuweisungen für Ordner und Speicherflotten in der lokalen NetApp Console-Bereitstellung prüfen oder ändern. 
+summary: Überprüfung oder Änderung der Mitglieder, die im lokalen NetApp Console Deployment Zugriff auf einen Ordner oder eine Storage-Umgebung haben. 
 ---
 = Flottenzugriffszuweisungen in der lokalen NetApp Console-Bereitstellung anzeigen oder ändern
 :hardbreaks:
@@ -14,7 +14,9 @@ summary: Mitgliedszugriffszuweisungen für Ordner und Speicherflotten in der lok
 
 
 [role="lead"]
-Auditieren oder ändern Sie die Zugriffszuweisungen von Mitgliedern für Ordner und Storage Fleets in der lokalen NetApp Console-Bereitstellung. Ordner- und Fleet-Administratoren arbeiten typischerweise mit dieser Ansicht, da sie nur die Bereiche anzeigt, die sie verwalten.
+Überprüfung oder Änderung der Mitglieder, die im lokalen NetApp Console Deployment Zugriff auf einen Ordner oder eine Storage-Umgebung haben.
+
+Ordner- und Fleet-Administratoren arbeiten typischerweise mit dieser Ansicht, da sie nur die Bereiche anzeigt, die sie verwalten.
 
 .Erforderliche Zugriffsrollen
 Superadministrator, Organisationsadministrator oder Ordner- oder Flottenadministrator. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
@@ -62,7 +64,7 @@ Um ein neues Mitglied hinzuzufügen und ihm seine erste Rolle zuzuweisen, sollte
 ** *Mitgliedsrolle ändern*: Für jedes Mitglied mit einer anderen Rolle als Organization admin die bestehende Rolle auswählen und eine neue Rolle festlegen. Die Änderung gilt nur für diesen Bereich; Rollen, die von einem höheren Bereich geerbt wurden, werden hier nicht angezeigt.
 ** *Mitgliedszugriff in diesem Bereich entfernen*: Für ein Mitglied, dessen Rolle direkt in diesem Ordner oder dieser Flotte definiert ist, wird durch das Entfernen der Rolle der Zugriff in diesem Bereich widerrufen. Dadurch wird das Mitglied nicht aus Ihrer Organisation entfernt und Rollen in anderen Bereichen bleiben unberührt.
 +
-link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Ein Mitglied aus Ihrer Organisation entfernen"].
+link:task-iam-manage-roles.html#remove-a-member-from-your-organization["Löschen eines Mitglieds aus Ihrem Unternehmen"].
 
 
 

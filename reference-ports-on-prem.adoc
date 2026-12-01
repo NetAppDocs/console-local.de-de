@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: reference-ports-on-prem.html 
-keywords: networking, network requirements, ports, on-premises, TCP, UDP, firewall, connectivity requirements, Console local, Console local connectivity, netapp console local, inbound ports, OVA 
-summary: Die NetApp Console lokale OVA-Bereitstellung verwaltet ihre eigene interne Firewall. Wenn in Ihrer Umgebung eine externe Firewall-Richtlinie für die VM gilt, müssen die folgenden eingehenden Ports von Ihren Management-Hosts aus erreichbar sein. 
+keywords: networking, network requirements, ports, inbound ports, outbound ports, allowed ports, blocked ports, on-premises, TCP, UDP, firewall, SSH, HTTPS, NTP, proxy, connectivity requirements, Console local, netapp console local, outbound domains, allow domains, AWS credentials, Azure credentials, AutoSupport, ASUP, support.netapp.com, 5.1.0, 9083 
+summary: Eingehende Ports, die die lokale Deployment von NetApp Console zulässt oder blockiert, sowie der ausgehende Port, die Domänen und die URL, die für NTP, Anmeldeinformationen und AutoSupport benötigt werden. 
 ---
-= Eingehende Ports für die lokale NetApp Console-Bereitstellung
+= Netzwerkanforderungen für das lokale Deployment von NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,39 +14,89 @@ summary: Die NetApp Console lokale OVA-Bereitstellung verwaltet ihre eigene inte
 
 
 [role="lead"]
-Die NetApp Console lokale OVA-Bereitstellung verwaltet ihre eigene interne Firewall. Wenn in Ihrer Umgebung eine externe Firewall-Richtlinie für die VM gilt, müssen die folgenden eingehenden Ports von Ihren Management-Hosts aus erreichbar sein.
+Eine Übersicht über die eingehenden Ports, die NetApp Console local deployment zulässt oder blockiert, sowie über den ausgehenden Zugriff, der erforderlich ist, damit Sie den Netzwerkzugriff vor der Installation oder dem Upgrade konfigurieren können.
 
-[cols="10,10,80"]
+
+
+[[allowed-inbound-ports-for-netapp-console-local-deployment]]
+[[allowed-inbound-ports]]
+== Zulässige eingehende Ports für das lokale Deployment von NetApp Console
+
+Ab Release 5.1.0 erlaubt das Console local deployment nach einer Neuinstallation oder einem Upgrade eingehenden TCP-Datenverkehr aus Ihrem Netzwerk nur noch über die Ports 22, 443 und 6443. Die VM-Firewall des Console local deployment setzt diese Richtlinie durch und blockiert den gesamten anderen eingehenden Datenverkehr. NetApp unterstützt keine Ausnahmen von dieser Positivliste.
+
+[IMPORTANT]
+====
+Vor dem Upgrade auf Version 5.1.0 sollten Integrationen oder Verwaltungsprozesse identifiziert werden, die blockierte Ports verwenden, und auf einen zulässigen Port verschoben werden, z. B. HTTPS auf Port 443. Integrationen, die blockierte Ports verwenden, funktionieren nach dem Upgrade nicht mehr, und das Upgrade warnt nicht davor. Wenn beispielsweise über TCP-Port 9083 auf die Weboberfläche zugegriffen wird, sollte die URL so geändert werden, dass HTTPS auf TCP-Port 443 verwendet wird.
+
+====
+Wenn Ihr Netzwerk eine externe Firewall vor der VM verwendet, müssen in dieser Firewall die folgenden eingehenden Ports zugelassen sein. Ports 22 und 6443 müssen auf die angegebenen Quellen und Bedingungen beschränkt werden.
+
+[cols="10,10,40,40"]
 |===
-| Port | Protokoll | Zweck 
+| Port | Protokoll | Zweck | Wann dies erlaubt sein sollte 
 
 
-| 22 | TCP | SSH für Fernwartung und Zugriff auf die Diagnoseshell 
+| 22 | TCP | SSH-Zugriff für autorisierte Wartung und Diagnose | Nur von autorisierten Management-Hosts und nur dann, wenn für die Wartung SSH-Zugriff erforderlich ist 
 
 
-| 123 | UDP | NTP zur Zeitsynchronisation 
+| 443 | TCP | HTTPS-Zugriff auf die Weboberfläche des lokalen Console Deployment | Aus Netzwerken, die Zugriff auf die Weboberfläche benötigen 
 
 
-| 2379 | TCP | etcd Client API für RKE2 Control-Plane etcd Client Traffic 
-
-
-| 2380 | TCP | etcd Peer Port für die etcd Mitglied-zu-Mitglied-Replikation 
-
-
-| 6443 | TCP | Kubernetes API Server für kubectl- und RKE2-API-Zugriff 
-
-
-| 8472 | UDP | Canal/Flannel VXLAN Overlay für Pod-zu-Pod-Datenverkehr zwischen RKE2-Knoten 
-
-
-| 9091 | TCP | Calico Felix Metriken-Endpunkt für CNI-Gesundheit und Metriken 
-
-
-| 9100 | TCP | Prometheus node_exporter für das Scraping von Host-Metriken 
-
-
-| 9345 | TCP | RKE2 Supervisor und Server-Registrierungsendpunkt 
-
-
-| 10250 | TCP | Kubelet API für metrics-server und kube-apiserver zu kubelet 
+| 6443 | TCP | Zugriff auf die Plattform-API | Nur von autorisierten Management Hosts und nur dann, wenn NetApp Sie anweist, die Plattform API zu verwenden 
 |===
+
+
+[[blocked-inbound-ports-for-netapp-console-local-deployment]]
+[[blocked-inbound-ports]]
+== Blockierte eingehende Ports für das lokale Deployment von NetApp Console
+
+Bei einem lokalen Deployment von Console werden alle anderen eingehenden Ports blockiert, einschließlich der folgenden:
+
+* TCP 21 (FTP)
+* TCP 23 (Telnet)
+* TCP 80 (HTTP)
+* TCP 8000
+* TCP 8080
+* TCP 8088
+* TCP 8888
+* TCP 9083
+
+
+link:reference-local-known-limitations.html["Bekannte Einschränkungen für Console lokales Deployment"] sollte vor der Installation oder dem Upgrade auf entsprechende Einschränkungen geprüft werden.
+
+
+
+[[required-outbound-ntp-port-for-netapp-console-local-deployment]]
+[[required-outbound-ntp-port]]
+== Erforderlicher ausgehender NTP Port für das lokale Deployment von NetApp Console
+
+Für die Zeitsynchronisierung muss die lokale Deployment-VM von Console Ihre Network Time Protocol (NTP)-Server über UDP-Port 123 erreichen können.
+
+
+
+[[required-outbound-domains-for-aws-and-azure-credentials-in-netapp-console-local-deployment]]
+[[required-outbound-domains-for-cloud-credentials]]
+== Erforderliche ausgehende Domänen für AWS- und Azure-Anmeldeinformationen im lokalen Deployment von NetApp Console
+
+Für das Hinzufügen von AWS- oder Azure-Anmeldeinformationen müssen die folgenden ausgehenden Verbindungen von der VM des Console lokalen Deployments zulässig sein. Wenn für das Console lokale Deployment ein Proxyserver konfiguriert ist, müssen die Domänen auch auf dem Proxy zulässig sein. Diese Regeln für ausgehende Verbindungen sind von den eingehenden Ports getrennt, die das Console lokale Deployment zulässt.
+
+[cols="30,8,12,20,30"]
+|===
+| Domäne | Port | Protokoll | Erforderlich, um | Wird verwendet für 
+
+
+| `sts.us-east-1.amazonaws.com` | 443 | TCP (HTTPS) | AWS-Anmeldeinformationen hinzufügen | Zugriffsschlüssel überprüfen und die zugehörige AWS account ID auslesen 
+
+
+| `login.microsoftonline.com` | 443 | TCP (HTTPS) | Azure-Anmeldeinformationen hinzufügen | Anmeldung des Dienstprinzipals bei Microsoft Entra ID 
+
+
+| `management.azure.com` | 443 | TCP (HTTPS) | Azure-Anmeldeinformationen hinzufügen | Auflisten der Azure-Abonnements, auf die der Dienstprinzipal zugreifen kann 
+|===
+
+
+[[required-outbound-url-for-autosupport-in-netapp-console-local-deployment]]
+[[required-outbound-url-for-autosupport]]
+== Erforderliche ausgehende URL für AutoSupport im lokalen NetApp Console Deployment
+
+Die Console local deployment VM muss  `https://support.netapp.com/put/AsupPut` über HTTPS (TCP 443) erreichen können, damit AutoSupport Nachrichten den NetApp Support erreichen. Wenn ein Proxyserver für Console local deployment konfiguriert ist, muss die URL auch auf dem Proxy zugelassen werden.

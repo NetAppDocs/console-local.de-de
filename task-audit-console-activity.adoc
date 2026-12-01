@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-audit-console-activity.html 
-keywords: administer, monitor, timeline, notifications, alerts, events, notification center, email, audit page, audit action 
-summary: 'Benutzeraktivitäten (sowohl über die Benutzeroberfläche als auch über die API initiiert) können auf der Audit-Seite überprüft werden, und der Status der von der Console ausgeführten Vorgänge kann überwacht werden, um festzustellen, ob Probleme vorliegen, die behoben werden müssen. Der Status kann auf der Audit-Seite eingesehen oder das Revisionsprotokoll so konfiguriert werden, dass es an den eigenen Syslog-Server gesendet wird.' 
+keywords: administer, monitor, audit log, audit logs, activity log, audit trail, who changed, compliance, request ID, CSV export, view audit logs, audit activity, auditable actions, services, search, filter, API request, Console assistant workflows, correlation ID, ONTAP audit, SIEM, Splunk, CSV, download audit logs, export audit logs, webhook, webhook destination, select destinations, deactivate destination 
+summary: Suche in Revisionsprotokollen, Überprüfung von API-Anfragen und Workflows des Console Assistenten, Nachverfolgung von Aktionen bis zu ONTAP sowie Export von Protokollen im lokalen Deployment von NetApp Console. 
 ---
-= Audit NetApp Console lokale Bereitstellungsaktivität
+= Suche, Nachverfolgung und Export von Audit-Protokollen im lokalen Deployment von NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,61 +14,193 @@ summary: 'Benutzeraktivitäten (sowohl über die Benutzeroberfläche als auch ü
 
 
 [role="lead"]
-Administrative Aktivitäten werden während Compliance-Prüfungen dokumentiert, um Zugriffsänderungen zu verifizieren und einen Nachweis der Aktionen in der NetApp Console lokalen Bereitstellung zu erhalten.
+Es kann ermittelt werden, wer Ressourcen im lokalen Deployment von NetApp Console geändert hat, indem Revisionsprotokolle durchsucht, nachverfolgt, heruntergeladen und exportiert werden, um Incident-Untersuchungen und Compliance-Prüfungen zu unterstützen.
 
 .Erforderliche Rollen
-Super Admin, Organization Admin, Ordner- und Flotten-Admin, Operations Support Analyst, Super Viewer, Organization Viewer oder Ordner- und Flotten-Viewer. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
-
-Sie können die Revisionsaktivitäten in der lokalen NetApp Console-Bereitstellung anzeigen und eine CSV-Datei des Revisionsprotokolls herunterladen.
+Superadministrator, Organisationsadministrator, Ordner- oder Storage-Umgebungsadministrator, Analyst für den operativen Support, Superbetrachter oder Organisationsbetrachter link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
 
 
 
+[[what-the-audit-logs-record]]
+== Was die Revisionsprotokolle aufzeichnen
+
+Revisionsprotokolle zeichnen Aktivitäten in Ihrem Unternehmen auf, einschließlich der Aktionen, die Benutzer, APIs, Dienstkonten und der Console Assistant ausführen.
+
+Console lokale Deployment-Ereignisse umfassen die folgenden Aktivitätsarten:
+
+* Identitäts- und Zugriffsmanagement (IAM): die Verwaltung Ihres Unternehmens, z. B. das Hinzufügen von Benutzern, das Erstellen von Storage-Umgebungen und das Zuordnen von Ressourcen.
+* Storage-Management: Verwaltung von Storage-Ressourcen, einschließlich manueller, automatisierter und KI-gestützter (agentenbasierter) Provisionierung.
+* Console Administration: Verwaltung von Systemeinstellungen, Konfiguration von Integrationen und andere administrative Aufgaben.
+
+
+link:reference-audit-actions-services.html["Informationen zu den Services, Aktionen und Spalten auf der Seite „Audit“"].
+
+
+
+[[search-and-filter-audit-activity]]
 [[audit-user-activity-from-the-audit-page]]
-== Benutzeraktivitäten auf der Seite „Audit“ prüfen
+== Revisionsaktivitäten suchen und filtern
 
-Administrative Aktivitäten werden überwacht, um Änderungen in Ihrer lokalen NetApp Console-Bereitstellung nachzuverfolgen, wenn Vorfälle gelöst oder die operative Verantwortlichkeit überprüft wird.
+Mit der Audit-Seite lassen sich die benötigten Ereignisse eingrenzen, z. B. Änderungen im Identitäts- und Zugriffsmanagement. Dadurch kann nachvollzogen werden, wer Ressourcen geändert hat, und Sicherheitsuntersuchungen werden unterstützt.
 
-Die Seite „Revisionsprotokoll“ zeigt die Aktionen an, die Benutzer innerhalb Ihrer Organisation durchgeführt haben. Beispielsweise lässt sich nachvollziehen, wer ein Mitglied zu einer Organisation hinzugefügt hat, bestätigen, dass ein Benutzer eine Flotte gelöscht hat, oder andere Speicherverwaltungsaktionen einsehen, die Benutzer in Ihrer Organisation durchführen.
-
-Die Revisionsprotokolle zeigen Aktivitäten für die folgenden Dienste:
-
-* Mandantenfähigkeit: Aktionen im Zusammenhang mit der Verwaltung Ihrer Organisation, wie das Hinzufügen von Benutzern, das Erstellen von Flotten und das Zuordnen von Ressourcen.
-* Speicherverwaltung: Aktionen im Zusammenhang mit der Verwaltung Ihrer Speicherressourcen.
-* Föderation: Maßnahmen im Zusammenhang mit der Verwaltung von Föderationen, wie das Erstellen von Föderationen und das Hinzufügen oder Entfernen von föderierten Organisationen.
-
+Beispielsweise zeigt der Filter *Service* bei der Einstellung *Tenancy* Aktionen für Identitäts- und Zugriffsmanagement an, der Filter *Resource* Aktionen für eine bestimmte Ressource und der Filter *User* Aktionen eines bestimmten Benutzerkontos.
 
 .Schritte
 . *Verwaltung > Revisionsprotokoll* auswählen.
-. Mit den Filtern oberhalb der Tabelle lässt sich die Revisionsprotokoll-Aktivität nach Zeitbereich, Dienst, Aktion, Ressource, Benutzer oder Status eingrenzen.
-
-
-Die Prüfprotokolleinträge zeigen den Benutzer an, der die Aktion ausgeführt hat, sofern die Identität des Benutzers ermittelt werden kann. Kann die Identität des Benutzers nicht ermittelt werden, wird der Benutzername  `auth0Id`anstelle seines Namens angezeigt.
-
-+ Beispielsweise kann der Filter *Service* verwendet werden, um Aktionen anzuzeigen, die sich auf einen bestimmten Dienst beziehen, oder der Filter *User* kann verwendet werden, um Aktionen anzuzeigen, die sich auf ein bestimmtes Benutzerkonto beziehen.
-
-
-
-[[filter-audit-logs-for-identity-and-access-management-actions]]
-=== Revisionsprotokolle nach Aktionen im Bereich Identitäts- und Zugriffsmanagement filtern
-
-Änderungen im Zugriffsmanagement können überprüft werden, um festzustellen, wer organisatorische Ressourcen geändert hat, und um genaue Sicherheitsuntersuchungen zu unterstützen.
-
-.Schritte
-. *Verwaltung > Revisionsprotokoll* auswählen.
-. Verwenden Sie die Filter, um die Ergebnisse einzugrenzen. *Service* auswählen und dann *Tenancy* auswählen.
-. Mit den anderen Filtern lassen sich die Ergebnisse weiter verfeinern.
+. Mit den Filtern oberhalb der Tabelle lässt sich die Aktivität nach *Zeit*, *Dienst*, *Aktion*, *Ressource*, *Benutzer* oder *Status* eingrenzen.
 +
-Beispielsweise kann der Filter *User* verwendet werden, um IAM-Aktionen anzuzeigen, die von einem bestimmten Benutzerkonto ausgeführt wurden.
+Die Tabelle wird aktualisiert, sobald Sie die Filter ändern.
+
++
+Einige Spalten sind standardmäßig ausgeblendet. Mit der Spaltenauswahl am Ende der Tabellenüberschrift lassen sich Spalten ein- oder ausblenden.
 
 
 
 
 
-[[download-audit-logs-from-the-audit-page]]
-=== Audit-Protokolle von der Audit-Seite herunterladen
+[[review-the-api-request-for-an-action]]
+== Prüfung der API-Anfrage für eine Aktion
 
-Ein unabhängiger Nachweis der organisatorischen Maßnahmen bleibt erhalten, um Compliance-Prüfungen und zukünftige Vorfallsuntersuchungen zu unterstützen. Die heruntergeladene CSV-Datei enthält alle Spalten des Revisionsprotokolls, auch wenn Filter angewendet oder die angezeigten Spalten geändert werden.
+Durch Überprüfen der API-Anfrage hinter einer Aktion lässt sich bestätigen, was ein Benutzer oder Service von Console local deployment angefordert hat.
 
 .Schritte
-. Auf der Seite *Audit* das Download-Symbol in der oberen rechten Ecke der Tabelle auswählen.
+. *Verwaltung > Revisionsprotokoll* auswählen.
+. In der Tabelle finden Sie die Aktion, z. B. *AddWorkingEnvironment* oder *Benutzer aktualisieren*.
+. Wenn Sie auf die Zeile zeigen, können Sie anschließend ganz rechts in der Zeile das Detailsymbol auswählen.
++
+Die Zeile wird erweitert und zeigt die API-Anfrage einschließlich der Methode, URL und des Bodys an.
+
+
+
+
+
+[[review-console-assistant-workflows]]
+== Prüfung der Arbeitsabläufe des Console Assistenten
+
+In der Audittabelle kann ein Workflow des Console Assistenten gefunden und die vom Assistenten durchgeführten Aktionen einschließlich der Systemempfehlungen geprüft werden, sodass ersichtlich ist, was der Assistent vorgeschlagen hat.
+
+Die Seite „Audit“ listet keine schreibgeschützten Fragen auf, die Sie dem Console Assistenten stellen.
+
+.Schritte
+. *Verwaltung > Revisionsprotokoll* auswählen.
+. In der Tabelle ist die Zeile *Console assistant workflow* zu finden.
++
+Zum Eingrenzen der Tabelle kann für *Service* *Console Assistant* oder für *Action* *Console assistant workflow* festgelegt werden.
+
+. Auswahl des Pfeils neben der Zeile.
++
+Der Workflow wird erweitert, um die Aktionen anzuzeigen, die der Assistent ausgeführt hat, zum Beispiel *Storage-Management-Tool ausgeführt*.
+
+. Für die Prüfung der Details einer Aktion können Sie auf die entsprechende Zeile zeigen und das Detailsymbol ganz rechts in der Zeile auswählen.
+
+
+
+
+[[trace-an-action-in-netapp-console-local-deployment-to-ontap-with-a-correlation-id]]
+[[trace-console-action-to-ontap]]
+== Nachverfolgung einer Aktion im lokalen Deployment von NetApp Console zu ONTAP mit einer Korrelations-ID
+
+Den Benutzer und das Audit-Ereignis hinter einer Änderung auf einem ONTAP System können Sie ermitteln und sie im Revisionsprotokoll und in den ONTAP Revisionsprotokollen abgleichen.
+
+Jeder Vorgang hat eine Korrelations-ID. Dieselbe ID erscheint im Audit-Ereignis und in den ONTAP Revisionsprotokollen, und bei einem lokalen Console Deployment wird sie dem Kommentar des ONTAP Objekts hinzugefügt, das der Vorgang erstellt oder aktualisiert. Beide Revisionsprotokolle nennen den Benutzer, der den Vorgang ausgeführt hat, und keinen generischen Benutzer. Mit der ID lässt sich in Ihrem Tool für Security Information and Event Management (SIEM), z. B. Splunk, eine einzige Zeitleiste des Vorgangs erstellen.
+
+Wenn Sie beispielsweise ein Volume mit dem Namen `vol_01` erstellen, zeigen das Audit-Ereignis und der `vol_01` Kommentar dieselbe ID an, z. B. `correlationId:8bcf2f56-a56f-4e24-bd62-55aeed13b74f`.
+
+.Schritte
+. *Verwaltung > Revisionsprotokoll* auswählen.
+. In der Tabelle finden Sie das nachzuverfolgende Ereignis.
+. Am Ende des Tabellenkopfs steht die Spaltenauswahl zur Verfügung, mit der die Spalte *Correlation ID* angezeigt werden kann; anschließend kann die ID für das Ereignis kopiert werden.
++
+Die Spalte *Korrelations-ID* ist standardmäßig ausgeblendet. Sie können die Tabelle nicht nach der Korrelations-ID filtern, diese ist jedoch in der CSV-Datei und der API enthalten.
+
+. Die Suche in Ihrem SIEM-Tool oder in den ONTAP Revisionsprotokollen erfolgt nach `correlationId:<ID>`, wobei `<ID>` durch die kopierte ID ersetzt wird. link:https://docs.netapp.com/us-en/ontap/system-admin/ontap-implements-audit-logging-concept.html["Informationen zur ONTAP Revisionsprotokollierung"^].
+
+
+
+NOTE: Bei der lokalen Console Deployment bleibt der vorhandene Kommentartext erhalten und wird beim Erstellen oder Aktualisieren eines Objekts um die Korrelations-ID ergänzt. Beim Lesen oder Löschen eines Objekts wird der Kommentar nicht geändert.
+
+
+
+[[download-audit-logs-as-a-csv-file]]
+== Herunterladen von Revisionsprotokollen als CSV-Datei
+
+Ein unabhängiges Protokoll organisatorischer Maßnahmen für Compliance-Prüfungen und Incident-Untersuchungen.
+
+.Schritte
+. *Verwaltung > Revisionsprotokoll* auswählen.
+. Filter für die herunterzuladenden Ereignisse anwenden.
+. Die Auswahl des Download-Symbols erfolgt oberhalb der Tabelle.
++
+Die CSV-Datei enthält die Ereignisse, die Ihren Filtern entsprechen, und umfasst alle Spalten.
+
+
+
+
+
+[[export-audit-logs-to-external-applications]]
+== Audit-Protokolle in externe Anwendungen exportieren
+
+Der Export von Revisionsprotokollen in Applikationen ermöglicht die Benachrichtigung Ihres Teams oder das Starten von Prüf-Workflows, wenn Konfigurationsänderungen oder andere aufgezeichnete Aktionen Aufmerksamkeit erfordern.
+
+
+
+[[create-a-webhook-destination]]
+=== Erstellung eines Webhook-Ziels
+
+Erstellung des ersten Webhook-Ziels, damit eine externe Applikation auf aufgezeichnete Aktivitäten reagieren kann.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Audit > Webhooks*.
+. Die Auswahl erfolgt über *Webhook konfigurieren*.
++
+Diese Schaltfläche wird nur angezeigt, wenn keine Webhooks vorhanden sind. Wenn Webhooks vorhanden sind, erfolgt deren Auswahl stattdessen als Ziele.
+
+. Erforderlich sind die Eingabe der Details für die empfangende Applikation, das Testen des Webhooks und das anschließende Speichern. link:task-console-configure-notifications-delivery.html#configure-a-webhook["Informationen zur Konfiguration eines Webhooks"].
+
+
+.Ergebnis
+Sie kehren zur Seite *Webhooks* zurück, und der neue Webhook erscheint in der Tabelle als aktiviert.
+
+
+
+[[select-existing-webhook-destinations]]
+=== Auswahl vorhandener Webhook-Ziele
+
+Revisionsprotokolle können in Applikationen exportiert werden, die bereits Webhooks verwenden, damit deren Workflows auf aufgezeichnete Aktivitäten reagieren können.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Audit > Webhooks*.
+. Sie wählen *Select destinations* aus.
+. Die Auswahl erfolgt über das Kästchen neben jedem Webhook-Ziel, das verwendet werden soll.
+. Bestätigung Ihrer Auswahl.
+
+
+.Ergebnis
+Die ausgewählten Webhooks erscheinen in der Tabelle der Webhook-Ziele.
+
+
+
+[[deactivate-a-webhook-destination]]
+=== Webhook-Ziel deaktivieren
+
+Der Export von Revisionsprotokollen an eine Applikation sollte beendet werden, sobald sie im Workflow nicht mehr benötigt werden.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Audit > Webhooks*.
+. In der Zeile für das Ziel den Schalter *Aktiviert* deaktivieren.
+
+
+.Ergebnis
+Console des lokalen Deployments exportiert keine Revisionsprotokolle mehr an das Zielsystem.
+
+
+
+[[edit-refresh-or-remove-a-webhook-destination]]
+=== Webhook-Ziel bearbeiten, aktualisieren oder entfernen
+
+Möglichkeiten sind das Ändern des Ziels eines Webhooks, das Überprüfen seines Delivery-Status oder das Beenden des Sendens von Revisionsprotokollen an dieses Ziel.
+
+* link:task-console-configure-notifications-delivery.html#edit-a-webhook["Ein Webhook-Ziel bearbeiten"]
+* link:task-console-configure-notifications-delivery.html#refresh-a-webhook-destination["Aktualisierung eines Webhook-Ziels"]
+* link:task-console-configure-notifications-delivery.html#remove-a-webhook-destination-from-audit-log-export["Webhook-Ziel aus dem Revisionsprotokoll-Export entfernen"]
 

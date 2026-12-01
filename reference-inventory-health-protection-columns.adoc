@@ -1,0 +1,175 @@
+---
+sidebar: sidebar 
+permalink: reference-inventory-health-protection-columns.html 
+keywords: inventory, health view, protection view, columns, SnapMirror, SMB security, NFS shares, column picker, netapp console local 
+summary: Referenz für die Objektregisterkarten und Spalten, die in den Bestandsansichten für Systemstatus und Schutz im lokalen Deployment von NetApp Console verfügbar sind. 
+---
+= Inventarspalten für Systemstatus und Schutz im lokalen NetApp Console Deployment
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Eine Übersicht darüber, welche Objektregisterkarten in den Inventaransichten *Health* und *Protection* verfügbar sind und welche Spalten standardmäßig angezeigt werden oder über die Spaltenauswahl verfügbar sind.
+
+Die Spalte *Name* (bzw. *Mountpfad* bei NFS-Freigaben) jedes Tabs ist gesperrt und wird immer angezeigt. Weitere Spalten lassen sich über die Spaltenauswahl ein- und ausblenden. Standardmäßig werden die Spalten angezeigt; weitere Spalten sind standardmäßig deaktiviert, können aber aktiviert werden.
+
+
+
+[[tab-availability-by-view]]
+== Registerkartenverfügbarkeit nach Ansicht
+
+[cols="30,20,20"]
+|===
+| Registerkarte „Objekt“ | Systemzustand | Schutz 
+
+
+| Systeme | Aktiviert | Aktiviert 
+
+
+| SVMs | Aktiviert | Aktiviert 
+
+
+| Volumes | Aktiviert | Aktiviert 
+
+
+| LUNs | Aktiviert | Ausgegraut 
+
+
+| Nodes | Aktiviert | Ausgegraut 
+
+
+| Lokale Tiers | Aktiviert | Ausgegraut 
+
+
+| SMB Shares | Aktiviert | Ausgegraut 
+
+
+| NFS-Freigaben | Aktiviert | Ausgegraut 
+
+
+| Schnittstellen | Aktiviert | Ausgegraut 
+
+
+| Ports | Aktiviert | Ausgegraut 
+
+
+| Qtrees | Ausgegraut | Ausgegraut 
+
+
+| NVMe-Namespaces | Ausgegraut | Ausgegraut 
+|===
+Ein ausgegrauter Tab ist nicht Teil des Nutzungserlebnisses dieser Ansicht.
+
+
+
+[[health-view-columns]]
+== Spalten der Systemstatusansicht
+
+[cols="20,45,35"]
+|===
+| Tab | Standardspalten | Verfügbare Spalten 
+
+
+| Systeme | Clusterstatus, Anzahl ausgefallener Festplatten, Anzahl defekter Shelfs, ausgefallene Ports, beeinträchtigte HA-Paare, aktive kritische Warnmeldungen, letzte erfolgreiche Abfrage | Knotenanzahl, Version, IP-Adresse 
+
+
+| SVMs | SVM Status, Subtyp, Betriebs- und Verwaltungsstatus, aktive kritische Warnmeldungen, System |  
+
+
+| Volumes | Volume-Status, Verbindung eingehängt, FlexGroup Systemstatus, aktive kritische Warnungen, Storage VM, System |  
+
+
+| LUNs | LUN-Status, Mapping-Status, Anzahl der Initiatoren, aktive kritische Warnmeldungen, Volume, Storage VM, System | LUN-Pfad, Knoten 
+
+
+| Nodes | Knotenstatus, HA-Status, ausgefallene Festplatten (im Besitz), ausgefallene Ports, Sensoralarme, aktive kritische Warnmeldungen, System | Seriennummer, Betriebssystemversion, Modell/Familie 
+
+
+| Lokale Tiers | Aggregatstatus, RAID-Gruppenstatus, Anzahl der beteiligten ausgefallenen Festplatten, Eigentümerknoten, aktive kritische Warnmeldungen |  
+
+
+| SMB Shares | Freigabestatus, aktiver Mount-Pfad, Status des übergeordneten Volume, aktive kritische Warnungen, Volume, storage VM, System | Pfad 
+
+
+| NFS-Freigaben | Freigabestatus, Erreichbarkeit der Mounts, Exportrichtlinie, übergeordnetes Volume, Storage VM, System, aktive kritische Warnungen |  
+
+
+| Schnittstellen | LIF-Status, Standort, Heimatstandort, Platzierungsstatus, Rolle, Storage VM, System |  
+
+
+| Ports | Typ, FC WWPN, Portstatus, Rolle, System, Knoten |  
+|===
+
+NOTE: Der Systemstatus enthält weder den Plex Resync Status auf lokalen Tiers noch eine Spalte mit der Cluster-Seriennummer auf Systemen. Die Spalte „Seriennummer“ auf der Registerkarte „Knoten“ dient zur Identifizierung des Hardware-Supports. Der Systemstatus enthält außerdem keine Spalten für SMB-Sicherheit oder NFS-Sicherheit; diese Spalten sind nur in der Sicherheitsansicht verfügbar.
+
+
+
+[[protection-view-columns]]
+== Spalten der Schutzansicht
+
+[cols="20,45,35"]
+|===
+| Tab | Standardspalten | Verfügbare Spalten 
+
+
+| Systeme | Anzahl der Beziehungen, Schutzabdeckung %, schlechtester Beziehungsstatus, MetroCluster geschützt |  
+
+
+| SVMs | SVM-DR-geschützt, geschützte Volume-Anzahl, Schutzabdeckung in %, System |  
+
+
+| Volumes | Geschützt, SnapMirror Status, Verzögerungszeit, Ziel-Volume, RPO-konform, Storage VM, System | SnapMirror Typ 
+|===
+Die Registerkarte „Volumes“ zeigt eine Zeile pro Volume an. Wenn ein Volume mehrere SnapMirror Beziehungen aufweist, spiegeln die Schutzspalten den schlechtesten Status dieser Beziehungen wider. Die Details der einzelnen Beziehungen sind in System Manager verfügbar.
+
+Ein Volume ist geschützt, wenn es eine SnapMirror Beziehung, einen aktivierten Snapshot-Kopierplan oder beides hat.
+
+
+
+[[smb-security-columns]]
+== SMB-Sicherheitsspalten
+
+Die Spalten zur SMB-Sicherheit sind nur in der *Sicherheits*-Ansicht auf der Registerkarte *SMB-Freigaben* verfügbar:
+
+[cols="45,55"]
+|===
+| Standardspalten | Verfügbare Spalten 
+
+
+| ACL-Anzahl, Sicherheitsstil, Exportrichtlinie, Pfad, Volume, Storage VM, System | Home-Verzeichnis, Verschlüsselung, zugriffsbasierte Enumeration, Oplock-Status 
+|===
+Die ACL-Anzahl gibt die Anzahl der auf der Freigabe konfigurierten Zugriffssteuerungseinträge an, wobei jede Zeile einer SMB-Freigabe entspricht. Die vollständige Liste der Zugriffssteuerungseinträge einschließlich Benutzer- und Gruppenberechtigungen ist im System Manager einsehbar.
+
+
+
+[[nfs-shares-columns-by-view]]
+== Spalten für NFS-Freigaben nach Ansicht
+
+[cols="25,25,50"]
+|===
+| Anzeigen | Registerkarte „NFS-Freigaben“ | Hinweise 
+
+
+| Kapazität | Aktiviert | Mount-Pfad, übergeordnetes Volume, Storage VM, System, Exportrichtlinie, Freigabestatus, verfügbare Datenkapazität, Gesamtdatenkapazität. Verfügbar: Mount-Erreichbarkeit, Verbindungspfad. 
+
+
+| Sicherheit | Aktiviert | NFS-Sicherheitsspalten: Exportregelindex, Clientübereinstimmung, Nur-Lese-/Lese-/Schreibzugriff, Zugriffsprotokolle, Sicherheitsstil, UNIX-Berechtigungen, Exportrichtlinie. Verfügbar: übergeordnetes Volume, Storage VM, System. 
+
+
+| Systemzustand | Aktiviert | Nur Betriebs- und Erreichbarkeitsinformationen. Weitere Informationen enthalten die Spalten der Systemstatusansicht. 
+
+
+| Performance | Ausgegraut |  
+
+
+| Schutz | Ausgegraut |  
+
+
+| Alle Abmessungen | Aktiviert | Zeigt die Kombination der Spalten Kapazität, Systemstatus und Sicherheit für NFS-Freigaben. 
+|===
+NFS Sicherheitsspalten, wie Exportregelindex und UNIX-Berechtigungen, werden nur in der Sicherheitsansicht angezeigt. Die Systemstatusansicht für NFS-Freigaben enthält weiterhin nur Betriebs- und Erreichbarkeitsinformationen.

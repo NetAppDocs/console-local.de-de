@@ -17,6 +17,9 @@ summary: Referenz für alle im Workload Analyzer verfügbaren Metriken, geordnet
 In der lokalen Bereitstellung der NetApp Console zeigt der Workload Analyzer Metriken in sechs Abschnitten an. Jede Metrikbeschreibung erläutert, wie der Analyzer die Metrik im Diagramm darstellt und was sie über das Volumenverhalten aussagt.
 
 
+NOTE: Wenn Sie von Active IQ Unified Manager migriert haben, zeigen einige Diagramme Ihren importierten Verlauf an. link:reference-aiqum-metrics-mapping.html["Hier erfahren Sie, welche Diagramme den importierten Verlauf anzeigen und welcher Verlauf nicht übernommen wird."]
+
+
 
 [[qos-reference-lines-in-latency-charts]]
 === QoS-Referenzlinien in Latenzdiagrammen

@@ -1,0 +1,67 @@
+---
+sidebar: sidebar 
+permalink: reference-ontap-upgrade-status.html 
+keywords: ontap upgrade status, upgrade progress, upgrade history, precheck, postcheck, netapp console local 
+summary: Referenz für die Statuswerte, die für laufende ONTAP Upgrades und im Upgradeverlauf im lokalen Deployment von NetApp Console angezeigt werden. 
+---
+= ONTAP Upgrade-Statuswerte im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Zur Überprüfung der Statuswerte für ONTAP Upgrades dienen die Registerkarten „Upgrade in Bearbeitung“ und „Upgrade-Verlauf“.
+
+
+
+[[upgrade-in-progress-status-values]]
+== Statuswerte für laufendes Upgrade
+
+[cols="25,75"]
+|===
+| Status | Beschreibung 
+
+
+| Image wird heruntergeladen | Das ONTAP Upgrade-Image wird heruntergeladen oder auf dem System bereitgestellt. 
+
+
+| Installieren von ONTAP | Das ONTAP Upgrade wird auf das System angewendet. 
+
+
+| Vorabprüfungen pausiert | Das Upgrade wird während der Prüfungen vor dem Upgrade angehalten. Vor dem Fortsetzen sollte das Problem überprüft werden. 
+
+
+| Nachprüfungen angehalten | Während der Prüfungen nach dem Upgrade bleibt das Upgrade angehalten. Vor dem Fortsetzen muss das Problem überprüft werden. 
+|===
+
+
+[[upgrade-history-status-values]]
+== Statuswerte des Upgrade-Verlaufs
+
+[cols="25,75"]
+|===
+| Status | Beschreibung 
+
+
+| Abgeschlossen | Das Upgrade wurde erfolgreich abgeschlossen. 
+
+
+| Bildupload fehlgeschlagen | Das Upgrade-Image konnte nicht auf das System hochgeladen oder bereitgestellt werden. 
+
+
+| Vorabprüfung fehlgeschlagen | Eine Vorabprüfung ist fehlgeschlagen, bevor mit dem Upgrade fortgefahren werden konnte. 
+
+
+| ONTAP Upgrade fehlgeschlagen | Das ONTAP Upgrade selbst konnte nicht abgeschlossen werden. 
+
+
+| Postcheck fehlgeschlagen | Nach Abschluss des ONTAP Upgrade ist eine Prüfung nach dem Upgrade fehlgeschlagen. 
+|===
+.Verwandte Informationen
+* link:concept-ontap-upgrades.html["Informationen zu ONTAP Upgrades"]
+* link:task-ontap-upgrades-monitor.html["Überwachung der ONTAP Upgrade-Bereitschaft und des Status"]
+

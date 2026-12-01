@@ -2,19 +2,20 @@
 :allow-uri-read: 
 
 
+.Schritte
 . *Administration > Anmeldeinformationen* auswählen.
-. *Anmeldeinformationen hinzufügen* auswählen und den Schritten im Assistenten folgen.
+. *Cloud-Anmeldeinformationen* werden ausgewählt.
+. Anschließend erfolgt die Auswahl von *Add Credentials*.
+. Als Speicherort für die Anmeldeinformationen dienen *Microsoft Azure* und das lokale Deployment der Console.
+. Ein Anmeldeinformationsname und die folgenden Service-Principal-Informationen sind einzugeben:
 +
-.. *Speicherort der Anmeldeinformationen*: *Microsoft Azure > Agent* auswählen.
-.. *Anmeldeinformationen definieren*: Geben Sie Informationen zum Microsoft Entra Service Principal ein, der die erforderlichen Berechtigungen gewährt:
-+
-*** Anwendungs-ID (Client)
-*** Verzeichnis-ID (Mandanten-ID)
-*** Client-Secret
+** Anwendungs-ID (Client)
+** Verzeichnis-ID (Mandanten-ID)
+** Client-Geheimnis
 
 
-.. *Marketplace Subscription*: Ein Marketplace-Abonnement kann mit diesen Zugangsdaten verknüpft werden, indem jetzt ein Abonnement abgeschlossen oder ein bestehendes Abonnement ausgewählt wird.
-.. *Überprüfung*: Die Angaben zu den neuen Zugangsdaten bestätigen und *Hinzufügen* auswählen.
+. Nach dem Überprüfen der Informationen kann *Add* ausgewählt werden.
 
 
-
+.Ergebnis
+Beim lokalen Deployment der Managementplattform werden die Anmeldeinformationen gespeichert. Das Client Secret wird nach dem Hinzufügen der Anmeldeinformationen nicht angezeigt.

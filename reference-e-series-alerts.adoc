@@ -1,0 +1,249 @@
+---
+sidebar: sidebar 
+permalink: reference-e-series-alerts.html 
+keywords: E-Series alerts, MEL alerts, alert categories, disk pool, drive failure, netapp console local 
+summary: Referenz für E-Series-Warnungen im lokalen NetApp Console Deployment, geordnet nach Auswirkungs Kategorie. 
+---
+= Referenz für E-Series Warnungen im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Diese Referenz listet die E-Series-Warnmeldungen auf, die das lokale Deployment von NetApp Console im Hinblick auf wichtige Systemstatusbedingungen überwacht, geordnet nach Wirkungsbereich.
+
+In den folgenden Abschnitten werden die Warnmeldungen nach Wirkungsbereich gruppiert, und jede Tabelle wird alphabetisch nach dem Namen der Warnmeldung sortiert.
+
+
+
+[[availability-alerts]]
+== Verfügbarkeitsbenachrichtigungen
+
+Diese Warnmeldungen können den Zugriff auf das Storage-Array, ein Volume oder ein Laufwerk beeinträchtigen.
+
+[cols="35,15,50"]
+|===
+| Alarmname | Schwere | Beschreibung 
+
+
+| Generische Umgehung | Kritisch | Laufwerk umgangen 
+
+
+| Kanal Failover | Kritisch | Einzelnes Laufwerk - beeinträchtigter Pfad 
+
+
+| Verlust der Cont-Redundanz | Kritisch | Controller Redundanz verloren 
+
+
+| Controller entfernt | Kritisch | Controller entfernt 
+
+
+| Der controllerweite Port ist in den Status „Fehler“ gewechselt | Kritisch | Der controllerweite Port ist in den Fehlerzustand gewechselt. 
+
+
+| DBM Hck Altctl Not Func | Kritisch | Der alternative Controller dieses Controllers ist nicht funktionsfähig und wird im Reset gehalten. 
+
+
+| Schublade geöffnet oder entfernt | Kritisch | Schublade geöffnet oder entfernt 
+
+
+| Laufwerksausfall | Kritisch | Laufwerksausfall 
+
+
+| Verwendetes Laufwerk in Volume Gruppe oder Hot Spare entfernt | Kritisch | Zugewiesenes Laufwerk oder verwendetes Hot-Spare-Laufwerk entfernt 
+
+
+| Keine Antwort des Laufwerks | Kritisch | Laufwerk ausgefallen - keine Reaktion zu Beginn des Tages. 
+
+
+| Verlust der Laufwerksredundanz | Kritisch | Redundanz des Laufwerkspfads verloren 
+
+
+| Gehäuseausfall | Kritisch | Komponente der Laufwerksschublade defekt oder entfernt. 
+
+
+| ESM-Laufwerk-Bypass | Kritisch | Laufwerksport umgangen, Fehlerschwellenwerte überschritten. 
+
+
+| Übermäßige Neustarts festgestellt | Kritisch | Auf dem Controller sind übermäßig viele Neustarts (Ausnahmen) aufgetreten. 
+
+
+| Host-Verbindungsredundanz verloren | Kritisch | Verlust der hostseitigen Verbindungsredundanz festgestellt 
+
+
+| Zeile fehlgeschlagen | Kritisch | Die Controller Tray-Komponente ist ausgefallen. 
+
+
+| Zeile fehlt | Kritisch | Komponente des Controller-Trays entfernt 
+
+
+| LUN ausgefallen | Kritisch | Volumenausfall 
+
+
+| Fehlender Drive Lockdown | Kritisch | Der Controller ist aufgrund zu vieler fehlender Laufwerke gesperrt. 
+
+
+| Netzteilausfall | Kritisch | Stromversorgung ausgefallen. 
+
+
+| Netzteil Keine Stromzufuhr | Kritisch | Das Netzteil hat keinen Stromeingang. 
+
+
+| Temperatursensor ausgefallen | Kritisch | Maximale Temperatur überschritten. 
+
+
+| Temperatursensor fehlt | Kritisch | Temperatursensor entfernt 
+
+
+| Temperatursensorwarnung | Kritisch | Nenntemperatur überschritten. 
+
+
+| Verlust der Tray-Redundanz | Kritisch | Pfadredundanz des Laufwerksschachts verloren 
+
+
+| Vol Xfer Alarm | Kritisch | Volume aufgrund eines AVT/RDAC Failover nicht auf dem bevorzugten Pfad 
+
+
+| Volume Group unvollständig | Kritisch | Komponente unvollständig 
+
+
+| Volume Group fehlt | Kritisch | Komponente fehlt. 
+|===
+
+
+[[capacity-alerts]]
+== Kapazitätswarnungen
+
+Diese Warnmeldungen weisen darauf hin, dass in einem Festplattenpool nur noch wenig freie Kapazität oder reservierte Laufwerke vorhanden sind.
+
+[cols="35,15,50"]
+|===
+| Alarmname | Schwere | Beschreibung 
+
+
+| Kapazität des Disk Pool erschöpft | Kritisch | Der gesamte freie Speicherplatz des Festplattenpools ist belegt. 
+
+
+| Unzureichender Speicher im Festplattenpool | Kritisch | Für die Festplattenpoolkonfiguration ist nicht genügend Arbeitsspeicher vorhanden. 
+
+
+| Rekonstruktion des Disk Pool: Anzahl reservierter Laufwerke unter dem Schwellenwert | Kritisch | Die Anzahl der für die Festplattenpool-Rekonstruktion reservierten Laufwerke liegt unter dem Schwellenwert. 
+
+
+| Kritische Festplattenpoolauslastung | Kritisch | Die Auslastung des Datenträgerpools hat den kritischen Schwellenwert überschritten. 
+
+
+| Warnung zur Festplattenpoolauslastung | Kritisch | Die Auslastung des Datenträgerpools hat den Warnschwellenwert überschritten. 
+|===
+
+
+[[configuration-alerts]]
+== Konfigurationswarnungen
+
+Diese Warnmeldungen weisen auf eine Laufwerks-, Batterie-, Pool- oder Hostkonfiguration hin, die vom Storage-Array nicht akzeptiert wird.
+
+[cols="35,15,50"]
+|===
+| Alarmname | Schwere | Beschreibung 
+
+
+| Konfiguration Falscher Laufwerkstyp | Kritisch | Defektes Laufwerk durch falschen Laufwerkstyp ersetzt 
+
+
+| Fehler beim schnellen Formatieren des Laufwerks | Kritisch | Die Schnellformatierung des Laufwerks ist fehlgeschlagen. 
+
+
+| Laufwerksfirmware nicht verifiziert | Warnung | Veraltete Laufwerksfirmware erkannt 
+
+
+| Flash-Laufwerkstechnologie nicht unterstützt | Kritisch | Die Flash-Technologie des Laufwerks wird von diesem System nicht unterstützt. Beispielsweise ein NVMe-QLC-Laufwerk in einem System, das keine QLC-Laufwerke unterstützt, oder ein Nicht-QLC-Laufwerk in einem System, das QLC-Laufwerke erfordert. 
+
+
+| Inkompatible Ausrichtung für Emulationslaufwerk | Kritisch | Inkompatible Ausrichtung für Emulationslaufwerk 
+
+
+| Inkompatibles Laufwerk aufgrund ungültiger Konfiguration | Kritisch | Inkompatibles Laufwerk aufgrund ungültiger Konfiguration auf dem Laufwerk 
+
+
+| Ungültige Poolversion | Kritisch | Sperrung aufgrund ungültiger Disk-Pool-Version 
+
+
+| Multipath-Konfigurationsfehler | Kritisch | Konfigurationsfehler des Host-Multipath-Treibers erkannt 
+
+
+| OCB Einstellungskonflikt | Kritisch | Batterien sind vorhanden, aber die NVSRAM-Datei ist für den Betrieb ohne Batterien konfiguriert 
+
+
+| Das physische Laufwerk verfügt über eine nicht unterstützte Kapazität | Kritisch | Das physische Laufwerk verfügt über eine nicht unterstützte Kapazität. 
+
+
+| Nicht zertifiziertes Laufwerk | Kritisch | Nicht zertifiziertes Laufwerk erkannt 
+
+
+| Falsche Sektorgröße | Kritisch | Das Laufwerk hat die falsche Blockgröße. 
+|===
+
+
+[[performance-alerts]]
+== Leistungswarnungen
+
+Diese Warnmeldungen weisen auf einen SSD-Cache hin, der nicht wie konfiguriert funktionieren kann.
+
+[cols="35,15,50"]
+|===
+| Alarmname | Schwere | Beschreibung 
+
+
+| SSD-Cache: Cache-Größe stimmt nicht überein | Kritisch | Der SSD-Cache ist aufgrund einer Diskrepanz der Cache-Größen auf den beiden Controllern ausgefallen. 
+
+
+| SSD-Cache Nicht optimale Laufwerke | Kritisch | Dem SSD-Cache sind nicht optimale Laufwerke zugeordnet. 
+|===
+
+
+[[protection-alerts]]
+== Schutzwarnungen
+
+Diese Warnmeldungen weisen auf einen Zustand des Akkus, des Cache oder des Laufwerks hin, der den Schutz der Daten beeinträchtigen kann.
+
+[cols="35,15,50"]
+|===
+| Alarmname | Schwere | Beschreibung 
+
+
+| Batterie fehlt | Kritisch | Batterie fehlt 
+
+
+| BBU überhitzt | Kritisch | Batterie-Backup-Einheit überhitzt. 
+
+
+| Cache-Batterieausfall | Kritisch | Die Batterie des Controller-Caches ist ausgefallen. 
+
+
+| Kopieren, dann Ausfall, kein Spare-Laufwerk | Kritisch | Warten auf ein geeignetes Kopierziel, um die Laufwerkskopie zu starten 
+
+
+| Der Dirty Cache wurde auf dem einzigen aktiven Controller nicht geleert | Kritisch | Dirty-Cache auf dem einzigen aktiven Controller nicht geleert 
+
+
+| Laufwerk PFA 2 | Kritisch | Drohender Laufwerksausfall vom Laufwerk erkannt 
+
+
+| Unzureichende erlernte Kapazität | Kritisch | Unzureichende erlernte Batteriekapazität 
+
+
+| PI Drive gesperrt | Kritisch | Das Laufwerk für Data Assurance wurde gesperrt. 
+
+
+| Neukonfiguration fehlgeschlagen | Kritisch | Die Änderung des Volume ist fehlgeschlagen. 
+
+
+| Synth Drv PFA | Kritisch | Controller hat einen drohenden Laufwerksausfall erkannt. 
+
+
+| Write-Back-Caching zwangsweise deaktiviert | Kritisch | Write-back-Caching zwangsweise deaktiviert 
+|===

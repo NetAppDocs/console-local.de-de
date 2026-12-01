@@ -1,0 +1,92 @@
+---
+sidebar: sidebar 
+permalink: reference-vm-alerts.html 
+keywords: VM alerts, CPU usage alert, memory usage alert, disk space alert, low disk space, certificate expiry, certificate expired, proxy configuration failed, resource profile configuration failed, NFS persistent volume configuration failed, health alerts, alert severity, alert thresholds, warning, critical, troubleshoot, Alerts page, deployment size, resource profile, impact area, netapp console local 
+summary: Überprüfung der CPU-, Speicher-, Festplattenspeicher-, Zertifikats- und Konfigurationswarnungen, die das lokale Deployment von NetApp Console für die VM mit Schweregrad und Schwellenwerten auslöst. 
+---
+= NetApp Console Referenz für VM-Warnungen bei lokalem Deployment
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Die lokale Deployment von NetApp Console löst auf der Seite „Alerts“ Warnungen aus, wenn für die VM nur noch wenig CPU-, Arbeitsspeicher- oder Festplattenspeicher verfügbar ist, wenn das TLS-Zertifikat bald abläuft oder wenn eine Konfigurationsänderung fehlschlägt.
+
+
+
+[[resource-usage-alerts]]
+== Warnungen zur Ressourcennutzung
+
+Hier wird beschrieben, wann die VM mehr CPU, Arbeitsspeicher oder Festplattenspeicher benötigt, bevor sich die lokalen Deployment Services von Console verlangsamen, Zeitüberschreitungen auftreten oder sie ausfallen. Im Warnmeldungstext wird die Deployment-Größe als Ressourcenprofil bezeichnet.
+
+link:task-console-local-increase-vm-size.html["Informationen zum Erhöhen der VM-Größe"].
+
+[cols="20,10,12,25,33"]
+|===
+| Alarmname | Schwere | Wirkungsbereich | Ausgelöst, wenn | Empfohlene Maßnahmen 
+
+
+| Console CPU-Auslastung ist hoch | Warnung | Performance | Der 5-Minuten-Durchschnitt der CPU-Auslastung liegt 10 Minuten lang über 80 % und bei höchstens 90 %. | Geplant ist, der VM mehr CPU-Ressourcen hinzuzufügen und anschließend die Größe des Deployment zu erhöhen. 
+
+
+| Console CPU-Auslastung ist kritisch | Kritisch | Performance | Die durchschnittliche CPU-Auslastung im 5-Minuten-Mittel liegt seit 10 Minuten bei über 90 %. | Es empfiehlt sich, der VM CPU hinzuzufügen und anschließend die Deployment-Größe zu erhöhen, beispielsweise von Small auf Medium. Falls das Problem weiterhin besteht, können Sie sich an den NetApp Support wenden. 
+
+
+| Auf Console ist nur noch wenig Speicherplatz verfügbar | Warnung | Kapazität | Das Dateisystem ist 24 Stunden lang zu über 80 % und höchstens zu 90 % belegt. | Vorgesehen ist, den Speicherplatz der VM zu erweitern und anschließend die Größe des Deployment zu erhöhen. 
+
+
+| Console hat kritisch wenig Speicherplatz | Kritisch | Kapazität | Das Dateisystem ist seit 24 Stunden zu über 90 % ausgelastet. | Eine Erweiterung des Speicherplatzes der VM sowie eine anschließende Erhöhung der Deployment-Größe, beispielsweise von Small auf Medium, sorgen dafür, dass die lokale Console Deployment die zusätzliche Kapazität nutzt. Falls das Problem weiterhin besteht, hilft NetApp Support weiter. 
+
+
+| Console Speicherauslastung ist hoch | Warnung | Verfügbarkeit | Die Speicherauslastung liegt für 5 Minuten bei über 80 % und höchstens bei 90 %. | Es ist geplant, den Arbeitsspeicher der VM zu erweitern und anschließend die Größe des Deployment zu erhöhen. 
+
+
+| Die Speichernutzung von Console ist kritisch | Kritisch | Verfügbarkeit | Die Speicherauslastung liegt seit 5 Minuten bei über 90%. | Es empfiehlt sich, den Arbeitsspeicher der VM zu erweitern und anschließend die Deployment Größe zu erhöhen, beispielsweise von Klein auf Mittel. Falls das Problem weiterhin besteht, hilft der NetApp Support weiter. 
+|===
+
+
+[[how-resource-usage-alerts-open-and-close]]
+== Wie Warnungen zur Ressourcennutzung geöffnet und geschlossen werden
+
+Ob Ihre Behebung erfolgreich war, zeigt sich daran, wann eine Warnung zur Ressourcennutzung geschlossen wird.
+
+* Jedes Dateisystem löst eine eigene Festplattenwarnung aus, und die Warnungsdetails nennen den Mountpunkt.
+* Für jede Ressource ist jeweils nur ein Schweregrad sichtbar. Steigt die Auslastung über 90 %, ersetzt die kritische Warnung die Warnung.
+* Ein Alarm wird automatisch geschlossen, wenn die Auslastung wieder unter den Schwellenwert sinkt. Eine Warnung wird geschlossen, nachdem die Auslastung für denselben Zeitraum, der sie ausgelöst hat, unter 80 % geblieben ist: 5 Minuten für den Arbeitsspeicher, 10 Minuten für die CPU und 24 Stunden für den Datenträger.
+
+
+
+
+[[configuration-and-certificate-alerts]]
+== Konfigurations- und Zertifikatswarnungen
+
+Eine fehlgeschlagene VM-Konfigurationsänderung oder ein TLS-Zertifikat, das demnächst abläuft oder bereits abgelaufen ist, lässt sich identifizieren, damit Sie dies korrigieren können.
+
+[cols="30,12,15,43"]
+|===
+| Alarmname | Schwere | Wirkungsbereich | Beschreibung 
+
+
+| Zertifikat abgelaufen | Kritisch | Sicherheit | Das TLS-Zertifikat der VM ist abgelaufen. 
+
+
+| Zertifikat läuft bald ab | Warnung | Sicherheit | Das TLS-Zertifikat der VM läuft in 10 Tagen ab. 
+
+
+| Konfiguration persistenter NFS-Volumes fehlgeschlagen | Kritisch | Konfiguration | Die Konfiguration der persistenten NFS-Volumes ist fehlgeschlagen, daher konnten die persistenten NFS-Volumes nicht konfiguriert werden. 
+
+
+| Proxy-Konfiguration fehlgeschlagen | Kritisch | Konfiguration | Die Proxy-Konfiguration konnte nicht übernommen werden, was die ausgehende Kommunikation für die Funktionen beeinträchtigen kann, die vom Proxy abhängen. 
+
+
+| Ressourcenprofilkonfiguration fehlgeschlagen | Kritisch | Konfiguration | Die Änderung der Deployment Größe konnte nicht angewendet werden. 
+|===
+.Verwandte Informationen
+* link:concept-console-alerts.html["Informationen zu Warnmeldungen in der lokalen NetApp Console-Bereitstellung"]
+* link:task-alerts-monitor.html["Warnmeldungen in der lokalen NetApp Console-Bereitstellung überwachen und untersuchen"]
+* link:task-install-ca-cert.html["Installation eines von einer Zertifizierungsstelle signierten HTTPS-Zertifikats für das lokale Deployment von NetApp Console"]
+

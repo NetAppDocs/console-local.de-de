@@ -1,0 +1,185 @@
+---
+sidebar: sidebar 
+permalink: reference-storagegrid-alerts.html 
+keywords: StorageGRID alerts, alert categories, capacity, certificate expiration, netapp console local 
+summary: Referenz für StorageGRID Warnungen, die im lokalen NetApp Console Deployment überwacht werden, geordnet nach der Kategorie der Auswirkungen. 
+---
+= Referenz für StorageGRID Warnungen im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Diese Referenz führt die StorageGRID Warnmeldungen auf, die vom lokalen Deployment der NetApp Console im Hinblick auf wichtige Systemstatusbedingungen überwacht werden, geordnet nach Auswirkungsbereich.
+
+In den folgenden Abschnitten werden die Warnmeldungen nach Wirkungsbereich gruppiert, und jede Tabelle wird alphabetisch nach dem Namen der Warnmeldung sortiert.
+
+
+
+[[capacity-alerts]]
+== Kapazitätswarnungen
+
+Diese Warnmeldungen weisen darauf hin, dass in StorageGRID nur wenig Storage Speicherplatz, Arbeitsspeicher oder Kontingent verfügbar ist.
+
+[cols="35,15,50"]
+|===
+| Alarmname | Schwere | Beschreibung 
+
+
+| Unzureichende Kapazität des Appliance Cache-Backup-Geräts | Warnung | Die Kapazität des Cache-Backup-Geräts reicht nicht aus. 
+
+
+| Geringe Revisionsprotokoll-Speicherkapazität | Kritisch | Der verfügbare Speicherplatz für Revisionsprotokolle ist gering. Wenn dieses Problem nicht behoben wird, können S3-Operationen fehlschlagen. 
+
+
+| Geringer verfügbarer Knotenspeicher | Kritisch | Die auf einem Knoten verfügbare RAM-Menge ist gering. 
+
+
+| Geringer freier Speicherplatz für Storage-Pool | Warnung | Der im Storage Node verfügbare Speicherplatz für Objektdaten ist gering. 
+
+
+| Geringer installierter Knotenspeicher | Kritisch | Die installierte Speicherkapazität des Knotens ist gering. 
+
+
+| Geringer Metadatenspeicher | Kritisch | Der verfügbare Speicherplatz für Objektmetadaten ist gering. 
+
+
+| Niedrige Metrik Festplattenkapazität | Kritisch | Der verfügbare Speicherplatz für die Metrikdatenbank ist gering. 
+
+
+| Niedriger Objektdatenspeicher | Warnung | Der verfügbare Speicherplatz für Objektdaten ist gering. 
+
+
+| Geringe Root-Disk-Kapazität | Kritisch | Der verfügbare Speicherplatz auf der Root-Festplatte ist gering. 
+
+
+| Geringe Systemdatenkapazität | Kritisch | Der verfügbare Speicherplatz für /var/local ist knapp. Wenn dieses Problem nicht behoben wird, können S3-Operationen fehlschlagen. 
+
+
+| Die Kapazität der Plattformdienste für ausstehende Anfragen ist gering. | Kritisch | Die Anzahl der ausstehenden Anfragen an die Plattformdienste nähert sich der Kapazitätsgrenze. 
+
+
+| Hohe Mandantenquotenauslastung | Kritisch | Ein hoher Prozentsatz des Quota-Speicherplatzes wird verwendet. Diese Regel ist standardmäßig deaktiviert, da sie zu viele Benachrichtigungen verursachen könnte. 
+|===
+
+
+[[performance-alerts]]
+== Leistungswarnungen
+
+Diese Warnmeldungen weisen darauf hin, dass ein StorageGRID Dienst oder eine Festplatte überlastet ist oder dass die ILM-Scanrate oder die Anzahl der TCP-Verbindungen außerhalb des erwarteten Bereichs liegt.
+
+[cols="35,15,50"]
+|===
+| Alarmname | Schwere | Beschreibung 
+
+
+| Cassandra Compactions überlastet | Warnung | Der Cassandra Compaction-Prozess ist überlastet. 
+
+
+| Chunk Service mit hoher Goroutinenanzahl | Warnung | Der Chunk Service weist eine ungewöhnlich hohe Anzahl von Goroutinen auf, was auf einen Deadlock oder ein Ressourcenleck hindeuten könnte. 
+
+
+| Die Festplatten-I/O ist sehr langsam | Kritisch | Sehr langsame Festplatten-E/A könnte die Grid-Performance beeinträchtigen. 
+
+
+| Niedrige ILM Scanrate | Kritisch | Die ILM Abtastrate ist auf weniger als 100 Objekte/Sekunde eingestellt. 
+
+
+| TCP-Verbindungsnutzung | Kritisch | Die Anzahl der TCP-Verbindungen auf diesem Knoten nähert sich der maximal nachverfolgbaren Anzahl. 
+|===
+
+
+[[security-alerts]]
+== Sicherheitswarnungen
+
+Diese Warnmeldungen weisen darauf hin, dass ein Zertifikat, ein Schlüssel oder eine Zugriffseinstellung in StorageGRID überprüft werden muss.
+
+[cols="35,15,50"]
+|===
+| Alarmname | Schwere | Beschreibung 
+
+
+| Ablauf des Admin Proxy CA-Zertifikats | Kritisch | Mindestens ein Zertifikat im CA-Bundle des Admin-Proxyservers läuft demnächst ab. 
+
+
+| UEFI Secure-Boot-Fehler der Appliance | Kritisch | Ein Gerät wurde nicht sicher hochgefahren. 
+
+
+| Ablauf des Client-Zertifikats | Kritisch | Mindestens ein Client-Zertifikat läuft demnächst ab. 
+
+
+| Ablauf des globalen Serverzertifikats für S3 | Kritisch | Das globale Serverzertifikat für S3 läuft demnächst ab. 
+
+
+| Ablauf des Grid Federation-Zertifikats | Kritisch | Mindestens ein Zertifikat der Grid Federation läuft demnächst ab. 
+
+
+| Ablauf des Load Balancer Endpunktzertifikats | Kritisch | Mindestens ein Load Balancer Endpunktzertifikat läuft demnächst ab. 
+
+
+| Ablauf des Serverzertifikats für die Managementoberfläche | Kritisch | Das für die Managementoberfläche verwendete Serverzertifikat läuft demnächst ab. 
+
+
+| Ablauf des externen Syslog-CA-Zertifikats | Kritisch | Das Zertifikat der Zertifizierungsstelle (CA), das zur Signierung des externen Syslog-Serverzertifikats verwendet wurde, läuft demnächst ab. 
+
+
+| Ablauf des externen Syslog-Client-Zertifikats | Kritisch | Das Clientzertifikat für einen externen Syslog-Server läuft demnächst ab. 
+
+
+| Ablauf des externen Syslog-Server-Zertifikats | Kritisch | Das vom externen Syslog-Server präsentierte Serverzertifikat läuft demnächst ab. 
+
+
+| Firewall-Konfigurationsfehler | Kritisch | Die Firewall-Konfiguration konnte nicht angewendet werden. 
+
+
+| Ablauf der IAM Roles Anywhere End-Entity-Zertifizierung | Kritisch | Das IAM Roles Anywhere Endbenutzerzertifikat läuft demnächst ab. 
+
+
+| Synchronisierungsfehler der Identitätsföderation | Warnung | Die Synchronisierung von föderierten Gruppen und Benutzern aus der Identitätsquelle ist nicht möglich. 
+
+
+| Fehler bei der Synchronisierung der Identitätsföderation für einen Mandanten | Warnung | Die Synchronisierung von Verbundgruppen und Benutzern aus der vom Mandanten konfigurierten Identitätsquelle ist nicht möglich. 
+
+
+| Ablauf des KMS CA-Zertifikats | Kritisch | Das Zertifikat der Zertifizierungsstelle (CA), mit dem das Zertifikat des Schlüsselverwaltungsservers (KMS) signiert wurde, läuft demnächst ab. 
+
+
+| Ablauf des KMS Clientzertifikats | Kritisch | Das Clientzertifikat für einen Schlüsselverwaltungsserver läuft demnächst ab. 
+
+
+| Die KMS Konfiguration konnte nicht geladen werden. | Kritisch | Die Konfiguration für den Schlüsselverwaltungsserver ist vorhanden, konnte jedoch nicht geladen werden. 
+
+
+| KMS-Verbindungsfehler | Kritisch | Ein Appliance-Knoten konnte keine Verbindung zum Key Management Server für seinen Standort herstellen. 
+
+
+| KMS-Verschlüsselungsschlüsselname nicht gefunden | Kritisch | Der konfigurierte Schlüsselverwaltungsserver verfügt nicht über einen Verschlüsselungsschlüssel, der mit dem angegebenen Namen übereinstimmt. 
+
+
+| KMS-Verschlüsselungsschlüsselrotation fehlgeschlagen | Kritisch | Alle Appliance Volumes wurden erfolgreich entschlüsselt, aber bei einem oder mehreren Volumes konnte nicht auf den neuesten Schlüssel rotiert werden. 
+
+
+| KMS ist nicht konfiguriert | Kritisch | Für diese Website existiert kein Schlüsselverwaltungsserver. 
+
+
+| Der KMS-Schlüssel konnte ein Appliance-Volume nicht entschlüsseln. | Kritisch | Auf einem Gerät mit aktivierter Knotenverschlüsselung konnten ein oder mehrere Volumes mit dem aktuellen KMS-Schlüssel nicht entschlüsselt werden. 
+
+
+| Ablauf des KMS-Serverzertifikats | Kritisch | Das vom Key Management Server (KMS) verwendete Serverzertifikat läuft demnächst ab. 
+
+
+| Neustart erforderlich, um FIPS zu deaktivieren | Warnung | Die Sicherheitsrichtlinie erfordert keinen FIPS-Modus, aber FIPS-Module sind in Verwendung. 
+
+
+| Neustart erforderlich, um FIPS zu aktivieren | Warnung | Die Sicherheitsrichtlinie erfordert den FIPS-Modus, aber FIPS-Module sind nicht in Verwendung. 
+
+
+| Externer SSH-Zugriff aktiviert | Warnung | Der externe SSH-Zugriff ist seit mehr als 24 Stunden aktiviert. 
+
+
+| SSH- oder Konsolenanmeldung erkannt | Warnung | In den letzten 24 Stunden hat sich ein Benutzer mit Web Console oder SSH angemeldet. 
+|===

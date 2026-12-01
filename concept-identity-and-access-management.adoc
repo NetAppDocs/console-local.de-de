@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-identity-and-access-management.html 
 keywords: iam overview, overview, how iam works, iam example, organization, folders, fleets, resources, members, roles, permissions, resource hierarchy, identity and access management, access roles, iam, authentication, directory users, AD, Active Directory, directory services 
-summary: 'Die Identitäts- und Zugriffsverwaltung (IAM) der lokalen NetApp Console-Bereitstellung ermöglicht die Strukturierung und Steuerung des Ressourcenzugriffs entsprechend der Unternehmenshierarchie, beispielsweise nach Standort, Abteilung oder Flotte.' 
+summary: 'Identity and Access Management (IAM) wird im lokalen Deployment von NetApp Console verwendet, um den Ressourcenzugriff nach Standort, Abteilung oder Storage-Umgebung zu steuern.' 
 ---
 = Informationen zur Identitäts- und Zugriffsverwaltung bei der lokalen Bereitstellung der NetApp Console
 :hardbreaks:
@@ -53,15 +53,7 @@ Weitere Informationen zu Authentifizierung und sicheren Anmeldeoptionen link:con
 [[how-authorization-works]]
 == Funktionsweise der Autorisierung
 
-Nach der Anmeldung eines Benutzers verwendet die lokale NetApp Console-Bereitstellung RBAC, um festzulegen, was dieser Benutzer sehen und tun kann.
-
-Die Integration von Active Directory oder LDAP übernimmt die Authentifizierung. NetApp Console lokale Bereitstellungsautorisierung bleibt separat: Administratoren weisen vordefinierte Rollen auf Organisations-, Ordner- oder Flottenebene zu, um zu steuern, auf was jedes Mitglied zugreifen kann.
-
-Dieselbe Rolle gewährt je nach zugewiesenem Bereich unterschiedliche Zugriffsrechte. Mit diesem Modell erhalten zentrale Administratoren umfassende Zugriffsrechte, während regionale oder Team-Administratoren auf die von ihnen verwalteten Flotten beschränkt sind.
-
-Rollen, die Sie auf Organisations- oder Ordnerebene zuweisen, werden an untergeordnete Bereiche vererbt. Dieses Vererbungsmodell ist ein wesentlicher Bestandteil der Art und Weise, wie NetApp Console den Zugriff über Ordner und Flotten hinweg delegiert.
-
-NetApp entwirft NetApp Console lokale Bereitstellungsrollen nach dem Prinzip der minimalen Berechtigungen, sodass jede Rolle nur die Berechtigungen enthält, die für ihre Aufgaben erforderlich sind.
+Nach der Anmeldung eines Benutzers verwendet das lokale Deployment von NetApp Console die rollenbasierte Zugriffssteuerung (RBAC), um zu bestimmen, was dieser Benutzer sehen und tun kann. Die Active Directory- oder LDAP-Integration dient nur der Anmeldung. Vordefinierte Rollen lassen sich auf Unternehmen-, Ordner- oder Storage-Umgebung Level zuweisen, und die darunterliegenden Bereiche übernehmen diese Rollen.
 
 link:concept-iam-rbac.html#role-inheritance["Informationen zu rollenbasierter Zugriffssteuerung und Rollenvererbung in der lokalen Bereitstellung der NetApp Console"].
 
@@ -70,15 +62,11 @@ link:concept-iam-rbac.html#role-inheritance["Informationen zu rollenbasierter Zu
 [[how-the-iam-hierarchy-works]]
 == Wie die IAM-Hierarchie funktioniert
 
-NetApp Console lokale Bereitstellung verwendet eine Hierarchie zur Gruppierung von Ressourcen und zur Festlegung des Zugriffsbereichs. An oberster Stelle steht die Organisation, gefolgt von Ordnern, dann Flotten und schließlich den Ressourcen (einschließlich möglicher Unterordner), die diesen Flotten zugeordnet sind.
+NetApp Console gruppiert im lokalen Deployment Ressourcen in einer Hierarchie: zuerst das Unternehmen, dann Ordner, dann Storage-Umgebungen und anschließend die Ressourcen, die diesen Storage-Umgebungen zugeordnet sind. Das Design Ihrer Ordner und Storage-Umgebungen legt fest, wie weit jede Rollenzuweisung gilt, und ermöglicht die Delegierung der Administration. Beispielsweise managt ein Ordner- oder Storage-Umgebungsadministrator nur den Teil der Hierarchie, der ihm zugeordnet ist.
 
-Diese Hierarchie ermöglicht die Delegierung. Beispielsweise kann ein Organization-Administrator den Zugriff in der gesamten Organization verwalten, während ein Folder- oder Fleet-Administrator nur die Ressourcen und Mitglieder innerhalb des Teils der Hierarchie verwalten kann, den er besitzt.
+* link:concept-folders-fleets-overview.html["Informationen zu Ordnern und Flotten in der lokalen Bereitstellung der NetApp Console"].
+* link:task-iam-manage-folders-fleets.html["Informationen dazu, wie Sie Ordner und Storage-Umgebungen zu Ihrem Unternehmen hinzufügen"].
 
-NetApp Console IAM basiert auf drei Arten von Komponenten: Organisationskomponenten, die die Hierarchie definieren, Ressourcen, die innerhalb dieser Hierarchie zugewiesen werden, und Mitglieder und Rollen, die steuern, wer worauf Zugriff hat.
-
-Da Rollen innerhalb dieser Hierarchie vererbt werden, hat Ihre Ordner- und Flottenstruktur direkten Einfluss darauf, wie weitreichend jede Zugriffszuweisung gilt.
-
-link:task-iam-manage-folders-fleets.html["Informationen dazu, wie Flotten zu Ihrer Organisation hinzugefügt werden können."^].
 
 
 
@@ -100,11 +88,13 @@ link:task-manage-member-security.html["Informationen zur Verwaltung der Mitglied
 
 IAM in NetApp Console lokale Bereitstellung umfasst die Möglichkeit, zugriffsbezogene Aktivitäten zu überprüfen und zu exportieren.
 
-Auf der Seite „Audit“ können Aktionen im Zusammenhang mit der Verwaltung Ihrer Organisation eingesehen werden, wie das Hinzufügen von Mitgliedern, das Erstellen von Flotten und das Zuordnen von Ressourcen. Audit-Protokolle können auch nach dem Tenancy Service gefiltert werden, um sich auf IAM-bezogene Änderungen zu konzentrieren, oder Audit-Protokolle können in ein externes System exportiert werden.
+Auf der Seite „Audit“ können Sie Aktionen im Zusammenhang mit dem Managen Ihres Unternehmens überprüfen, z. B. das Hinzufügen von Mitgliedern, das Erstellen von Storage-Umgebungen und das Zuordnen von Ressourcen. Sie können Audit-Protokolle auch nach dem Tenancy service filtern, um sich auf IAM-bezogene Änderungen zu konzentrieren. Audit-Protokolle lassen sich über Webhooks in Applikationen exportieren, die dafür konfiguriert sind, Prüfer zu benachrichtigen oder Workflows zur Zugriffsüberprüfung zu initiieren.
 
 Die Nachvollziehbarkeit ist ein wichtiges IAM-Prinzip, da sie es ermöglicht, zu überprüfen, wer den Zugriff geändert hat, wann die Änderung erfolgte und ob die Änderung erfolgreich war.
 
 link:task-audit-console-activity.html["Informationen zur Überprüfung der lokalen Bereitstellungsaktivität der NetApp Console"].
+
+link:reference-audit-actions-services.html["Informationen zu den Services und Aktionen auf der Seite „Audit“"].
 
 
 

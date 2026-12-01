@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-secure-access.html 
 keywords: security, access control, MFA, multi-factor authentication, AD, Active Directory, LDAP, LDAPS, directory services, authentication, zero trust, secure access governance, reduce attack surface, netapp console local 
-summary: Informationen zu den verfügbaren Sicherheitsoptionen bei der lokalen Bereitstellung von NetApp Console, einschließlich Active Directory Integration und Multi-Faktor-Authentifizierung. 
+summary: Informationen dazu, wie HTTPS-Zertifikate, Active Directory-Integration und Multi-Faktor-Authentifizierung den Zugriff auf das lokale Deployment von NetApp Console absichern. 
 ---
 = Informationen zum sicheren Zugriff auf die lokale NetApp Console-Bereitstellung
 :hardbreaks:
@@ -14,7 +14,16 @@ summary: Informationen zu den verfügbaren Sicherheitsoptionen bei der lokalen B
 
 
 [role="lead"]
-NetApp Console lokale Bereitstellung bietet mehrere Sicherheitsebenen, um Ihre Speicherverwaltungsumgebung zu schützen und zu kontrollieren, wer darauf zugreifen kann.
+Die Sicherheitsebenen im lokalen Deployment von NetApp Console schützen Ihre Storage-Management-Umgebung und steuern, wer darauf zugreifen kann.
+
+
+
+[[use-a-ca-signed-https-certificate-for-console-access]]
+== Für den Zugriff auf die Console kommt ein von einer Zertifizierungsstelle signiertes HTTPS-Zertifikat zum Einsatz.
+
+Das lokale Deployment von NetApp Console verwendet standardmäßig ein selbstsigniertes Zertifikat für den HTTPS-Zugriff. Falls Ihr Unternehmen ein von einer Zertifizierungsstelle signiertes Zertifikat benötigt, können Sie ein solches installieren oder ein vorhandenes Zertifikat erneuern.
+
+link:task-install-ca-cert.html["Installation oder Erneuerung eines von einer Zertifizierungsstelle signierten HTTPS-Zertifikats"].
 
 
 
@@ -56,4 +65,10 @@ Mit rollenbasierter Zugriffssteuerung lässt sich festlegen, was jedes Mitglied 
 
 Sämtliche Benutzeraktivitäten (einschließlich API- und Servicekonto-Benutzer) in der lokalen NetApp Console-Bereitstellung werden für Compliance- und Sicherheitsuntersuchungen nachverfolgt.
 
+Mit Webhooks lassen sich Prüfprotokolle an externe Anwendungen übermitteln, die so konfiguriert sind, dass sie Ihr Team benachrichtigen oder Folge-Workflows starten.
+
 link:task-audit-console-activity.html["Audit-Protokolle für die lokale NetApp Console-Bereitstellung anzeigen"].
+
+Wenn Ihre Rolle Ihnen die Ansicht der Seite „Audit“ erlaubt, können Sie Console assistant workflows finden und deren Systemempfehlungen prüfen. link:task-audit-console-activity.html#review-console-assistant-workflows["Prüfung der Arbeitsabläufe des Console Assistenten"].
+
+link:reference-audit-actions-services.html["Informationen zu den Services, Aktionen und Spalten auf der Seite „Audit“"].

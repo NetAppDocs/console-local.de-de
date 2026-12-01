@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-storage-class-drift-remediate.html 
-keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, drift detection, storage governance, storage standards, netapp console local 
-summary: Abweichungen von der Speicherklasse in der lokalen NetApp Console-Bereitstellung finden, analysieren und beheben. 
+keywords: storage class drift, drift remediation, compliance, fix-it, guided remediation, automated remediation, autofix, drift detection, storage governance, storage standards, netapp console local 
+summary: Erkennen und Beheben von Storage-Klassenabweichungen sowie Aktivieren von Autofix im lokalen Deployment von NetApp Console. 
 ---
 = Behebung von Speicherklassenabweichungen in der lokalen NetApp Console-Bereitstellung
 :hardbreaks:
@@ -46,12 +46,31 @@ Die Seite *Benachrichtigungen > Übersicht* wird mit angewendeten Filtern geöff
 +
 Bei Feststellungen zur Konfigurationsabweichung werden die Soll- und Ist-Einstellungen verglichen, um zu bestimmen, was sich geändert hat.
 
-. Die empfohlene Abhilfemaßnahme, wie zum Beispiel *Beheben*, kann ausgewählt werden.
+. *Überprüfen und korrigieren* auswählen.
 . Die vorgeschlagenen Änderungen und die Abhilfemaßnahmen können überprüft und angewendet werden.
 . Zurück zu *Speicher > Speicherklassen* und prüfen, ob die Arbeitslast nicht mehr als verschoben angezeigt wird.
 +
-Die Überprüfung der Konformität kann einige Minuten dauern, bis die kürzlich vorgenommenen Konfigurationsänderungen berücksichtigt sind. Wenn die Arbeitslast weiterhin als abweichend aufgeführt ist, zur Seite mit den Warnungsdetails zurückkehren und *Analysieren* auswählen, um verbleibende Ergebnisse zu überprüfen.
+Die Überprüfung der Konformität kann einige Minuten dauern, bis die kürzlich vorgenommenen Konfigurationsänderungen berücksichtigt sind. Wenn der Workload weiterhin als abgewichen aufgeführt ist, können Sie zur Seite mit den Warnungsdetails zurückkehren und *Analyze* auswählen, um die Analyse erneut auszuführen.
 
+
+
+
+
+[[turn-on-autofix-for-a-storage-class]]
+== Aktivierung der automatischen Korrektur für eine Storage-Klasse
+
+Durch Aktivieren der automatischen Korrektur für eine Storage-Klasse kann das lokale Console Deployment diese Abweichung korrigieren.
+
+Eine systemdefinierte Klasse listet *Enable autogrow* und *Recover Snapshot policy* unter *Autofix conditions* auf. *Enable autogrow* stellt die erwarteten Autogrow-Einstellungen wieder her, wenn der Alarm *Volume Used Percentage Breach* ausgelöst wird. *Recover Snapshot policy* ist die Korrektur für den Alarm *Snapshot policy drift*.
+
+Bei einer benutzerdefinierten Klasse werden unter *Autofix-Bedingungen* *Keine Autofix-Unterstützung* und *Dieser benutzerdefinierten Richtlinie ist keine Autofix-Funktion zugeordnet* angezeigt.
+
+.Schritte
+. *Speicher > Speicherklassen* auswählen.
+. Auswahl einer systemdefinierten Storage-Klasse.
+. Die Auswahl erfolgt über *Autofix conditions*.
+. Für die Korrektur, die beim lokalen Console Deployment angewendet werden soll, muss *Active* aktiviert sein.
+. Im Dialogfeld *Autofix aktivieren* erfolgt die Auswahl der Option *Autofix aktivieren*.
 
 
 

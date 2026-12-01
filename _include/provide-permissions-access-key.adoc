@@ -2,14 +2,14 @@
 :allow-uri-read: 
 
 
+.Schritte
 . *Administration > Anmeldeinformationen* auswählen.
-. *Organisationsanmeldeinformationen* auswählen.
-. *Anmeldeinformationen hinzufügen* auswählen und den Schritten im Assistenten folgen.
-+
-.. *Speicherort der Anmeldeinformationen*: *Amazon Web Services > Agent* auswählen.
-.. *Anmeldeinformationen definieren*: Es sind ein AWS-Zugriffsschlüssel und ein geheimer Schlüssel einzugeben.
-.. *Marketplace Subscription*: Ein Marketplace-Abonnement kann mit diesen Zugangsdaten verknüpft werden, indem jetzt ein Abonnement abgeschlossen oder ein bestehendes Abonnement ausgewählt wird.
-.. *Überprüfung*: Die Angaben zu den neuen Zugangsdaten bestätigen und *Hinzufügen* auswählen.
+. *Cloud-Anmeldeinformationen* werden ausgewählt.
+. Anschließend erfolgt die Auswahl von *Add Credentials*.
+. Als Speicherort für die Anmeldeinformationen werden *Amazon Web Services* und das lokale Deployment der Managementplattform ausgewählt.
+. Geben Sie einen Namen für die Anmeldeinformationen, eine Zugriffsschlüssel-ID und einen geheimen Zugriffsschlüssel ein.
+. Nach dem Überprüfen der Informationen kann *Add* ausgewählt werden.
 
 
-
+.Ergebnis
+Im lokalen Deployment der Console werden die Anmeldeinformationen gespeichert. Nach dem Hinzufügen der Anmeldeinformationen wird der geheime Zugriffsschlüssel nicht angezeigt.

@@ -1,0 +1,56 @@
+---
+sidebar: sidebar 
+permalink: concept-labels.html 
+keywords: labels, metadata, label catalog, labeling rules, inheritance, labels API, business context, netapp console local 
+summary: Es wird erläutert, wie Labels im lokalen Deployment von NetApp Console das Anhängen von Geschäftskontexten wie Standort, Umgebung und Applikation an Storage-Objekte ermöglichen. 
+---
+= Informationen zu Labels im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Ein Label ist ein Schlüssel-Wert-Paar, zum Beispiel `Site=Bangalore`, `Environment=Production` oder `Application=ERP`, das Sie an ein System, eine SVM, ein Volume oder eine LUN anhängen, um den geschäftlichen Kontext hinter diesem Storage zu dokumentieren. Labels werden zentral unter *Administration* verwaltet und in Ihrem Unternehmen gemeinsam genutzt. Dadurch erhalten das lokale NetApp Console Deployment und die Personen, die es verwenden, ein gemeinsames Vokabular, um Fragen zu beantworten, die sich nicht allein anhand von Infrastrukturdetails klären lassen, etwa welche Applikation ein Volume unterstützt, zu welchem Standort es gehört oder wem es gehört.
+
+
+
+[[what-labels-solve]]
+== Was Labels lösen
+
+Ohne Labels befinden sich Informationen darüber, zu welcher Applikation, welchem Standort, welcher Umgebung oder welchem Eigentümer ein Storage Objekt gehört, typischerweise außerhalb von Console local deployment, in Namenskonventionen, Tabellenkalkulationen oder institutionellem Wissen. Labels machen diesen Kontext zu einem Teil des Storage Objekts selbst, sodass er überall dort verfügbar ist, wo Sie in Console local deployment arbeiten:
+
+* *Storage-Objekte verfügen über einen eigenen Kontext.* Wenn Sie ein System identifizieren oder ein Volume oder eine LUN erstellen, können Sie im Rahmen dieses Workflows Bezeichnungen wie `Application=ERP` oder `Environment=Dev` darauf anwenden.
+* *Kennzeichnungsregeln wenden diesen Kontext in großem Maßstab an.* Anstatt Ressourcen einzeln zu kennzeichnen, können Sie Bedingungen definieren, wie z. B. den IP-Bereich eines Systems oder die zulässigen Protokolle einer SVM, sodass übereinstimmende Ressourcen automatisch gekennzeichnet werden, gegebenenfalls mit Ausnahmen.
+
+
+
+
+[[how-labels-work]]
+== Wie Labels funktionieren
+
+Labels im lokalen Deployment von Console basieren auf einigen wenigen verwandten Konzepten:
+
+* *Label-Katalog*: Der in Ihrem Deployment verfügbare Wortschatz an Label-Schlüsseln. Jeder Schlüssel hat einen definierten Satz von Werten. Sie können einen Schlüssel oder einen Wert nicht bearbeiten oder löschen, solange er von einer Label-Regel, einer Objektzuweisung oder einem Filter verwendet wird; diese Abhängigkeiten müssen zuerst entfernt werden.
+* *Kennzeichnungsregeln*: Automatisierte Regeln, die Ressourcen eines bestimmten Typs (System, SVM, Volume oder LUN) anhand ressourcenspezifischer Bedingungen mit einer Kennzeichnung versehen, z. B. Systemname oder IP-Adresse für Systeme oder zulässige Protokolle und übergeordnetes System für SVMs. Eine Regel kann einmalig oder fortlaufend ausgeführt werden. Vor dem Speichern können Sie in der Vorschau anzeigen, welche Ressourcen von der Regel betroffen sind.
+* *Vererbung*: Eine optionale Einstellung für eine Kennzeichnungsregel namens *Auf untergeordnete Objekte anwenden*, die die Kennzeichnung der Regel vom übereinstimmenden Objekt auf dessen untergeordnete Objekte kopiert, beispielsweise von einem System auf die darunterliegenden SVMs, Volumes und LUNs. Die Vererbung erfolgt nur über eine Regel; Kennzeichnungen, die manuell, während der Erkennung oder während der Provisionierung angewendet werden, bleiben auf diesem einen Objekt. Ein untergeordnetes Objekt kann einen geerbten Wert durch seinen eigenen Wert überschreiben, und der Wert des untergeordneten Objekts hat Vorrang. link:task-labels-manage.html["Informationen zum Erstellen einer Beschriftungsregel"].
+* *Labels API*: Eine API zum Erstellen, Lesen, Aktualisieren und Abfragen von Labels, die von anderen lokalen Console Deployment-Funktionen und Integrationen zum Lesen und Schreiben von Labels verwendet wird.
+
+
+Sie definieren und managen den Label-Katalog und die Labelregeln unter *Administration*. Die Rolle Label admin ist für diese Konfiguration zuständig, wird nur auf Unternehmen Level zugewiesen und kann Labels auf Storage-Ressourcen anwenden. Die Rolle Label user kann vorhandene Labels auf Storage-Ressourcen anwenden, kann jedoch keine Labels oder Labelregeln erstellen oder managen. Sie kann auf Unternehmen, Ordner oder Storage-Umgebung Level zugewiesen werden, um den Umfang des Storage festzulegen, das sie labeln kann. Organization admin weist Mitgliedern die Rollen Label admin und Label user zu, erhält jedoch nicht allein durch die Rolle Organization admin Katalog- oder Label-Anwendungsrechte. link:reference-iam-labels-roles.html["Informationen zu Labelzugriffsrollen"].
+
+
+
+[[where-labels-appear-in-console-local-deployment]]
+== Position von Bezeichnungen im lokalen Console Deployment
+
+Sobald Bezeichnungen definiert und angewendet wurden, werden sie in verschiedenen Bereichen der lokalen Console Bereitstellung verwendet:
+
+* *Inventar*: Anzeigen von Labels für eine Ressource, einschließlich der Labels, die während der Identifizierung oder Provisionierung angewendet wurden, sowie Hinzufügen oder Entfernen von manuellen Labels für eine Ressource im Geltungsbereich.
+* *Systemidentifizierung und Provisionierung*: Die Zuweisung von Labels zu einem neu identifizierten System oder einem neu erstellten Volume oder einer LUN ist ein optionaler Schritt.
+
+
+Die Zuweisung von Labels zu Console local deployment erfolgt über die UI oder die Labels API. Console local deployment schreibt Labels nicht in ONTAP, Unified Manager oder andere Quellsysteme zurück.

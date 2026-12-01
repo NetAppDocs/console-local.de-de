@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-manage-storage.html 
 keywords: fleet management, folders, fleets, storage management, storage classes, provisioning, netapp console local 
-summary: Informationen darüber, wie Flottenmanagement und Speichermanagement in der lokalen Bereitstellung der NetApp Console funktionieren, einschließlich Hierarchie, Zugriffskontrolle, Standards und Bereitstellungsmethoden. 
+summary: Hier wird erläutert, wie das Management der Storage-Umgebung und das Storage-Management im lokalen Deployment von NetApp Console funktionieren, einschließlich Hierarchie, Zugriffskontrolle, Standards und Provisionierung. 
 ---
 = Informationen zum Flottenmanagement in der lokalen NetApp Console-Bereitstellung
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Informationen darüber, wie Flottenmanagement und Speichermanagement in
 
 
 [role="lead"]
-Die Flottenverwaltung in der lokalen NetApp Console-Bereitstellung ist die Praxis, Speichersysteme in logische Gruppen zu organisieren, um einheitliche Richtlinien anzuwenden, den Zugriff zu steuern und den Zustand zusammengehöriger Cluster zu überwachen. Anstatt jeden Cluster unabhängig zu verwalten, ermöglicht die Flottenverwaltung die Behandlung Ihrer Flotte als gemeinsamen Ressourcenpool zur Unterstützung Ihrer Datenspeicherziele.
+Im lokalen Deployment von NetApp Console können Sie Storage-Systeme in Storage-Umgebungen organisieren, um einheitliche Richtlinien anzuwenden, den Zugriff zu kontrollieren und den Systemstatus über zusammengehörige Cluster hinweg zu überwachen, anstatt jeden Cluster unabhängig zu managen.
 
 Mit zunehmender Größe Ihrer Speicherumgebung wird die Verwaltung einzelner Cluster unpraktisch. Flottenmanagement löst dieses Problem, indem eine strukturierte Möglichkeit zur Gruppierung verwandter Systeme, zur Delegation von Verantwortlichkeiten und zur Sicherstellung des Betriebs aller Cluster nach denselben Standards geboten wird.
 
@@ -81,11 +81,11 @@ Die lokale Bereitstellung über die NetApp Console ermöglicht die Überwachung 
 [[how-storage-management-works]]
 == Wie das Speichermanagement funktioniert
 
-Speichermanagement bezeichnet die Definition von Speicherstandards, deren konsistente Anwendung und den Betrieb von Workloads, sodass deren langfristige Ausrichtung erhalten bleibt. Bei der lokalen Bereitstellung über NetApp Console werden diese Standards in Form von Speicherklassenrichtlinien und Speicherklassen ausgedrückt, die Flotten zugeordnet und durch Bereitstellungs-Workflows durchgesetzt werden, die von RBAC und Audit-Protokollierung gesteuert werden.
+Storage-Management bezeichnet die Praxis, Storage-Standards zu definieren, sie konsistent anzuwenden und Workloads so zu betreiben, dass sie im Laufe der Zeit aufeinander abgestimmt bleiben. Im lokalen Console Deployment werden diese Standards als Storage-Klassenrichtlinien und Storage-Klassen ausgedrückt, und sie werden angewendet, wenn Sie ein Volume oder eine LUN provisionieren oder wenn Sie einem bereits vorhandenen Volume eine Klasse zuordnen. Die Provisionierung bleibt auf die Storage-Umgebungen beschränkt, auf die Sie zugreifen können, und wird durch RBAC und Audit-Protokollierung kontrolliert.
 
 Die lokale Bereitstellung über die Konsole verbindet vier Konzepte zu einem einzigen Workflow:
 
-* *Flotten* definieren den Bereich, in dem Sie Speicher verwalten. Eine Flotte gruppiert Systeme, sodass Sie den Zugriff steuern, Standards einheitlich anwenden und Ressourcen als Einheit verwalten können.
+* *Storage-Umgebungen* definieren den Bereich, in dem Sie Storage managen. Eine Storage-Umgebung gruppiert Systeme, sodass Sie den Zugriff steuern und diese Systeme als Einheit managen können.
 * *Speicherklassenrichtlinien* definieren Standards als wiederverwendbare Bausteine (Leistung, Kapazität, Sicherheit, Datenschutz).
 * *Speicherklassen* drücken die Absicht bezüglich der Arbeitslast aus. Eine Speicherklasse ist eine benannte Vorlage, die aus einer oder mehreren Richtlinien zusammengesetzt ist.
 * *Bereitstellungsworkflows* erstellen Speicher innerhalb festgelegter Grenzen. Unterschiedliche Workflows treffen Konfigurationsentscheidungen auf unterschiedliche Weise, aber alle können Speicherklassen erzwingen und bleiben durch RBAC und Audit-Protokollierung geregelt.
@@ -99,8 +99,10 @@ Die lokale Bereitstellung über die Konsole verbindet vier Konzepte zu einem ein
 Die lokale Bereitstellung über die Konsole unterstützt drei Bereitstellungsansätze, die alle durch RBAC, Audit-Protokollierung und Speicherklassenstandards geregelt werden:
 
 * *Manuelle Bereitstellung* – Das Zielsystem wird ausgewählt und die Konfigurationsdetails werden direkt angegeben. Diese Option eignet sich, wenn eine explizite Kontrolle über die Systemauswahl und Konfiguration erforderlich ist.
+
+
 * *Automatisierte Bereitstellung* – Sie geben die Workload-Eingaben an und wählen optional eine Storage-Klasse aus. Die lokale Bereitstellung über die NetApp Console empfiehlt die optimale Platzierung und wendet klassenbasierte Einstellungen an, um manuelle Entscheidungen zu reduzieren.
-* *KI-gestützte (agentenbasierte) Bereitstellung* – Sie beschreiben, was Sie benötigen, in natürlicher Sprache. Die lokale Bereitstellung über die Konsole schlägt einen durch RBAC und Speicherklassen eingeschränkten Plan vor und führt die Bereitstellung erst nach Ihrer Prüfung und Genehmigung durch.
+* *KI-gestützte (agentenbasierte) Provisionierung* - Sie beschreiben Ihre Anforderungen in natürlicher Sprache. Console lokales Deployment schlägt einen durch RBAC und Storage-Klassen eingeschränkten Plan vor und provisioniert ihn dann. Sie entscheiden, ob Sie den Plan vorab genehmigen oder den Assistenten ohne Rückfrage fortfahren lassen.
 
 
 

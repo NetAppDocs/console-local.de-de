@@ -29,7 +29,7 @@ Dieselbe EMS-Warnung kann je nach dem ONTAP-Ereignis, das sie ausgelöst hat, al
 * *Sonstiges*: Unverändert weitergegeben
 
 
-Durch dynamisches Mapping kann eine einzelne Alarmregel je nach Laufzeitkontext des EMS-Ereignisses unterschiedliche Schweregrade ausgeben.
+Durch dynamisches Mapping kann ein einzelner Alarmmonitor je nach Laufzeitkontext des EMS-Ereignisses unterschiedliche Schweregrade ausgeben.
 
 In den folgenden Abschnitten sind die Warnmeldungen nach Auswirkungskategorie gruppiert und jede Tabelle ist alphabetisch nach Warnmeldungsnamen sortiert.
 

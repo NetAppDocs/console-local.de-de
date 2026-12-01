@@ -1,0 +1,245 @@
+---
+sidebar: sidebar 
+permalink: concept-iam-choose-roles.html 
+keywords: choose roles, user access, access strategy, access planning, roles, permissions, least privilege, separation of duties, delegated administration, regional administration, role combinations, role assignment, scope, inheritance, organization admin, folder or fleet admin, federation admin, console operations admin, super admin, storage admin, system health specialist, storage viewer, operations support analyst, label admin, label user, backup and recovery roles, disaster recovery admin, disaster recovery failover admin, disaster recovery application admin, disaster recovery viewer, NetApp Console local deployment 
+summary: Zuordnung der lokalen Deployment-Rollen jedes Benutzers in der NetApp Console zu den jeweiligen Aufgaben in den Bereichen Administration, Storage-Management und Datenservices. 
+---
+= Auswahl der Zugriffsrollen für Benutzer des lokalen Deployments von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Beim lokalen Deployment von NetApp Console wird durch die Zuordnung der Rollen jeder Person zu ihren Aufgaben in den Bereichen Administration, Storage und Datenservices sichergestellt, dass jede Person nur den Zugriff erhält, den sie benötigt.
+
+Zu bestimmen sind die Personen, die das lokale Console Deployment verwalten, mit Storage arbeiten sowie Daten schützen oder untersuchen. Anschließend sollte jeder Benutzer auf der Ebene des Ordners oder der Storage-Umgebung, die die benötigten Ressourcen enthält, die engste Rolle erhalten, die seine Aufgaben abdeckt.
+
+* link:concept-iam-rbac.html["Wie Rollen und Bereichssteuerung den Zugriff steuern"].
+* link:reference-iam-predefined-roles.html["Vergleich aller dokumentierten Zugriffsrollen"].
+* link:concept-folders-fleets-overview.html#organization-design-examples["Hier wird erläutert, wie Ordner und Storage-Umgebungen die Grenze einer Zuweisung festlegen"].
+
+
+
+
+[[prepare-before-you-assign-roles]]
+[[prepare-before-assigning-roles]]
+== Vorbereitung vor der Zuweisung von Rollen
+
+Es empfiehlt sich, zuerst Ihre Ordner und Storage-Umgebungen zu erstellen, da Sie Rollen in diesen Bereichen zuweisen. Kleine Unternehmen können die Standard-Storage-Umgebung verwenden. Bevor Sie Mitglieder hinzufügen, richten Sie außerdem einen E-Mail-Server und, für Verzeichnisbenutzer, Ihren Verzeichnisdienst ein. link:task-iam-fleet-mgmt-get-started.html["Informationen zum Einrichten von Identität und Zugriff"].
+
+
+
+[[start-with-what-each-user-does]]
+[[match-jobs-to-roles]]
+== Ausgangspunkt ist, was jeder Benutzer tut.
+
+Die Beschreibung, die zur Aufgabe des Benutzers passt, ist zu ermitteln, und die entsprechende Rolle ist daneben zuzuordnen. Erstreckt sich eine Aufgabe über mehrere Zeilen, sind alle Rollen zuzuweisen. Die Berechtigungen aller Rollen addieren sich.
+
+[cols="3,2"]
+|===
+| Der Benutzer | Zuweisen 
+
+
+2+| *Verwaltet das lokale Deployment von Console* 
+
+
+| Organisiert Ressourcen in Ordnern und Storage-Umgebungen und managt den Zugriff im gesamten Unternehmen | link:reference-iam-platform-roles.html#organization-admin["*Organisationsadministrator*"], sowie link:reference-iam-console-operations-roles.html#console-operations-admin["*Console Operations Administrator*"], wenn zudem Proxy- oder Migrationseinstellungen auf der Seite Console > System configurations konfiguriert werden 
+
+
+| Leitet eine Region oder ein Team und managt dessen Storage-Umgebung, Ressourcen und Mitglieder | link:reference-iam-platform-roles.html#folder-or-fleet-admin["*Ordner- oder Storage-Umgebungsadministrator*"] in diesem Ordner oder dieser Storage-Umgebung 
+
+
+| Verwaltet die Integration des Unternehmensverzeichnisdienstes | link:reference-iam-platform-roles.html#federation-admin["*Federation Administrator*"], oder link:reference-iam-platform-roles.html#federation-viewer["*Föderationsansicht*"], um es ohne Änderungen zu überprüfen 
+
+
+| Konfiguriert die Einstellungen auf der Seite Console > System configurations, z. B. Benachrichtigungs-Delivery, Proxy und Migration | link:reference-iam-console-operations-roles.html#console-operations-admin["*Console Operations Administrator*"], oder link:reference-iam-console-operations-roles.html#console-operations-viewer["*Console Vorgangsanzeige*"] um sie ohne Änderungen zu überprüfen 
+
+
+| Übernimmt die gesamte Administration, Storage und Datenservices für ein kleines Team | link:reference-iam-platform-roles.html#super-admin["*Super-Administrator*"] 
+
+
+| Benötigt umfassende Transparenz, ohne Änderungen vorzunehmen, wie etwa ein Wirtschaftsprüfer | link:reference-iam-platform-roles.html#super-viewer["*Super-Viewer*"] 
+
+
+2+| *Managt und überwacht Storage* 
+
+
+| Erkennt und modifiziert Storage-Systeme | link:reference-iam-storage-roles.html#storage-admin["*Storage-Administrator*"], zusätzlich link:reference-iam-platform-roles.html#organization-admin["*Organisationsadministrator*"] oder link:reference-iam-platform-roles.html#super-admin["*Super-Administrator*"], wenn der Benutzer Systeme aus einer Storage-Umgebung entfernen muss 
+
+
+| Erkennt Systeme und managt deren Systemstatus, darf sie aber nicht ändern oder löschen | link:reference-iam-storage-roles.html#system-health-specialist["*Spezialist für Systemstatus*"] 
+
+
+| Überwacht Storage-Systeme und Benachrichtigungen, ohne sie zu managen | link:reference-iam-storage-roles.html#storage-viewer["*Storage Viewer*"] 
+
+
+| Überwacht Warnmeldungen, Benachrichtigungen und Audit-Aktivitäten | link:reference-iam-analyst-roles.html#operations-support-analyst["*Analyst für den operativen Support*"] 
+
+
+| Pflegt den Etikettenkatalog und die Etikettierungsregeln oder verwendet ausschließlich zugelassene Etiketten | link:reference-iam-labels-roles.html#label-admin["*Label-Administrator*"] auf dem Level des Unternehmens oder link:reference-iam-labels-roles.html#label-user["*Benutzerbezeichnung*"] um nur Labels anzuwenden 
+
+
+2+| *Funktioniert mit Datenservices* 
+
+
+| Schützt Workloads mit Backup and Recovery | link:reference-iam-backup-rec-roles.html#backup-and-recovery-super-admin["*Superadministrator für Backup und Recovery*"] zum Einrichten des Dienstes und zum Ausführen aller Aktionen. Für getrennte Zuständigkeiten link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-admin["*Backup- und Recovery-Backup-Administrator*"], link:reference-iam-backup-rec-roles.html#backup-and-recovery-restore-admin["*Wiederherstellungsadministrator für Backup und Recovery*"], link:reference-iam-backup-rec-roles.html#backup-and-recovery-clone-admin["*Backup- und Wiederherstellungsklonadministrator*"] oder link:reference-iam-backup-rec-roles.html#backup-and-recovery-backup-viewer["*Backup- und Wiederherstellungs-Backup-Viewer*"] 
+
+
+| Repliziert und stellt Workloads mit Disaster Recovery wieder her | link:reference-iam-disaster-rec-roles.html#disaster-recovery-admin["*Disaster Recovery Administrator*"] zum Einrichten des Dienstes und zum Ausführen aller Aktionen. Für getrennte Zuständigkeiten link:reference-iam-disaster-rec-roles.html#disaster-recovery-failover-admin["*Administrator für Notfallwiederherstellungs-Failover*"], link:reference-iam-disaster-rec-roles.html#disaster-recovery-application-admin["*Administrator der Disaster Recovery Applikation*"] oder link:reference-iam-disaster-rec-roles.html#disaster-recovery-viewer["*Viewer für die Notfallwiederherstellung*"] 
+|===
+
+
+[[choose-where-to-assign-each-role]]
+[[choose-scope]]
+== Wählen Sie aus, wo die einzelnen Rollen zugewiesen werden.
+
+Jede Rolle sollte dem engsten Bereich zugewiesen werden, der die Arbeit des Benutzers abdeckt:
+
+* Die Zuweisung auf Unternehmensebene gibt einem Benutzer die Rolle für alle Ordner und die gesamte Storage-Umgebung.
+* Eine Zuweisung auf Ordnerebene ermöglicht einem Benutzer denselben Zugriff auf alle Storage-Umgebungen in einer Region oder Abteilung.
+* Die Zuweisung eines Benutzers zu einer Storage-Umgebung beschränkt ihn auf die Ressourcen dieser Storage-Umgebung.
+
+
+Eine Ordnerzuweisung gilt für jede darunterliegende Storage-Umgebung. Eine Zuweisung auf einer niedrigeren Ebene fügt Berechtigungen hinzu und kann keine Zugriffsrechte entfernen, die der Benutzer von einer höheren Ebene erbt.
+
+Jede Rolle gehört in den Bereich, der die Ressourcen für diese Aufgabe enthält. Beispielsweise benötigt ein Benutzer, der Storage-Systeme und den Schutz für eine Storage-Umgebung managt, in dieser Storage-Umgebung die Rollen *Storage admin* und *Backup and recovery backup admin*.
+
+* link:concept-iam-rbac.html#role-inheritance["Informationen dazu, wie die Rollenvererbung funktioniert"].
+
+
+
+
+[[choose-roles-for-administering-console-local-deployment]]
+[[platform-role-examples]]
+== Rollen für die Verwaltung des lokalen Console Deployment auswählen
+
+Es gilt zu entscheiden, wie die Verwaltung zwischen zentralen Verantwortlichen, regionalen Verantwortlichen und Spezialisten aufgeteilt wird.
+
+
+
+[[decide-what-the-first-user-keeps]]
+[[plan-first-user-roles]]
+=== Festlegen, was der erste Benutzer behält
+
+Der erste Benutzer, der sich anmeldet, verfügt nur über die Berechtigungen *Unternehmensadministrator* und *Console Betriebsadministrator*:
+
+* *Unternehmensadministrator* ermöglicht diesem Benutzer, Zugriffe und Storage-Umgebungen zu managen.
+* *Console operations admin* ermöglicht diesem Benutzer, alles auf der Seite Console > System configurations zu konfigurieren, einschließlich einer Migration von Active IQ Unified Manager.
+
+
+Nachdem Sie weitere Administratoren hinzugefügt haben, können diese Rollen diesem Benutzer zugeordnet bleiben oder einem oder mehreren anderen Benutzern zugewiesen werden:
+
+* Wenn *Console operations admin* verschoben wird, ist sie einem Benutzer zuzuweisen, der auch über *Organization admin* verfügt. Dieser Benutzer kann dann Einstellungen konfigurieren, Migrationen durchführen und anderen Benutzern Zugriff gewähren.
+* Für die lokale Console Deployment ist immer mindestens ein Organisationsadministrator erforderlich. Vor dem Entfernen der Rolle vom ersten Benutzer ist ihre Zuweisung an einen anderen Benutzer erforderlich.
+
+
+
+
+[[delegate-administration-to-regional-leads]]
+[[delegate-platform-administration]]
+=== Delegation der Administration an regionale Leiter
+
+In einem Unternehmen, das Storage-Systeme nach Regionen gruppiert, ist die Administration nach Verantwortungsbereichen gegliedert:
+
+* Die zentralen Governance-Verantwortlichen verfügen über *Unternehmensadministrator*. Diese Rolle konfiguriert außerdem die LLM-Integration und kann ein System aus einer Storage-Umgebung entfernen oder es dauerhaft löschen.
+* Regionale Verantwortliche sind *Ordner- oder Storage-Umgebung-Administratoren* für ihren regionalen Ordner. Sie managen die zugehörigen Storage-Umgebungen, Ressourcen und Mitglieder und können Systeme identifizieren oder ändern. Sie managen Berechtigungen ausschließlich für die Ordner und Storage-Umgebungen, die sie verwalten. Sie können kein System aus einer Storage-Umgebung entfernen, ein System nicht dauerhaft löschen, keine LLM-Integration konfigurieren und die Benachrichtigungs-Delivery nicht konfigurieren.
+
+
+
+
+[[keep-administration-with-a-small-team]]
+[[centralize-platform-administration]]
+=== Die Administration mit einem kleinen Team aufrechterhalten
+
+Für *Super admin* empfiehlt sich ein zurückhaltender Einsatz. Benutzern, die keinen vollständigen Administratorzugriff benötigen, lassen sich spezifischere Rollen zuweisen.
+
+* link:reference-iam-platform-roles.html["Überprüfung der Berechtigungen für Organisationsadministratoren, Ordner- oder Storage-Umgebungsadministratoren, Föderation und Super-Rollen"].
+* link:reference-iam-console-operations-roles.html["Berechtigungen der Rolle für Console Vorgänge überprüfen"].
+
+
+
+
+[[choose-roles-for-storage-management-and-monitoring]]
+[[application-role-examples]]
+== Auswahl von Rollen für Storage-Management und Monitoring
+
+Es wird festgelegt, wer Storage Systeme ändert, wer sie nur überwacht und wer Labels verwaltet.
+
+
+
+[[divide-storage-monitoring-and-label-work]]
+[[divide-storage-monitoring-label-work]]
+=== Aufteilung von Storage-, Überwachungs- und Etikettierungsarbeiten
+
+Bei der Planung sind diese Grenzen relevant, wenn ein Storage-Team unterstützte Storage-Systeme zu Storage-Umgebungen hinzufügt und deren Systemstatus überwacht:
+
+* Der *Storage-Administrator* kann Systeme im lokalen Console Deployment identifizieren, ändern und löschen.
+* Der *Spezialist für Systemstatus* kann die Anmeldeinformationen für System Manager eingeben, aber keine Benachrichtigungen anzeigen.
+* *Storage viewer* kann Benachrichtigungen innerhalb des zugewiesenen Bereichs anzeigen, aber keine Systeme identifizieren.
+* Der *Operations support analyst* kann Warnmeldungen konfigurieren, nicht nur anzeigen.
+* link:reference-iam-storage-roles.html["Storage Rollenberechtigungen überprüfen"].
+* link:reference-iam-analyst-roles.html["Überprüfung der Berechtigungen des Operations-Supportanalysten"].
+* link:reference-iam-labels-roles.html["Überprüfung der Berechtigungen für Labelrollen"].
+
+
+
+
+[[choose-roles-for-data-services]]
+[[data-service-role-examples]]
+== Rollen für Datenservices auswählen
+
+Dabei ist festzulegen, wer Daten schützt, wiederherstellt oder klont und wer die Disaster Recovery plant und durchführt.
+
+
+
+[[divide-backup-restore-and-clone-work]]
+[[separate-protection-responsibilities]]
+=== Aufteilung von Backup-, Wiederherstellungs- und Klonaufgaben
+
+Ein Schutzteam kann die Aufgaben für Datensicherung, -wiederherstellung und -klonierung an verschiedene Benutzer in den Storage-Umgebungen verteilen, die es schützt. Unter den Rollen für Datensicherung und -wiederherstellung kann nur *Backup and recovery super admin* Hosts hinzufügen, Plugins installieren, Anmeldeinformationen für Hosts, Instanzen und vCenter hinzufügen sowie die Lizenz aktivieren. Bei einer Trennung der übrigen Aufgaben ist ein Benutzer einzuplanen, der diese Einrichtung abschließen kann.
+
+* link:reference-iam-backup-rec-roles.html["Überprüfung der Berechtigungen der Rolle „Backup and Recovery“"].
+
+
+
+
+[[divide-replication-planning-from-failover]]
+[[separate-recovery-responsibilities]]
+=== Trennung der Replikationsplanung vom Failover
+
+Bei der Planung sind diese Grenzen zu beachten, wenn ein Wiederherstellungsteam Workloads repliziert und Failover durchführt:
+
+* *Administrator der Disaster Recovery Applikation* erstellt und ändert Replikationspläne und führt Test-Failover durch, kann aber keine Failover, Failbacks oder Migrationen durchführen.
+* *Disaster recovery failover admin* führt Failover, Failback und Migrationen durch und kann auch Replikationspläne erstellen und ändern, aber keine Standorte oder Cluster hinzufügen.
+* Nur *Disaster recovery admin* fügt Standorte oder Cluster hinzu, identifiziert Workloads und erstellt Berichte. Vorgesehen ist ein Benutzer, der diese Einrichtung durchführen kann.
+* link:reference-iam-disaster-rec-roles.html["Überprüfung der Berechtigungen der Disaster Recovery Rolle"].
+
+
+
+
+[[assign-roles-to-service-accounts-and-federated-groups]]
+[[plan-member-types]]
+== Rollen Dienstkonten und föderierten Gruppen zuweisen
+
+Jedes Mitglied, einschließlich Dienstkonten, Verzeichnisbenutzern und Verbundgruppen, benötigt mindestens eine Rolle, um auf das lokale Console Deployment zuzugreifen.
+
+* Durch das Zuweisen einer Rolle zu einer föderierten Gruppe erhalten alle ihre Mitglieder denselben Zugriff.
+* Jedes Servicekonto sollte die engste Rolle erhalten, die für seine Integration erforderlich ist.
+
+
+
+
+[[review-console-local-deployment-access-as-responsibilities-change]]
+[[review-access]]
+== Überprüfung des Zugriffs auf das lokale Console Deployment bei sich ändernden Verantwortlichkeiten
+
+Die Zugriffsrechte sollten überprüft werden, wenn ein Mitglied die Stelle wechselt, einem neuen Team beitritt oder das Team verlässt. Rollen sollten hinzugefügt oder geändert werden, damit sie den neuen Aufgaben entsprechen. Um alle Zugriffsrechte eines Mitglieds zu entfernen, sollte das Mitglied gelöscht werden, da die letzte Rolle eines Mitglieds nicht entfernt werden kann.
+
+* link:task-iam-manage-roles.html["Die Rollen, die ein Mitglied in Ihrem Unternehmen innehat, können überprüft werden"].
+* link:task-iam-users-fleets-assign.html["Prüfen, wer Zugriff auf einen Ordner oder eine Storage-Umgebung hat"].
+* link:task-iam-manage-members-permissions.html["Mitglieder hinzufügen und anfängliche Rollen zuweisen"].
+

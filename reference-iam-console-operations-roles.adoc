@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-console-operations-roles.html 
+keywords: operational continuity, configuration oversight, controlled administration, migration readiness, network compliance, notification delivery, Console operations admin, Console operations viewer, proxy configuration, email configuration, migration configuration, Console alerts, platform roles 
+summary: Console Betriebsrollen trennen die Konfiguration vom schreibgeschützten Zugriff auf E-Mail-, Proxy-, Benachrichtigungs- und Migrationseinstellungen im lokalen Deployment von NetApp Console. 
+---
+= Console Betriebsrollen für NetApp Console lokales Deployment
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Die Rollen für Console Vorgänge steuern, wer die E-Mail-, Proxy-, Benachrichtigungs-Delivery- und Migrationseinstellungen im lokalen Deployment von NetApp Console konfigurieren kann und wer diese nur anzeigen kann.
+
+Der erste Benutzer, der sich bei Console local deployment anmeldet, erhält automatisch die Rollen „Organization admin“ und „Console operations admin“, sodass dieser Benutzer auf der Seite „Console > System configurations“ alles konfigurieren kann, einschließlich einer Migration von Active IQ Unified Manager. Zum Erteilen dieser Berechtigungen an einen anderen Benutzer wird diesem Benutzer die Rolle „Console operations admin“ hinzugefügt. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Hinzufügen einer Zugriffsrolle zu einem bestehenden Mitglied"].
+
+link:concept-iam-choose-roles.html#platform-role-examples["Auswahl von Rollen für die Verwaltung des lokalen Console Deployment"].
+
+
+
+[[console-operations-role-permissions]]
+== Berechtigungen der Console Operations-Rolle
+
+Ein Vergleich der Berechtigungen „Console operations admin“ und „Console operations viewer“ zeigt, wer die Seite „Console > System configurations“ konfiguriert und wer sie nur anzeigen kann.
+
+[cols="2,1,1"]
+|===
+| Berechtigung | [[console-operations-admin]]Console Administrator für Konsolenoperationen | [[console-operations-viewer]]Console Operationsanzeige 
+
+
+| E-Mail- und Proxy-Konfiguration anzeigen | Ja | Ja 
+
+
+| Konfiguration der Delivery- und Proxy-Einstellungen für Benachrichtigungen | Ja | Nein 
+
+
+| Console Konfigurationswarnungen anzeigen | Ja | Nein 
+
+
+| Migrationswarnungen der View Console | Ja | Ja 
+
+
+| Migrationskonfiguration anzeigen | Ja | Ja 
+
+
+| Konfiguration der Migrationseinstellungen | Ja | Nein 
+|===

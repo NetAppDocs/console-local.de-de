@@ -24,9 +24,10 @@ Superadministrator, Organisationsadministrator, Ordner- oder Flottenadministrato
 [[provision-a-volume]]
 == Ein Volume bereitstellen
 
+Mit einem bereitgestellten Volume lassen sich Dateien managen und schützen sowie Funktionen wie Snapshots, Tiering und Performance Tuning nutzen. Das Volume kann mit einer Storage-Klasse verknüpft werden, um Performance-, Schutz- und Kapazitätsrichtlinien anzuwenden.
+
 .Schritte
-. *Speicher > Verwaltung* auswählen.
-. *Flotten* auswählen.
+. Die Auswahl erfolgt unter *Storage > Fleets*.
 . Wählen Sie die Flotte aus, in die Sie bereitstellen möchten.
 . Wählen Sie *Add*.
 . Im Menü *Volume* auswählen.
@@ -39,27 +40,45 @@ Superadministrator, Organisationsadministrator, Ordner- oder Flottenadministrato
 
 . Unter *Systemdetails*:
 +
-.. Ein System aus den für die ausgewählte Flotte berechtigten Systemen auswählen.
+.. Wenn Sie eine Storage-Klasse ausgewählt haben, wählen Sie eine der folgenden Optionen:
++
+*** *Aus den am besten empfohlenen Optionen auswählen*, um bis zu drei optimal passende Systeme anzuzeigen, eingestuft danach, wie gut sie den Storage-Klassenrichtlinien entsprechen. Über das Infosymbol neben einem System lässt sich anzeigen, warum es empfohlen wurde.
+*** Bei Auswahl von *Aus allen geeigneten Systemen* werden alle Systeme angezeigt, die die Mindestkapazitätsanforderungen erfüllen.
++
+Wenn Sie keine Storage-Klasse ausgewählt haben, werden alle Systeme in der Storage-Umgebung ohne Rangfolge aufgelistet.
+
+
+
+.. Ein System auswählen.
 .. Eine Storage-VM auswählen.
++
+
+NOTE: Die ausgewählte Storage-VM bestimmt, welche Protokolle unter *Host (NAS)-Details* verfügbar sind. Wenn die Storage-VM NFS oder SMB/CIFS nicht unterstützt, ist das entsprechende Kontrollkästchen nicht verfügbar.
+
 
 
 . Unter *Host (NAS)-Details* kann ausgewählt werden, wie Hosts auf das Volume zugreifen:
 +
-.. Export per NFS (Exportrichtlinien steuern, welche NFS-Hosts auf das Volume zugreifen können)
-.. Freigabe über SMB/CIFS
+.. Für den NFS-Zugriff wird das Kontrollkästchen *Export by NFS* aktiviert, anschließend wird *Create new policy* ausgewählt und eine Liste von Client-IPs oder Hostnamen eingegeben, oder es wird *Select existing policy* ausgewählt und eine Exportrichtlinie aus der Dropdown-Liste gewählt.
+.. Für den SMB/CIFS-Zugriff wählen Sie das Kontrollkästchen *Freigabe über SMB/CIFS* aus, geben anschließend einen Freigabenamen ein, legen die Benutzer oder Gruppen fest, denen Zugriff gewährt werden soll, und wählen ein Berechtigungslevel (Vollzugriff, Lesen+Schreiben, Nur Lesen oder Kein Zugriff).
 
 
+. (Optional) Weisen Sie dem Volume ein oder mehrere Labels zu, um den Geschäftskontext, z. B. Applikation oder Umgebung, zu erfassen. Die Systemdetails zeigen die Labels an, die bereits auf dem übergeordneten System vorhanden sind. Labels, die Sie in diesem Schritt anwenden, werden dem Volume hinzugefügt. Weitere Informationen unter link:task-labels-manage.html["Etiketten verwalten"].
 . Wählen Sie *Add*.
 
+
+.Ergebnis
+Die Erstellung von Volumes läuft als Hintergrundjob. Eine Benachrichtigung bestätigt den Start des Jobs, und die Volume-Tabelle wird automatisch aktualisiert, sobald das Volume erstellt ist. Bei einem Fehler oder einem Timeout weist eine Benachrichtigung darauf hin.
 
 
 
 [[provision-a-lun]]
 == Eine LUN bereitstellen
 
+LUNs bieten dedizierten Block-Storage auf einem Volume und stellen Hosts schnellen, zuverlässigen Speicherplatz für Datenbanken und virtuelle Maschinen zur Verfügung. Sie können LUNs einer Storage-Klasse zuordnen, um Performance-, Schutz- und Kapazitätsrichtlinien anzuwenden.
+
 .Schritte
-. *Speicher > Verwaltung* auswählen.
-. *Flotten* auswählen.
+. Die Auswahl erfolgt unter *Storage > Fleets*.
 . Wählen Sie die Flotte aus, in die Sie bereitstellen möchten.
 . Wählen Sie *Add*.
 . Im Menü die Option *LUNs* auswählen.
@@ -73,15 +92,34 @@ Superadministrator, Organisationsadministrator, Ordner- oder Flottenadministrato
 
 . Unter *Systemdetails*:
 +
-.. Wählen Sie ein System aus (falls dazu aufgefordert wird).
+.. Wenn Sie eine Storage-Klasse ausgewählt haben, wählen Sie eine der folgenden Optionen:
++
+*** *Aus den am besten empfohlenen Optionen auswählen*, um bis zu drei optimal passende Systeme anzuzeigen, eingestuft danach, wie gut sie den Storage-Klassenrichtlinien entsprechen. Über das Infosymbol neben einem System lässt sich anzeigen, warum es empfohlen wurde.
+*** Bei Auswahl von *Aus allen geeigneten Systemen* werden alle Systeme angezeigt, die die Mindestkapazitätsanforderungen erfüllen.
++
+Wenn Sie keine Storage-Klasse ausgewählt haben, werden alle Systeme in der Storage-Umgebung ohne Rangfolge aufgelistet.
+
+
+
+.. Ein System auswählen.
 .. Eine Storage-VM auswählen.
 
 
-. Unter *Host (SAN) Details* kann ausgewählt werden, wie Hosts auf das Volume zugreifen:
+. Unter *Host (SAN) Details* können Sie festlegen, wie Hosts auf die LUNs zugreifen:
 +
-.. Das Host-Betriebssystem (zum Beispiel Windows oder Linux) auswählen, um empfohlene Standardwerte für die LUN-Ausrichtung und die Blockgröße festzulegen.
-.. Die Host-Mapping-Gruppe steuert, welche Initiatoren auf die LUNs zugreifen können.
+.. Als Host-Betriebssystem stehen beispielsweise Windows oder Linux zur Verfügung. Wenn für dieses Betriebssystem ein Feld für das *LUN-Format* angezeigt wird, ist ein Format auszuwählen. Dieses Feld wird nur für Betriebssysteme mit mehreren Formatoptionen angezeigt; bei anderen Betriebssystemen wird das Format automatisch festgelegt.
+.. Unter *Host mapping* erfolgt die Auswahl, wie Initiatoren den LUNs zugeordnet werden:
++
+... *Vorhandene Initiatorgruppe*: Auswahl einer vorhandenen Initiatorgruppe aus der Tabelle.
+... *Neue Gruppe unter Verwendung einer vorhandenen Initiatorgruppe*: Bei dieser Option erfolgt zunächst die Auswahl einer oder mehrerer vorhandener Initiatorgruppen, anschließend die Eingabe eines Namens für die neue Initiatorgruppe.
+... *Neue Initiatorgruppe erstellen*: Einen Namen für die neue Initiatorgruppe eingeben und anschließend Initiatoren aus der erkannten Liste auswählen oder manuell eingeben.
 
 
+
+
+. (Optional) Den LUNs können ein oder mehrere Labels zugewiesen werden, um den Geschäftskontext, z. B. Applikation oder Umgebung, zu dokumentieren. Ein Label, das einer LUN zugewiesen wird, bleibt nur dieser LUN zugeordnet; wenn dieser Workflow auch das übergeordnete Volume der LUN erstellt, erhält das neue Volume die Labels der LUN nicht. Das Labeln dieses Volume erfolgt über *Add* und anschließend *Volume* oder durch Hinzufügen des Labels über *Inventory*. Weitere Informationen enthält link:task-labels-manage.html["Etiketten verwalten"].
 . Wählen Sie *Add*.
 
+
+.Ergebnis
+Die Erstellung der LUNs läuft als Hintergrundjob. Eine Benachrichtigung bestätigt, wenn der Job gestartet wird, und die LUNs-Tabelle wird automatisch aktualisiert, sobald die LUNs erstellt sind. Bei einem Fehler oder einem Timeout werden Sie entsprechend benachrichtigt.

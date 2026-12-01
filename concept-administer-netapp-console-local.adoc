@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: concept-administer-netapp-console-local.html 
-keywords: administer Console local deployment, audit, audit log, compliance, SIEM, webhook, VM maintenance, access management, demonstrate compliance, operational visibility, netapp console local 
+keywords: administer Console local deployment, audit, audit log, compliance, webhook, VM maintenance, access management, demonstrate compliance, operational visibility, netapp console local 
 summary: Informationen zur Verwaltung und Überwachung der lokalen Bereitstellung von NetApp Console, einschließlich Audit-Aktivitäten, Lizenzen, Wartung, Fehlerbehebung und Mitgliederzugriff. 
 ---
 = Informationen zur Administration und Überwachung in der lokalen NetApp Console-Bereitstellung
@@ -21,10 +21,13 @@ Nach der Bereitstellung der NetApp Console lokalen Bereitstellung können die Ve
 [[audit-activity]]
 == Prüfungsaktivität
 
-Benutzer- und API-Aktivitäten können überprüft, der Status von Console-Vorgängen nachverfolgt, Audit-Protokolle heruntergeladen und Protokolle zu externen Tools exportiert werden, wenn eine längere Aufbewahrung oder zusätzliche Analysen erforderlich sind.
+Die Benutzer- und API-Aktivitäten lassen sich überprüfen, Audit-Protokolle herunterladen und Webhooks verwenden, um Audit-Datensätze für Benachrichtigungen oder automatisierte Workflows an externe Anwendungen zu übermitteln.
 
-* link:task-audit-console-activity.html["Audit NetApp Console lokale Bereitstellungsaktivität"]
-* link:task-console-configure-notifications-delivery.html["Benachrichtigungszustellungskanäle in der lokalen NetApp Console-Bereitstellung einrichten"]
+* link:task-audit-console-activity.html["Suche, Nachverfolgung und Export von Audit-Protokollen im lokalen Deployment von NetApp Console"]
+* link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Audit-Protokolle in externe Anwendungen exportieren"]
+* link:task-audit-console-activity.html#review-console-assistant-workflows["Prüfung der Arbeitsabläufe des Console Assistenten"]
+* link:reference-audit-actions-services.html["Seitenaktionen, Services und Spalten auf der Audit-Seite in NetApp Console local deployment"]
+* link:task-console-configure-notifications-delivery.html["Einrichtung der Delivery von Benachrichtigungen und Audit-Protokollen per E-Mail und Webhook in der lokalen Deployment von NetApp Console"]
 
 
 
@@ -41,9 +44,11 @@ link:task-manage-licenses.html["Verwaltung von Lizenzen in der lokalen Bereitste
 [[maintain-and-troubleshoot-the-console-local-deployment-vm]]
 == Wartung und Fehlerbehebung der lokalen Console Bereitstellungs-VM
 
-Die VM, die die lokale Console-Bereitstellung hostet, wird gewartet, Netzwerk- und Systemeinstellungen werden überprüft, auf Diagnosetools wird zugegriffen und Probleme werden behoben, wenn der Dienst oder der Agent sich nicht wie erwartet verhält.
+Wartung der VM, die das lokale Console Deployment hostet, Überprüfung der Netzwerk- und Systemeinstellungen, Zugriff auf Diagnosetools und Behebung von Problemen, wenn das lokale Console Deployment nicht wie erwartet funktioniert.
 
-link:task-console-local-vm-config.html["Pflegen Sie Ihren vCenter oder ESXi Host für die lokale Console-Bereitstellung"].
+* link:task-console-local-vm-config.html["Wartung der lokalen NetApp Console Deployment VM"]
+* link:task-console-local-increase-vm-size.html["Erhöhung der VM-Größe für das lokale Deployment von NetApp Console"]
+
 
 
 

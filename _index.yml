@@ -8,55 +8,76 @@ indexpage:
   lead: Verwaltung, Überwachung und Schutz Ihrer Speicherinfrastruktur mit NetApp
     Console local deployment.
   tiles:
-  - title: Informationen zur lokalen Bereitstellung der NetApp Console
+  - title: Einrichtung des lokalen NetApp Console Deployment
     links:
+    - title: Schnellstart für die Einrichtung des lokalen Deployment von NetApp Console
+      url: "/task-quick-start-console-setup.html"
+    - title: Console lokale Bereitstellung in Ihrer vCenter-Umgebung installieren
+      url: "/task-install-console-local-ova.html"
+    - title: Zum ersten Mal anmelden
+      url: "/task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time"
     - title: Informationen zur lokalen Bereitstellung der NetApp Console
       url: "/concept-netapp-console-local.html"
-    - title: Informationen zu Identitäts- und Zugriffsmanagement
-      url: "/concept-identity-and-access-management.html"
-    - title: Informationen zur Verwaltung von Speicher mit der lokalen NetApp Console-Bereitstellung
-      url: "/concept-manage-storage.html"
-    - title: Informationen zur LLM-Integration (KI-gestütztes Management)
-      url: "/concept-llm-integration.html"
-    - title: Informationen zu NetApp Backup and Recovery
-      url: "/concept-data-services.html"
     - title: Vergleich zwischen NetApp Console lokale Bereitstellung und NetApp Console
       url: "/console-differences.html"
-  - title: Lokale NetApp Console Bereitstellung und Hinzufügen von Speichersystemen
-    links:
-    - title: Informationen zur lokalen Bereitstellung der Console
-      url: "/concept-deploy-netapp-console-local.html"
-    - title: Console lokale Bereitstellung in Ihrer vCenter-Umgebung installieren
-      url: "/task-install-agent-on-prem-ova.html"
-    - title: Speichersysteme zur lokalen NetApp Console-Bereitstellung hinzufügen
-      url: "/task-add-systems.html"
-    - title: Kurzanleitung zur Einrichtung der NetApp Console
-      url: "/task-quick-start-console-setup.html"
-    - title: Verbinden Sie Ihren LLM und aktivieren Sie den Console-Assistenten.
-      url: "/task-llm-connect.html"
-    - title: E-Mail-Server für Benachrichtigungen verbinden
-      url: "/task-console-configure-notifications-delivery.html"
-  - title: Zugriff und Organisation einrichten
+    - title: Netzwerkanforderungen für das lokale Deployment von NetApp Console
+      url: "/reference-ports-on-prem.html"
+  - title: Verwalten des Zugriffs für Ihr Unternehmen
     links:
     - title: Erste Schritte mit Identität und Zugriff
       url: "/task-iam-fleet-mgmt-get-started.html"
+    - title: Auswahl der Zugriffsrollen
+      url: "/concept-iam-choose-roles.html"
     - title: Ordner und Flotten erstellen
       url: "/task-iam-manage-folders-fleets.html"
-    - title: Mitglieder hinzufügen und Rollen zuweisen
-      url: "/task-iam-manage-members-permissions.html"
     - title: Integrieren in Active Directory
       url: "/task-iam-active-directory-integrate.html"
-  - title: Speicher bereitstellen und standardisieren
+    - title: Mitglieder hinzufügen und Rollen zuweisen
+      url: "/task-iam-manage-members-permissions.html"
+    - title: Informationen zu Identitäts- und Zugriffsmanagement
+      url: "/concept-identity-and-access-management.html"
+  - title: Konfiguration und Wartung des lokalen Deployments von NetApp Console
+    links:
+    - title: E-Mail-Server für Benachrichtigungen verbinden
+      url: "/task-console-configure-notifications-delivery.html"
+    - title: Verbinden Sie Ihren LLM und aktivieren Sie den Console-Assistenten.
+      url: "/task-llm-connect.html"
+    - title: Einen Proxyserver konfigurieren
+      url: "/task-proxy-configure.html"
+    - title: Installation eines von einer Zertifizierungsstelle signierten HTTPS-Zertifikats
+      url: "/task-install-ca-cert.html"
+    - title: Upgrade für NetApp Console lokales Deployment
+      url: "/task-upgrade-console-local.html"
+    - title: Suche, Nachverfolgung und Export von Audit-Protokollen im lokalen Deployment
+        von NetApp Console
+      url: "/task-audit-console-activity.html"
+  - title: Storage-Systeme integrieren, organisieren und aktualisieren
+    links:
+    - title: Speichersysteme zur lokalen NetApp Console-Bereitstellung hinzufügen
+      url: "/task-add-systems.html"
+    - title: Migration von Active IQ Unified Manager
+      url: "/task-aiqum-migrate-console.html"
+    - title: Informationen zur Verwaltung von Speicher mit der lokalen NetApp Console-Bereitstellung
+      url: "/concept-manage-storage.html"
+    - title: Informationen zu Labels
+      url: "/concept-labels.html"
+    - title: Informationen zu ONTAP Upgrades
+      url: "/concept-ontap-upgrades.html"
+    - title: Überwachung der ONTAP Upgrade-Bereitschaft und des Status
+      url: "/task-ontap-upgrades-monitor.html"
+  - title: Standardisierung und Provisionierung von Storage
     links:
     - title: Informationen zu Speicherklassen und Richtlinien
       url: "/concept-storage-classes.html"
     - title: Erstellen Sie eine Speicherklasse
       url: "/task-storage-class-manage.html"
+    - title: Zuordnen einer Storage-Klasse
+      url: "/task-storage-class-volume-associate.html"
     - title: Speicher manuell bereitstellen
       url: "/task-provisioning-manual.html"
-    - title: Speicher automatisch bereitstellen
-      url: "/task-provisioning-automated.html"
-  - title: Überwachen, untersuchen und beheben von Speicherproblemen
+    - title: Speicher mit KI-Unterstützung bereitstellen
+      url: "/task-provisioning-agentic.html"
+  - title: Speicherzustand überwachen
     links:
     - title: Informationen zur Überwachung des Speicherzustands in der NetApp Console
       url: "/concept-monitor-storage.html"
@@ -64,34 +85,44 @@ indexpage:
       url: "/task-storage-dashboard.html"
     - title: Erste Schritte mit Dashboards in NetApp Console lokale Bereitstellung
       url: "/task-dashboard-get-started.html"
-    - title: Ein Volumen mit dem Workload Analyzer untersuchen
-      url: "/concept-workload-analyzer.html"
-    - title: Benachrichtigungen anzeigen und verwalten
-      url: "/task-alerts-monitor.html"
-  - title: KI-gestütztes Management verwenden
-    links:
+    - title: Flotten mithilfe des Inventars überwachen
+      url: "/concept-monitor-fleets-inventory.html"
     - title: Den NetApp Console Assistenten verwenden
       url: "/task-console-asst-use.html"
-    - title: Unterstützte LLM Anbieter und Modelle
-      url: "/reference-llm-supported-models.html"
-  - title: Lokale NetApp Console-Bereitstellung beibehalten
+    - title: Informationen zur LLM-Integration (KI-gestütztes Management)
+      url: "/concept-llm-integration.html"
+  - title: Probleme untersuchen und beheben
     links:
-    - title: Eine lokal bereitgestellte, mit vCenter installierte NetApp Console verwalten
-      url: "/task-console-local-vm-config.html"
-    - title: Audit NetApp Console lokale Bereitstellungsvorgänge
-      url: "/task-audit-console-activity.html"
-  - title: API-Dokumentation
+    - title: Informationen zu Benachrichtigungen
+      url: "/concept-console-alerts.html"
+    - title: Benachrichtigungen anzeigen und verwalten
+      url: "/task-alerts-monitor.html"
+    - title: Speicherklassenabweichung beheben
+      url: "/task-storage-class-drift-remediate.html"
+    - title: Maßnahmen zur Behebung von Warnmeldungen
+      url: "/reference-alert-remediation.html"
+    - title: Ein Volumen mit dem Workload Analyzer untersuchen
+      url: "/concept-workload-analyzer.html"
+  - title: Automatisierung mit den APIs
     links:
-    - title: Agentic Platform
+    - title: NetApp Console API-Referenz für lokales Deployment
+      url: https://docs.netapp.com/us-en/console-local-automation/index.html
+    - title: Agentic Platform-API
       url: https://docs.netapp.com/us-en/console-local-automation/agentic/get-configs.html
-    - title: Vermögenswerte
+    - title: Assets-API
       url: https://docs.netapp.com/us-en/console-local-automation/asset/get-organizations-aggregates.html
-    - title: Identitäts- und Zugriffsmanagement
+    - title: API für Identitäts- und Zugriffsmanagement
       url: https://docs.netapp.com/us-en/console-local-automation/tenancyv4/get-fleets.html
-    - title: Speicherverwaltung
+    - title: Storage-Management-API
       url: https://docs.netapp.com/us-en/console-local-automation/storage-management/get-v1-organizations-capacitypolicies.html
-  - title: Blogs & Community
+    - title: Organisations- und Flotten-IDs
+      url: "/task-iam-rename-organization.html"
+  - title: Hilfe und Ressourcen
     links:
+    - title: Hilfe erhalten
+      url: "/task-get-help.html"
+    - title: Was ist neu
+      url: "/whats-new.html"
     - title: NetApp Console lokale Bereitstellung
       url: https://www.netapp.com/console
     - title: NetApp Community

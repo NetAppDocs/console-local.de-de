@@ -36,8 +36,8 @@ Wenn Benutzer (oder eine Automatisierung) ein Volume oder eine LUN mithilfe eine
 Zum Hinzufügen einer Speicherklasse ist die Rolle „Organisationsadministrator“, „Ordneradministrator“ oder „Flottenadministrator“ erforderlich.
 
 .Schritte
-. *Speicher > Verwaltung* auswählen.
-. *Speicherklassen* auswählen.
+. *Speicher > Speicherklassen* auswählen.
+. *Übersicht* auswählen.
 . Wählen Sie *Add*.
 . Unter *Grundlegende Informationen* Folgendes eingeben:
 +
@@ -58,9 +58,9 @@ Zum Hinzufügen einer Speicherklasse ist die Rolle „Organisationsadministrator
 Die Rolle „Organization admin“, „Folder admin“ oder „fleet admin“ ist erforderlich, um eine bestehende Speicherklasse anzupassen.
 
 .Schritte
-. *Speicher > Verwaltung* auswählen.
-. *Speicherklassen* auswählen.
-. Für die Speicherklasse, die angepasst werden soll, *…* auswählen und dann *Duplizieren* auswählen.
+. *Speicher > Speicherklassen* auswählen.
+. *Übersicht* auswählen.
+. Für die Speicherklasse, die angepasst werden soll, erfolgt die Auswahl des Aktionsmenüs image:icon-action.png["Ein Symbol, das aus drei nebeneinanderliegenden Punkten besteht"] und anschließend von *Duplicate*.
 . Unter *Grundlegende Informationen* können die folgenden Angaben nach Bedarf aktualisiert werden:
 +
 ** *Name der Storage-Klasse*: Einen eindeutigen Namen für die Storage-Klasse eingeben.
@@ -80,9 +80,9 @@ Die Rolle „Organization admin“, „Folder admin“ oder „fleet admin“ is
 Zum Bearbeiten einer benutzerdefinierten Speicherklasse ist die Rolle „Organization admin“, „Folder admin“ oder „fleet admin“ erforderlich.
 
 .Schritte
-. *Speicher > Verwaltung* auswählen.
-. *Speicherklassen* auswählen.
-. Wählen Sie für die Speicherklasse, die Sie bearbeiten möchten, *…* und dann *Bearbeiten* aus.
+. *Speicher > Speicherklassen* auswählen.
+. *Übersicht* auswählen.
+. Für die zu bearbeitende Storage-Klasse das Aktionsmenü image:icon-action.png["Ein Symbol, das aus drei nebeneinanderliegenden Punkten besteht"] und anschließend *Bearbeiten* auswählen.
 . Unter *Grundlegende Informationen* können die folgenden Angaben nach Bedarf bearbeitet werden:
 +
 ** *Name der Storage-Klasse*: Einen eindeutigen Namen für die Storage-Klasse eingeben.
@@ -102,9 +102,9 @@ Zum Bearbeiten einer benutzerdefinierten Speicherklasse ist die Rolle „Organiz
 Zum Löschen einer benutzerdefinierten Speicherklasse ist die Rolle „Organization admin“, „Folder admin“ oder „fleet admin“ erforderlich.
 
 .Schritte
-. *Speicher > Verwaltung* auswählen.
-. *Speicherklassen* auswählen.
-. Für die Speicherklasse, die gelöscht werden soll, *…* auswählen und dann *Löschen* wählen.
+. *Speicher > Speicherklassen* auswählen.
+. *Übersicht* auswählen.
+. Für die Storage-Klasse, die Sie löschen möchten, wird das Aktionsmenü image:icon-action.png["Ein Symbol, das aus drei nebeneinanderliegenden Punkten besteht"] und anschließend *Löschen* ausgewählt.
 . Wählen Sie *Delete*.
 +
 Beachten Sie, dass diese Aktion nicht rückgängig gemacht werden kann. Wenn eine Speicherklasse gelöscht wird, die aktuell verwendet wird, funktionieren alle mit dieser Klasse bereitgestellten Volumes oder LUNs weiterhin, sind aber nicht mehr der gelöschten Klasse zugeordnet.

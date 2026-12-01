@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: concept-monitor-storage.html 
 keywords: monitor, health, performance, alerts, workload analyzer, remediation, netapp console local, console local 
-summary: NetApp Console lokale Bereitstellung bietet fleetweite Systemzustands-Dashboards, detaillierte Volumenanalysen, konfigurierbare Warnmeldungen sowie geführte oder automatisierte Fehlerbehebung, sodass Speicherprobleme erkannt und behoben werden können, bevor sie sich auf Workloads auswirken. 
+summary: Storage-Monitoring in NetApp Console lokalen Deployments mit Systemstatus-Dashboards für die gesamte Storage-Umgebung, Volume-Analyse, konfigurierbaren Warnmeldungen sowie geführter oder automatisierter Fehlerbehebung. 
 ---
 = Speicherüberwachung in der lokalen NetApp Console-Bereitstellung
 :hardbreaks:

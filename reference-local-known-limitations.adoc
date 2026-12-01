@@ -1,7 +1,7 @@
 ---
 sidebar: sidebar 
 permalink: reference-local-known-limitations.html 
-keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, IP range 
+keywords: console local deployment, known limitations, unsupported platforms, unsupported devices, unsupported functions, blocked ports, firewall 
 summary: Referenz für bekannte Einschränkungen bei der lokalen Bereitstellung der NetApp Console. 
 ---
 = Bekannte Einschränkungen bei der lokalen Bereitstellung der NetApp Console
@@ -23,26 +23,28 @@ Bekannte Einschränkungen kennzeichnen Plattformen, Geräte oder Funktionen, die
 
 
 
-[[possible-conflict-with-ip-addresses-in-the-10-42-0-016-and-10-43-0-016-ranges]]
-=== Möglicher Konflikt mit IP-Adressen in den Bereichen 10.42.0.0/16 und 10.43.0.0/16
+[[inbound-access-is-limited-to-approved-ports]]
+=== Der eingehende Zugriff ist auf zugelassene Ports beschränkt.
 
-NetApp Console lokale Bereitstellung verwendet einen festen Adressraum für die Kommunikation zwischen den Diensten. Die IP-Bereiche 10.42.0.0/16 und 10.43.0.0/16 werden für das interne Netzwerk verwendet. Vor der Bereitstellung der Console lokalen Bereitstellung ist sicherzustellen, dass diese IP-Bereiche nicht anderen VM-Instanzen, DHCP-Bereichen, DNS-Einträgen oder Load Balancer VIP-Pools in den für die Console lokale Bereitstellung verfügbaren VLANs zugewiesen sind.
+Ab Release 5.1.0 erlauben Neuinstallationen und Upgrades des lokalen Console Deployment eingehenden Zugriff nur über zugelassene Ports und blockieren den gesamten übrigen eingehenden Datenverkehr. NetApp unterstützt keine Ausnahmen von der Liste der zulässigen eingehenden Ports. Integrationen oder Verwaltungsprozesse, die von blockierten Ports abhängen, funktionieren nach der Installation oder dem Upgrade nicht mehr.
 
-link:https://kb.netapp.com/Cloud/ncds/ncld/ncld_kbs/What_are_the_IP_ranges_NetApp_Console_Local_reserves_for_Kubernetes["Informationen zum Ändern der IP-Adresse der Schnittstellen der VM."^]
+Vor dem Upgrade ist es erforderlich, Abhängigkeiten auf zugelassene sichere Ports zu verschieben. Der Zugriff auf die Weboberfläche erfolgt über HTTPS auf TCP-Port 443.
+
+Für das lokale Deployment von Console empfiehlt sich eine Prüfung der Dokumentation link:reference-ports-on-prem.html#allowed-inbound-ports["erlaubte eingehende Ports"] und der Anforderungen link:reference-ports-on-prem.html#blocked-inbound-ports["blockierte eingehende Ports"].
 
 
 
 [[shared-linux-hosts-are-not-supported]]
 === Shared Linux Hosts werden nicht unterstützt
 
-NetApp Console lokale Bereitstellung wird auf einer VM, die mit anderen Anwendungen geteilt wird, nicht unterstützt. Die VM muss ausschließlich für die NetApp Console lokale Bereitstellung vorgesehen sein.
+Die lokale Deployment von Console wird auf einer VM, die auch von anderen Anwendungen genutzt wird, nicht unterstützt. Die VM muss ausschließlich für die lokale Deployment von Console vorgesehen sein.
 
 
 
 [[third-party-agents-and-extensions]]
 === Drittanbieter-Agenten und Erweiterungen
 
-Drittanbieter-Agenten oder VM-Erweiterungen werden auf der lokalen NetApp Console-Bereitstellungs-VM nicht unterstützt.
+Drittanbieter-Agenten oder VM-Erweiterungen werden auf der lokalen Console Deployment-VM nicht unterstützt.
 
 
 
@@ -59,3 +61,62 @@ Drittanbieter-Agenten oder VM-Erweiterungen werden auf der lokalen NetApp Consol
 
 | Active Directory Integration | Doppelte E-Mail-Adressen werden für lokale Benutzer und Active Directory Benutzer nicht unterstützt. Wenn sich beispielsweise der ursprüngliche lokale Organisationsadministrator später selbst als Active Directory Benutzer hinzufügt, muss eine andere E-Mail-Adresse verwendet werden. 
 |===
+
+
+[[storagegrid-limitations]]
+== StorageGRID Einschränkungen
+
+Das lokale Console Deployment unterstützt StorageGRID 11.9, 12.0 und 12.1.0. Falls eine Einschränkung nur für einige dieser Versionen gilt, wird die entsprechende Version angegeben.
+
+
+
+[[grid-manager-operations-not-available]]
+=== Grid Manager Vorgänge nicht verfügbar
+
+Die folgenden Grid Manager-Vorgänge sind im Console lokalen Deployment nicht verfügbar. Für die Durchführung dieser Vorgänge ist eine direkte Anmeldung bei Grid Manager erforderlich.
+
+[cols="1,3"]
+|===
+| Grid Manager Menü | Vorgänge nicht verfügbar 
+
+
+| Benutzer | Abmeldelink, Link zur API-Dokumentation, Passwort ändern 
+
+
+| Nodes | Zugriff auf SANtricity System Manager über die Registerkarte „Nodes > SANtricity System Manager“. Auswahl einiger Links in den empfohlenen Aktionen beim Anzeigen von Warnmeldungen. Links zu nicht unterstützten Grid Manager Seiten funktionieren nicht. 
+
+
+| Mandanten | Anmeldung bei einem Mandantenkonto über den Assistenten zum Erstellen eines Mandanten oder die Seite „Mandanten“. Verwendung von Tenant Manager. Mandantenkonten können im lokalen Console Deployment erstellt werden, Mandantenbenutzer können sich dort jedoch nicht anmelden. 
+
+
+| ILM | Link zu Speicherklassen (11.9 und 12.0) 
+
+
+| Konfiguration | Grid-Passwörter, Sicherheitseinstellungen > Zeitüberschreitung bei Browserinaktivität, Single sign-on, SNMP-Agent > MIB-Datei für BMC Schnittstelle 
+
+
+| Wartung | Wiederherstellungspaket, Softwareupdate 
+
+
+| Support | Grid-Topologie (11.9). Protokollerfassung (11.9). In 12.0 und 12.1.0 wird die Protokollerfassung unterstützt, der Download von Protokollen ist jedoch nicht verfügbar. Alle Links zu Prometheus-Metriken und Grafana-Dashboards. Alle Optionen für Legacy-Alarme (11.9). Link-Kosten (11.9 und 12.0). NMS-Entitäten (11.9). 
+|===
+
+
+[[updated-display-names-dont-appear-in-console-local-deployment]]
+=== Aktualisierte Anzeigenamen werden im lokalen Console Deployment nicht angezeigt
+
+Wenn Sie das Umbenennungsverfahren verwenden, um einen neuen Anzeigenamen für einen Standort oder ein Grid festzulegen, wird der neue Anzeigename im lokalen Console Deployment nicht angezeigt. Das System zeigt weiterhin den Systemnamen anstelle des neuen Anzeigenamens an.
+
+
+
+[[error-when-filtering-alerts]]
+=== Fehler beim Filtern von Warnmeldungen
+
+Bei der Verwendung von Grid Manager in Console local deployment führt das Filtern des Inhalts der Seite „Warnungen“ mit mehreren Filtern zu einem Fehler.
+
+
+
+[[error-when-editing-grid-federation-connection]]
+=== Fehler beim Bearbeiten der Grid-Verbund-Verbindung
+
+Bei Verwendung von Grid Manager in Console local deployment kann beim Bearbeiten einer Grid-Verbund-Verbindung ein Gateway-Zeitüberschreitungsfehler auftreten.

@@ -1,0 +1,58 @@
+---
+sidebar: sidebar 
+permalink: concept-alert-event-rules.html 
+keywords: monitors, alert monitors, event monitors, modified defaults, storage classes, netapp console local 
+summary: Informationen zu Alarm- und Ereignismonitoren im lokalen Deployment von NetApp Console, einschließlich geänderter Standardwerte und Storage Klassen. 
+---
+= Informationen zu Alarm- und Ereignismonitoren im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Die Seite „Monitore“ in NetApp Console im lokalen Deployment bietet Ihnen eine Übersicht über alle Alarm- und Ereignismonitore, die von NetApp bereitgestellt werden, sowie über alle von Ihnen vorgenommenen Anpassungen.
+
+.Erforderliche Zugriffsrollen
+Superadministratoren, Unternehmensadministratoren oder Storage-Administratoren können Monitore anpassen. Alle anderen Rollen können die Seite „Monitore“ anzeigen. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+
+
+
+[[why-shipped-monitors]]
+== Warum Monitore versendet wurden
+
+NetApp wählt jeden Alarmmonitor und Ereignismonitor aus, klassifiziert und versioniert ihn und stellt Updates mit den lokalen Deployment Releases von NetApp Console bereit. Sie können keine neuen Alarmmonitore oder Ereignismonitore aus rohen ONTAP EMS- oder E-Series MEL-Signalen erstellen. Stattdessen:
+
+* Das Aktivieren oder Deaktivieren eines mitgelieferten Monitors.
+* Bei einem ausgelieferten Monitor mit Schwellenwert lässt sich der Schwellenwert anpassen. Der Schwellenwert gilt für das gesamte Unternehmen.
+* Sie können über Ihren Support-Ansprechpartner anfordern, dass NetApp die Abdeckung für eine Bedingung ergänzt, die auf der Seite „Monitore“ noch nicht enthalten ist.
+
+
+Dieser Ansatz gewährleistet, dass Schweregrad, Objektbindung und Anleitungen zur Problembehebung in Ihrer gesamten Datenlandschaft konsistent bleiben, und sorgt dafür, dass die Monitor-Kennungen auch nach Upgrades stabil bleiben.
+
+
+
+[[tabs]]
+== Registerkarten
+
+Die Seite *Monitore* ordnet Monitore in Registerkarten an, gefiltert nach dem von Ihnen ausgewählten Service (*Alle Services*, *Backup and Recovery*, *Console*, *E-Series*, *ONTAP management* oder *StorageGRID*):
+
+* *Warnmonitore*: von NetApp bereitgestellte Warnmonitore. Jede Zeile zeigt den Warnungsnamen, den Dienst, den Auswirkungsbereich, den Schweregrad, die Warnungsquelle und den Schwellenwert. Mit dem Schalter *Status* lässt sich der Monitor aktivieren oder deaktivieren.
+* *Geänderte Standardeinstellungen*: Alarmmonitore, deren Einstellungen von den NetApp Standardeinstellungen abweichen. Jede Zeile zeigt den Alarmnamen, den Dienst, den Schweregrad, die Alarmquelle, den Standardwert und den Schwellenwert an.
+* *Storage-Klassen*: Eine schreibgeschützte Ansicht von Alarmmonitoren, die von der lokalen Console Deployment automatisch aus Ihren Storage-Klassendefinitionen abgeleitet wird. Diese Monitore aktualisieren sich automatisch, wenn Sie eine Storage-Klasse speichern, daher managen Sie sie über die Storage-Klasse und nicht über diese Registerkarte. link:concept-storage-classes.html["Informationen zu Speicherklassen"].
+* *Ereignismonitore*: Ein schreibgeschütztes Register der Typen betrieblicher Ereignisse, die von NetApp Console local Deployment und den damit verbundenen Services ausgegeben werden können.
+
+
+
+
+[[related-information]]
+== Verwandte Informationen
+
+* link:concept-console-alerts.html["Informationen zu Warnungen und Ereignissen"]
+* link:task-console-events-monitor.html["Ereignisse anzeigen"]
+* link:task-alert-rules-manage.html["Benachrichtigungsregeln erstellen und verwalten"]
+* link:concept-storage-classes.html["Informationen zu Speicherklassen"]
+

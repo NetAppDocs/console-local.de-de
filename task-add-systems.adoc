@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-add-systems.html 
-keywords: add storage systems, ONTAP, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local 
-summary: Speichersysteme zur lokalen Bereitstellung der NetApp Console hinzufügen. 
+keywords: add storage systems, ONTAP, StorageGRID, E-Series, cluster, discover storage, fleet, storage discovery, centralized monitoring, storage management, netapp console local 
+summary: Hinzufügen von ONTAP, StorageGRID und E-Series Storage-Systemen zum lokalen Deployment von NetApp Console. 
 ---
 = Speichersysteme zur lokalen NetApp Console-Bereitstellung hinzufügen
 :hardbreaks:
@@ -14,15 +14,68 @@ summary: Speichersysteme zur lokalen Bereitstellung der NetApp Console hinzufüg
 
 
 [role="lead"]
-Speichersysteme können zur lokalen NetApp Console-Bereitstellung hinzugefügt werden, um Überwachung, Bestandsverwaltung und Administration der Speicherinfrastruktur zu ermöglichen. Nach dem Hinzufügen eines Speichersystems erkennt die lokale Console-Bereitstellung das System und beginnt mit der Erfassung von Informationen, die für Überwachungs- und Verwaltungsaufgaben genutzt werden können.
+Durch das Hinzufügen von Storage-Systemen zu NetApp Console local Deployment können Sie Ihre Storage-Infrastruktur überwachen und managen.
 
-Bevor Sie beginnen, stellen Sie sicher, dass Sie über die erforderlichen Berechtigungen zum Hinzufügen von Speichersystemen verfügen und dass das Speichersystem von der NetApp Console lokalen Bereitstellung aus erreichbar ist.
+Wenn Sie ein System hinzufügen, das bereits in Ihrem Unternehmen registriert ist, schlägt der Vorgang fehl. Soll dieses System stattdessen dieser Storage-Umgebung hinzugefügt werden, steht auf der Seite „Systeme“ die Option „System zuordnen“ zur Verfügung.
+
+Wenn Active IQ Unified Manager die Cluster verwaltet, die Sie hinzufügen möchten, können Sie diese zusammen mit Benutzern und anderen unterstützten Einstellungen migrieren, anstatt sie einzeln hinzuzufügen. link:concept-aiqum-migration.html["Informationen zur Migration von Active IQ Unified Manager"] und link:task-aiqum-migrate-console.html["Migration von Active IQ Unified Manager"].
+
+
+NOTE: Diese Aufgabe kann auch über das Panel *Console Assistant* gestartet werden. Im Dashboard kann *Get started* ausgewählt, unter *Recommended actions* *Add system* erweitert und anschließend *Add* ausgewählt werden. Da dieser Einstiegspunkt noch keiner Storage-Umgebung zugeordnet ist, enthält das Formular auch ein Feld *Fleet*, in dem die Ziel-Storage-Umgebung ausgewählt wird.
+
+.Bevor Sie beginnen
+Vor dem Hinzufügen eines Systems muss sichergestellt sein, dass Sie über die Berechtigung zum Hinzufügen von Systemen zur Storage-Umgebung verfügen und dass das lokale Console Deployment das System über HTTPS erreichen kann. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+
+
+
+[[add-an-on-premises-ontap-system]]
+== Hinzufügen eines lokalen ONTAP Systems
+
+Durch das Hinzufügen eines lokalen ONTAP Clusters zu einer Storage-Umgebung kann das lokale Console Deployment dieses identifizieren und mit der Überwachung beginnen.
+
+.Bevor Sie beginnen
+Es muss überprüft werden, dass auf dem Cluster ONTAP 9.12.1 oder höher ausgeführt wird, da lokales Console Deployment frühere Versionen ablehnt.
 
 .Schritte
-. *Speicher > Verwaltung* auswählen.
-. Wählen Sie in der Dropdown-Liste „Bereich“ die Flotte aus, zu der Sie ein Speichersystem hinzufügen möchten.
-. *System hinzufügen* auswählen.
-. Geben Sie die erforderlichen Details zum Speichersystem ein, einschließlich Verbindungsinformationen und Anmeldedaten.
+. Die Auswahl erfolgt über *Storage > Storage-Umgebungen* und anschließend über *Systeme*.
+. Auswahl der Storage-Umgebung, zu der Sie das Storage-System hinzufügen möchten.
+. Die Auswahl erfolgt über *Add system* und anschließend *On-premises ONTAP*.
+. Der FQDN oder die IP-Adresse des Clustermanagements sowie der Benutzername und das Passwort werden eingegeben.
+. Über das Dialogfeld *Approve certificate* lässt sich das Systemzertifikat genehmigen:
++
+** Wenn das Zertifikat ungültig oder abgelaufen ist, sollte *Abbrechen* ausgewählt, in System Manager ein gültiges Zertifikat installiert und das System erneut hinzugefügt werden. Wenn das Risiko akzeptiert wird, kann alternativ *Ohne Zertifikat fortfahren* ausgewählt werden.
+
+
+. Optional lassen sich dem System ein oder mehrere Labels zuweisen, um den geschäftlichen Kontext, etwa Standort oder Umgebung, zu erfassen. Das Label bleibt dem System zugeordnet. SVMs, Volumes und LUNs, die damit identifiziert werden, erhalten nur dann Labels, wenn eine Label-Regel *Apply to child objects* verwendet. Der Abschnitt *Labels* wird nur angezeigt, wenn Sie die Rolle Label user oder Label admin haben. Es können nur Labels zugewiesen werden, die bereits vorhanden sind. Wenn keine vorhanden sind, muss ein Label admin sie zuerst erstellen. Weitere Informationen sind unter link:task-labels-manage.html["Etiketten verwalten"] und link:reference-iam-labels-roles.html["Informationen zu Label-Rollen"] verfügbar.
+. Die eingegebenen Informationen können überprüft und *Hinzufügen* ausgewählt werden.
++
+Das Speichersystem wird der ausgewählten Flotte hinzugefügt. Die lokale Bereitstellung über die Konsole beginnt mit der Erkennung und Überwachung des Systems. Je nach Umgebung und Netzwerkverbindung kann es einige Minuten dauern, bis das System als vollständig verwaltet angezeigt wird.
+
+
+
+Wenn Sie ohne Zertifikat fortfahren, wird im rechten Bereich eine Warnung angezeigt. Zum späteren Hinzufügen eines gültigen Zertifikats wird dieses in System Manager installiert. Im rechten Bereich ist in der Warnung der Link *Zertifikat aktualisieren* auszuwählen. Anschließend ist *Aktualisieren* auszuwählen.
+
+
+
+[[add-a-storagegrid-system]]
+== Hinzufügen eines StorageGRID Systems
+
+Sie können ein StorageGRID System zu einer Storage-Umgebung hinzufügen. Nach dem Hinzufügen können Sie Grid-, Knoten- und Mandanteninformationen zu Kapazität, Performance, Sicherheit und Systemstatus überwachen. Sie können außerdem StorageGRID Warnungen in der lokalen Console Deployment überwachen.
+
+.Bevor Sie beginnen
+Der Grid Manager Benutzer muss über Root access oder Metrics query permission verfügen, und die StorageGRID Version muss unterstützt werden. Falls die Version nicht unterstützt wird, zeigt die Fehlermeldung den unterstützten Bereich an.
+
+.Schritte
+. Die Auswahl erfolgt über *Storage > Storage-Umgebungen* und anschließend über *Systeme*.
+. Auswahl der Storage-Umgebung, zu der Sie das Storage-System hinzufügen möchten.
+. Die Option *System hinzufügen* und anschließend *StorageGRID* auswählen.
+. Einzugeben sind der FQDN oder die IP-Adresse des Admin-Node sowie Benutzername und Passwort.
+. Über das Dialogfeld *Approve certificate* lässt sich das Systemzertifikat genehmigen:
++
+** Ist das Zertifikat ungültig oder abgelaufen, können Sie *Abbrechen* auswählen, ein gültiges Zertifikat im Grid Manager installieren und das System erneut hinzufügen. Anweisungen dazu finden Sie in https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["Ein benutzerdefiniertes Managementoberfläche-Zertifikat hinzufügen"^]. Alternativ können Sie, wenn Sie das Risiko akzeptieren, *Ohne Zertifikat fortfahren* auswählen.
+
+
+. (Optional) Dem System können ein oder mehrere Labels zugewiesen werden, um den Geschäftskontext, z. B. Standort oder Umgebung, zu erfassen. Das Label bleibt auf dem System erhalten. Der Abschnitt *Labels* ist nur verfügbar, wenn Sie die Rolle „Label user“ oder „Label admin“ haben. Es können nur Labels zugewiesen werden, die bereits vorhanden sind. Wenn keine vorhanden sind, müssen sie zuerst von einem „Label admin“ erstellt werden. Weitere Informationen finden sich unter link:task-labels-manage.html["Etiketten verwalten"] und link:reference-iam-labels-roles.html["Informationen zu Label-Rollen"].
 . Die eingegebenen Informationen können überprüft und *Hinzufügen* ausgewählt werden.
 +
 Das Speichersystem wird der ausgewählten Flotte hinzugefügt. Die lokale Bereitstellung über die Konsole beginnt mit der Erkennung und Überwachung des Systems. Je nach Umgebung und Netzwerkverbindung kann es einige Minuten dauern, bis das System als vollständig verwaltet angezeigt wird.
@@ -30,4 +83,91 @@ Das Speichersystem wird der ausgewählten Flotte hinzugefügt. Die lokale Bereit
 
 
 
-NOTE: Ein Speichersystem kann auch über die Seite *Administration > Identität und Zugriff* hinzugefügt werden, indem *System hinzufügen* ausgewählt und die erforderlichen Systeminformationen angegeben werden.
+
+[[update-the-certificate-for-a-storagegrid-system]]
+=== Aktualisierung des Zertifikats für ein StorageGRID System
+
+Die Installation eines gültigen Zertifikats auf einem StorageGRID System, das Sie ohne Zertifikat hinzugefügt haben, oder die Aktualisierung des Zertifikats auf einem System, das bereits über eines verfügt, sichert die Verbindung zwischen lokalem Console Deployment und StorageGRID.
+
+Wenn Sie ohne Zertifikat fortfahren, wird im rechten Bereich eine Warnung angezeigt. Die Schaltfläche *Enter system* wird nicht angezeigt, solange das System den Status Pending hat, und ist nicht verfügbar, wenn das System den Status Degraded hat.
+
+Benutzer mit der Rolle „Super admin“, „Organization admin“ oder „Storage admin“ können Grid Manager über Console local deployment öffnen. .Schritte . Auf der Seite *Systems* erfolgt die Auswahl des StorageGRID Systems, anschließend die Auswahl von *Enter system* im rechten Bereich. . In Grid Manager ist ein gültiges Zertifikat zu installieren. Anweisungen dazu sind unter https://docs.netapp.com/us-en/storagegrid/admin/configuring-custom-server-certificate-for-grid-manager-tenant-manager.html#add-a-custom-management-interface-certificate["Ein benutzerdefiniertes Managementoberfläche-Zertifikat hinzufügen"^]zu finden.
+
++ *Configuration* und dann *Certificates* auswählen . *Go back* auswählen, um zur lokalen Console Deployment zurückzukehren . Im rechten Bereich in der Warnung den Link *update the certificate* auswählen oder das Menü (⋮) öffnen und *Update certificate* auswählen. Anschließend *Update* auswählen.
+
+
+
+[[add-an-e-series-system]]
+== Ein E-Series System hinzufügen
+
+Durch Hinzufügen eines E-Series Systems zu einer Storage-Umgebung lassen sich seine Kapazität und Volumes zusammen mit Ihren anderen Storage-Systemen überwachen.
+
+.Schritte
+. Die Auswahl erfolgt über *Storage > Storage-Umgebungen* und anschließend über *Systeme*.
+. Auswahl der Storage-Umgebung, zu der Sie das Storage-System hinzufügen möchten.
+. Die Option *Add system* und anschließend *E-Series* auswählen.
+. Die Management-IP-Adresse, der Benutzername und das Passwort des Controllers müssen eingegeben werden.
+. Optional lassen sich dem System ein oder mehrere Labels zuweisen, um den geschäftlichen Kontext, etwa Standort oder Umgebung, zu erfassen. Das Label bleibt dem System zugeordnet. SVMs, Volumes und LUNs, die damit identifiziert werden, erhalten nur dann Labels, wenn eine Label-Regel *Apply to child objects* verwendet. Der Abschnitt *Labels* wird nur angezeigt, wenn Sie die Rolle Label user oder Label admin haben. Es können nur Labels zugewiesen werden, die bereits vorhanden sind. Wenn keine vorhanden sind, muss ein Label admin sie zuerst erstellen. Weitere Informationen sind unter link:task-labels-manage.html["Etiketten verwalten"] und link:reference-iam-labels-roles.html["Informationen zu Label-Rollen"] verfügbar.
+. Die eingegebenen Informationen können überprüft und *Hinzufügen* ausgewählt werden.
++
+Das Speichersystem wird der ausgewählten Flotte hinzugefügt. Die lokale Bereitstellung über die Konsole beginnt mit der Erkennung und Überwachung des Systems. Je nach Umgebung und Netzwerkverbindung kann es einige Minuten dauern, bis das System als vollständig verwaltet angezeigt wird.
+
+
+
+
+
+[[add-metrocluster-systems]]
+== MetroCluster Systeme hinzufügen
+
+Nach dem Hinzufügen beider MetroCluster Partnercluster ist die Schutzbeziehung zwischen ihnen sichtbar.
+
+.Schritte
+. Die Auswahl erfolgt über *Storage > Storage-Umgebungen* und anschließend über *Systeme*.
+. Auswahl der Storage-Umgebung, der Sie den ersten Partner Cluster hinzufügen möchten.
+. Die Auswahl erfolgt über *Add system* und anschließend *On-premises ONTAP*.
+. Für diesen Partnercluster sind die Clusterverwaltungs-IP-Adresse, der Benutzername und das Passwort einzugeben.
+. Über das Dialogfeld *Approve certificate* lässt sich das Systemzertifikat genehmigen:
++
+** Wenn das Zertifikat ungültig oder abgelaufen ist, sollte *Abbrechen* ausgewählt, in System Manager ein gültiges Zertifikat installiert und das System erneut hinzugefügt werden. Wenn das Risiko akzeptiert wird, kann alternativ *Ohne Zertifikat fortfahren* ausgewählt werden.
+
+
+. Optional lassen sich dem System ein oder mehrere Labels zuweisen, um den geschäftlichen Kontext, etwa Standort oder Umgebung, zu erfassen. Das Label bleibt dem System zugeordnet. SVMs, Volumes und LUNs, die damit identifiziert werden, erhalten nur dann Labels, wenn eine Label-Regel *Apply to child objects* verwendet. Der Abschnitt *Labels* wird nur angezeigt, wenn Sie die Rolle Label user oder Label admin haben. Es können nur Labels zugewiesen werden, die bereits vorhanden sind. Wenn keine vorhanden sind, muss ein Label admin sie zuerst erstellen. Weitere Informationen sind unter link:task-labels-manage.html["Etiketten verwalten"] und link:reference-iam-labels-roles.html["Informationen zu Label-Rollen"] verfügbar.
+. Die eingegebenen Informationen können überprüft und *Hinzufügen* ausgewählt werden.
++
+Bei der lokalen Deployment in Console wird das System hinzugefügt und als MetroCluster System identifiziert. Wenn der Partnercluster noch nicht hinzugefügt ist, wird im Abschnitt „Connection“ Folgendes angezeigt: „Die eingegebene IP-Adresse gehört zu einem MetroCluster System. Sekundäres System angeben.“
+
+. Die Auswahl erfolgt über *Storage > Storage-Umgebungen* und anschließend über *Systeme*.
+. Die Storage-Umgebung auswählen, der der Partnercluster hinzugefügt werden soll.
+. Die Auswahl erfolgt über *Add system* und anschließend *On-premises ONTAP*.
+. Die Clusterverwaltungs-IP-Adresse, der Benutzername und das Passwort für den Partnercluster sind einzugeben.
+. Über das Dialogfeld *Approve certificate* lässt sich das Systemzertifikat genehmigen:
++
+** Wenn das Zertifikat ungültig oder abgelaufen ist, sollte *Abbrechen* ausgewählt, in System Manager ein gültiges Zertifikat installiert und das System erneut hinzugefügt werden. Wenn das Risiko akzeptiert wird, kann alternativ *Ohne Zertifikat fortfahren* ausgewählt werden.
+
+
+. (Optional) Dem Partnercluster können ein oder mehrere Labels zugewiesen werden. Das Label bleibt diesem Cluster zugeordnet. SVMs, Volumes und LUNs, die damit identifiziert werden, werden nur dann mit Labels versehen, wenn eine Labeling-Regel *Auf untergeordnete Objekte anwenden* verwendet. Der Abschnitt *Labels* wird nur angezeigt, wenn Sie über die Rolle Label user oder Label admin verfügen. Es können nur Labels zugewiesen werden, die bereits vorhanden sind. Wenn keine vorhanden sind, muss ein Label admin sie zuerst erstellen. Weitere Informationen stehen unter link:task-labels-manage.html["Etiketten verwalten"] und link:reference-iam-labels-roles.html["Informationen zu Label-Rollen"] zur Verfügung.
+. Die eingegebenen Informationen können überprüft und *Hinzufügen* ausgewählt werden.
++
+Wenn sich dieses System in einer anderen Storage-Umgebung befindet, heißt es im Abschnitt *Connection*: „Die eingegebene IP-Adresse gehört zu einem MetroCluster System, aber der entsprechende Peer-Standort ist in der aktuellen Storage-Umgebung nicht verfügbar.“
+
+. In der Storage-Umgebung, in der die Beziehung angezeigt werden soll, erfolgt die Auswahl von *Add system*, des sekundären Systems und anschließend von *Add*.
++
+Wenn sich beide Partnercluster in derselben Storage-Umgebung befinden, zeigt Canvas eine Linie zwischen ihnen an. Über die Linie ist die *MetroCluster* Beziehung zu sehen. Im rechten Bereich ist der Verbindungsstatus zu sehen.
+
+. In der Tabellenansicht lässt sich die Beziehungsansicht für den Cluster öffnen.
++
+Im Dialogfeld „Beziehungen“ werden der *Quellname* und der *Zielname* angezeigt.
+
+
+
+
+NOTE: Das Erstellen oder Neukonfigurieren von MetroCluster Beziehungen sowie Umschalt- oder Übernahmevorgänge werden bei lokalem Console Deployment nicht unterstützt link:concept-ontap-metrocluster-fleet-support.html["Informationen zum ONTAP MetroCluster Support"].
+
+
+
+[[related-information]]
+== Verwandte Informationen
+
+* link:task-remove-systems.html["Informationen zum Entfernen von Storage-Systemen"]
+* link:task-update-system-credentials.html["Informationen zum Aktualisieren der Zugangsdaten für das Storage-System"]
+

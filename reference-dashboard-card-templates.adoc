@@ -152,6 +152,9 @@ Der Diagrammtyp beeinflusst, wie schnell Sie Trends, Vergleiche, Verteilungen un
 
 Leistungsvorlagen konzentrieren sich auf Latenz-, Durchsatz- und Auslastungssignale, die auf Arbeitslastdruck hinweisen.
 
+
+NOTE: Wenn Sie von Active IQ Unified Manager migriert haben, zeigen einige Diagramme Ihren importierten Verlauf an. link:reference-aiqum-metrics-mapping.html["Hier erfahren Sie, welche Diagramme den importierten Verlauf anzeigen und welcher Verlauf nicht übernommen wird."]
+
 [cols="25,20,55"]
 |===
 | Vorlage | Diagrammtyp | Beschreibung 

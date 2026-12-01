@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-resources.html 
 keywords: resource, hierarchy, association, access, resource permissions, resource hierarchy, iam, identity and access management 
-summary: Der Benutzerzugriff auf Ressourcen wird gesteuert, indem diese zu Flotten und Ordnern in der lokalen NetApp Console-Bereitstellungsorganisation hinzugefügt werden. Zugriff für Benutzer wird auf Flottenebene gewährt. 
+summary: Der Benutzerzugriff lässt sich steuern, indem Ressourcen zu Storage-Umgebungen und Ordnern im lokalen Deployment Unternehmen Ihrer NetApp Console hinzugefügt und Zugriffsrechte auf Storage-Umgebung Level vergeben werden. 
 ---
 = Ressourcen in Ordnern und Flotten in der lokalen NetApp Console-Bereitstellung verwalten
 :hardbreaks:

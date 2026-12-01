@@ -1,0 +1,115 @@
+---
+sidebar: sidebar 
+permalink: task-console-local-increase-vm-size.html 
+keywords: increase VM size, resize VM, change deployment size, deployment size, resource profile, small, medium, large, vCPU, memory, maintenance console, vSphere, NetApp Console local deployment 
+summary: Die CPU und der Arbeitsspeicher der VM des lokalen NetApp Console Deployment lassen sich durch den Wechsel zu einer größeren Deployment-Größe in der Managementplattform erhöhen. 
+---
+= Erhöhung der VM-Größe für das lokale Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Durch eine Erhöhung der VM-Größe kann das lokale Deployment der NetApp Console mit dem Wachstum Ihrer Umgebung mehr Storage-Systeme managen.
+
+Eine Deployment-Größe, die in manchen Warnungen als Ressourcenprofil bezeichnet wird, legt die CPU und den Arbeitsspeicher fest, die von der lokalen Console Deployment verwendet werden, sowie die ungefähre Anzahl der Storage-Systeme, die sie managt.
+
+
+
+[[choose-a-deployment-size]]
+== Auswahl einer Deployment Größe
+
+Die Größe richtet sich nach der Anzahl der ONTAP, StorageGRID und E-Series Systeme, die Sie managen möchten. Die VM muss mindestens über die vCPUs und den Arbeitsspeicher der gewählten Größe verfügen.
+
+[cols="1,1,1,2"]
+|===
+| Deployment-Größe | Reservierte vCPUs | Reservierter Speicher | Systeme, die Sie managen können 
+
+
+| Klein | 12 | 48 GB | Bis zu etwa 10 Systeme 
+
+
+| Mittel | 16 | 64 GB | Etwa 10 bis 40 Systeme 
+
+
+| Groß (Vorschau) | 24 | 80 GB | Etwa 40 bis 80 Systeme 
+|===
+Die tatsächliche Kapazität hängt von der Systemgröße und der Auslastung ab. Hinweise zur Dimensionierung erhalten Sie von Ihrem NetApp Kundenbetreuer.
+
+
+NOTE: Large wird als Technologievorschau bereitgestellt. Mit diesem Vorschauangebot behält sich NetApp das Recht vor, Angebotsdetails, Inhalte und den Zeitplan vor der allgemeinen Verfügbarkeit zu ändern.
+
+
+
+[[before-you-begin]]
+== Bevor Sie beginnen
+
+Voraussetzung ist, dass Ihre Umgebung bereit ist, damit die Größenänderung nach dem Start abgeschlossen werden kann, da sie nicht rückgängig gemacht werden kann.
+
+* Sie können nur zu einer größeren Größe wechseln. Nachdem die Änderung angewendet wurde, können Sie nicht mehr zu einer kleineren Größe zurückkehren.
+* Klein kann zu Mittel oder Groß wechseln. Mittel kann zu Groß wechseln.
+* Für die größere Größe sollte der ESXi-Host über ausreichend nicht reservierte CPU und Arbeitsspeicher verfügen. link:task-install-console-local-ova.html["Prüfung der VMware Hostanforderungen"].
+* Voraussetzung ist, dass Sie in vCenter über die Berechtigungen verfügen, die VM-Einstellungen zu bearbeiten und auf die VM-Web-Managementplattform zuzugreifen.
+* Abrufen des `maint` Benutzerpassworts.
++
+
+NOTE: Sie haben das Wartungspasswort bei der Bereitstellung der OVA festgelegt. link:task-install-console-local-ova.html["Informationen zum lokalen Deployment von NetApp Console in VMware vCenter"].
+
+* Die Änderung sollte für einen Zeitpunkt geplant werden, zu dem Benutzer kein lokales Console Deployment benötigen. Die Änderung kann bis zu einer Stunde dauern. Von der Änderung betroffene Services werden neu gestartet und sind bis zum Abschluss der Änderung nicht verfügbar. Während die Änderung ausgeführt wird, kann die VM nicht neu gestartet oder ausgeschaltet werden.
+
+
+
+
+[[increase-the-vm-cpu-and-memory-in-vsphere]]
+== Erhöhung von VM-CPU und VM-Arbeitsspeicher in vSphere
+
+Damit die VM-Prüfung erfolgreich ist und die Änderung starten kann, müssen die für die größere Größe erforderlichen vCPUs und der Arbeitsspeicher hinzugefügt sein.
+
+.Schritte
+. Im vSphere Client ist die Console VM für das lokale Deployment auszuwählen.
+. Klicken Sie mit der rechten Maustaste auf die VM und wählen Sie *Einstellungen bearbeiten*.
+. Die Werte für *CPU* und *Memory* sind mindestens auf die Werte für die gewünschte Größe des Deployments zu erhöhen. Beispiel für Medium: *CPU* auf `16` und *Memory* auf `64` GB. Die gesamte festgelegte CPU- und Memory-Kapazität muss reserviert werden.
+. *OK* auswählen.
++
+Sie müssen die VM weder ausschalten noch neu starten. Die Verbindung zur Web-Managementplattform der VM wird kurzzeitig unterbrochen. Das Fenster der Web-Managementplattform kann geschlossen und erneut geöffnet werden.
+
+
+
+
+
+[[select-a-larger-deployment-size-in-the-maintenance-console]]
+== Größere Deployment-Größe in der Managementplattform für die Wartung auswählen
+
+Die größere Deployment Größe ermöglicht, dass die lokalen Deployment Services von Console mit zusätzlicher CPU und zusätzlichem Arbeitsspeicher ausgeführt werden.
+
+.Schritte
+. Im vSphere Client erfolgt die Auswahl von *Launch Web Console*.
+. Die Anmeldung erfolgt mit dem `maint` Benutzernamen und dem Wartungspasswort.
+. Drücken Sie  `1`, um das Menü *System Configuration* zu öffnen.
+. Mit der Eingabetaste `4` wird *Change deployment size* ausgewählt.
++
+Die Managementplattform zeigt die aktuelle Deployment-Größe und die Änderungen an, die Sie vornehmen können. Beispielsweise werden bei einem Small Deployment die Optionen *Small to Medium (up to 40 Storage-Systeme)* und *Small to Large (Preview) (up to 80 Storage-Systeme)* angezeigt.
+
+. Zur Auswahl der gewünschten Änderung wird die entsprechende Nummer eingegeben. Beispielsweise steht  `1` für *Small to Medium*.
+. Nach dem Lesen des Haftungsausschlusses geben Sie dann  `y` ein, um fortzufahren.
++
+Die Wartungskonsole prüft die VM-Konfiguration. Falls die VM nicht über die erforderlichen vCPUs und den erforderlichen Arbeitsspeicher verfügt, zeigt die Wartungskonsole die verfügbaren und erforderlichen Mengen an und stoppt den Vorgang. Anschließend erfolgt die Korrektur von CPU und Arbeitsspeicher in vSphere, und dieser Schritt wird wiederholt.
+
+. Wenn die Managementplattform meldet, dass die VM die neuen vCPU- und Speichereinstellungen nicht übernommen hat, erfolgt an der Eingabeaufforderung *Jetzt aktualisieren?* die Eingabe von  `y`.
++
+Die Aktualisierung dauert einige Minuten. Die Management Services sind während der Aktualisierung kurzzeitig nicht verfügbar. Wenn Sie die VM nach der Änderung von CPU und Arbeitsspeicher neu gestartet haben, wird die Aufforderung nicht angezeigt und die Änderung wird fortgesetzt.
+
+. Es ist abzuwarten, bis die Managementplattform für die Wartung meldet, dass die Änderung abgeschlossen ist.
++
+Die Managementplattform zeigt den Status jeder Servicekategorie an, z. B. Plattform, Storage-Umgebungsmanagement und Backup and Recovery. Nach Abschluss der Änderung erscheint eine Meldung wie „Migration von Small zu Medium abgeschlossen“ sowie der Pfad zu einer Protokolldatei in `/var/log/netapp`.
+
++
+Wenn die Änderung fehlschlägt, wird sie bis zu eine Stunde lang erneut versucht. Wenn sie nach einer Stunde weiterhin fehlschlägt, wird die Änderung als fehlgeschlagen markiert. Auf der Seite Alerts wird außerdem die Warnung *Resource Profile Configuration Failed* ausgelöst. Kontakt mit dem NetApp Support aufnehmen. link:reference-vm-alerts.html#configuration-and-certificate-alerts["Informationen zu Console lokalen Deployment-VM-Warnungen"].
+
+. Mit der Eingabetaste gelangen Sie zurück zum Menü.
+. Es ist zu bestätigen, dass *Current deployment size* im Menü *Change deployment size* die neue Größe anzeigt.
+

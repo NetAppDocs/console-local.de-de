@@ -1,0 +1,91 @@
+---
+sidebar: sidebar 
+permalink: task-proxy-configure.html 
+keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
+summary: Für das lokale Deployment von NetApp Console kann ein expliziter oder transparenter Proxyserver konfiguriert werden, damit ausgehender Internetverkehr über einen Proxy geleitet wird. 
+---
+= Konfiguration des lokalen Deployments von NetApp Console für die Verwendung eines Proxyservers
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Die Konfiguration eines expliziten oder transparenten Proxyservers für das lokale Deployment von NetApp Console ist erforderlich, wenn Netzwerkrichtlinien verlangen, dass ausgehender Internetverkehr über einen Proxy geleitet wird.
+
+.Erforderliche Zugriffsrollen
+Superadministrator, Organisationsadministrator oder Console Betriebsadministrator link:reference-iam-console-operations-roles.html["Informationen zu Rollen für Console-Vorgänge"].
+
+
+
+[[supported-proxy-configurations]]
+== Unterstützte Proxy-Konfigurationen
+
+Für die Planung der ausgehenden Konnektivität für das lokale Console Deployment müssen Ihr Proxy-Typ, Ihr Protokoll und Ihr Hosting-Standort unterstützt sein.
+
+* Transparente Proxyserver
+* Explizite Proxyserver
+* HTTP und HTTPS.
+* Der Proxyserver kann sich in der Cloud oder in Ihrem Netzwerk befinden.
+
+
+
+
+[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
+== Aktivierung eines expliziten Proxyservers für das lokale Deployment von NetApp Console
+
+So lässt sich der ausgehende Internetverkehr des lokalen Console Deployment über den Proxyserver Ihres Unternehmens leiten, um Netzwerkrichtlinien zu erfüllen, die einen Zugriff über einen Proxyserver erfordern.
+
+.Schritte
+. *Administration > Konsole* auswählen.
+. Auf der Seite *System configurations* erfolgt die Auswahl von *Edit* in der Kachel *Proxy*.
+. Auswahl eines Proxy-Typs. Zur Auswahl stehen die Typen explizit und transparent. Der gewählte Typ bestimmt die nachfolgenden Konfigurationsschritte.
+. Wenn Sie als Proxy-Typ expliziten Proxy ausgewählt haben:
++
+.. Die Option *Proxy aktivieren* auswählen.
+.. HTTP-Proxyserver und Port angeben.
+.. Sofern der Proxyserver dies erfordert, können Sie eine Zertifikatsdatei im PEM-Format hochladen.
+.. Falls der Server eine Basisauthentifizierung erfordert, werden Benutzername und Passwort benötigt.
+
+
++
+Dabei ist Folgendes zu beachten:
+
++
++
+
++
+** Der Benutzer kann ein lokaler Benutzer oder ein Domänenbenutzer sein.
+** Bei einem Domänenbenutzer erfolgt die Eingabe des ASCII-Codes für \ wie folgt: domain-name%92user-name
++
+Zum Beispiel: netapp%92proxy
+
+** Die Console unterstützt keine Passwörter, die das @-Zeichen enthalten.
+
+
+. Wenn Sie als Proxy-Typ transparenten Proxy ausgewählt haben:
++
+.. Für den transparenten Proxyserver können Sie eine Zertifikatsdatei im PEM-Format hochladen.
+
+
+. *Speichern* auswählen.
+
+
+
+
+[[update-the-proxy-server-used-for-console-local-deployment]]
+=== Aktualisierung des Proxyservers, der für das lokale Console Deployment verwendet wird
+
+Der Internetzugang des lokalen Console Deployment sowie die AutoSupport Delivery bleiben auch bei Änderungen der Proxy-Einstellungen erhalten, wenn die Konfiguration an Ihr Netzwerk angepasst wird.
+
+Wenn sich die Proxy-Konfiguration für Ihr Netzwerk ändert, verliert Ihr lokales Console Deployment möglicherweise den Zugriff auf das Internet und kann keine AutoSupport Meldungen senden. Dies kann beispielsweise der Fall sein, wenn jemand das Passwort für den Proxyserver ändert oder das Zertifikat aktualisiert.
+
+.Schritte
+. *Administration > Konsole* auswählen.
+. Auf der Seite *System configurations* erfolgt die Auswahl von *Edit* in der Kachel *Proxy*.
+. Der Proxy-Typ, die Serveradresse, der Port oder die Details zur Authentifizierung werden bei Bedarf aktualisiert.
+. *Speichern* auswählen, um die Änderungen zu übernehmen.
+

@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-manage-folders-fleets.html 
 keywords: folders, fleets, resource hierarchy, create folders, create fleets, iam, identity and access management, fleet id, initial iam setup, fleet hierarchy design, folder hierarchy configuration, rbac setup, tenancy setup, organizational onboarding, team structure alignment, delegated administration model, access governance planning, operational readiness 
-summary: Ordner und Flotten können hinzugefügt werden, um der Unternehmensstruktur zu entsprechen. Nach dem Erstellen von Ordnern und Flotten ist es möglich, Ressourcen damit zu verknüpfen und den Zugriff der Mitglieder auf diese Flotten zu verwalten. 
+summary: Ordner und Storage-Umgebungen können passend zu Ihrer Unternehmensstruktur hinzugefügt, Ressourcen mit ihnen verknüpft und der Zugriff von Mitgliedern auf diese Storage-Umgebungen gemanagt werden. 
 ---
 = Ordner und Flotten zur lokalen NetApp Console-Bereitstellungsorganisation hinzufügen
 :hardbreaks:
@@ -78,10 +78,7 @@ Ressourcen können hinzugefügt und Mitgliederzugriffe beim Erstellen einer Flot
 . Auf der Seite *Organisation* die Option *Ordner oder Flotte hinzufügen* auswählen.
 . *Ordner* oder *Flotte* auswählen.
 . Unter *Name und Speicherort*: Ein Name und ein Speicherort für den Ordner oder die Flotte werden eingegeben und ausgewählt.
-
-
-[[associate-resource-folder]]
-. Optional: Der Abschnitt *Ressourcen* kann erweitert werden, um Ressourcen mit der Flotte oder dem Ordner zu verknüpfen.
+. [[associate-resource-folder]](Optional) Durch Erweitern des Abschnitts *Ressourcen* lassen sich Ressourcen der Storage-Umgebung oder dem Ordner zuordnen.
 +
 .. Markieren Sie das Kästchen neben der Ressource, die Sie zuordnen möchten, und wählen Sie dann *Associate with the fleet*. Falls noch keine Systeme zur NetApp Console lokalen Bereitstellung hinzugefügt wurden, ist dieser Schritt auch später möglich.
 +
@@ -90,7 +87,7 @@ NOTE: Mitglieder können erst dann auf Ressourcen in einem Ordner zugreifen, wen
 
 
 
-. Optional: Der Abschnitt *Zugriff* kann erweitert werden, um Mitgliedern Zugriffsrechte zuzuweisen. *Mitglied hinzufügen* kann ausgewählt werden, um Zugriff und eine Rolle zuzuweisen. Standardmäßig hat der Benutzer, der die Flotte erstellt, Zugriff darauf.
+. (Optional) Der Abschnitt *Zugriff* lässt sich erweitern, um Mitgliedern Zugriffsrechte zuzuweisen. Mit *Mitglied hinzufügen* lassen sich Zugriff und eine Rolle zuweisen. Standardmäßig hat der Benutzer, der die Storage-Umgebung erstellt, Zugriff darauf.
 +
 link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
 

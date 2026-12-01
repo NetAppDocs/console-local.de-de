@@ -27,5 +27,5 @@ Bei der automatisierten Bereitstellung wird in der Regel der am besten geeignete
 == Bevor Sie beginnen
 
 * Mindestens ein ONTAP Cluster muss in der Zielflotte erkannt werden.
-* Wenn klassenbasierte Ergebnisse gewünscht sind, sollte sichergestellt werden, dass die Speicherklasse existiert und mit der Flotte verknüpft ist.
+* Für klassenbasierte Ergebnisse muss die Storage-Klasse vorhanden sein.
 

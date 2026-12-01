@@ -68,7 +68,7 @@ Die Probleme lassen sich in zwei Kategorien einteilen:
 * *Nichteinhaltung der Leistungsanforderungen*: Das Laufzeitverhalten der Arbeitslast entspricht nicht mehr der Performance-Absicht der Speicherklasse (zum Beispiel kontinuierlicher Druck nahe einer QoS-Grenze oder erhöhte Tail-Latenz).
 
 
-Eine Analyseansicht erläutert, was sich geändert hat und warum. Geführte Korrekturmaßnahmen (zum Beispiel *Fix It*) können zur Verfügung stehen, um die Compliance wiederherzustellen. Einige Korrekturen können direkt angewendet werden, während andere erfordern können, dass die Workload einer anderen Speicherklasse zugeordnet wird, um das beabsichtigte Verhalten wiederherzustellen.
+Eine Analyseansicht erläutert, was sich geändert hat und warum. Geführte Korrekturmaßnahmen (z. B. *Überprüfen und beheben*) können verfügbar sein, um die Compliance wiederherzustellen. Einige Korrekturen können direkt angewendet werden, während bei anderen die Workload an eine andere Storage-Klasse angepasst werden muss, um das beabsichtigte Verhalten wiederherzustellen.
 
 .Wo untersucht werden kann
 Abweichungen und Nichteinhaltungen lassen sich in der Regel von einem dieser Orte aus untersuchen (die Verfügbarkeit hängt von Ihrer Bereitstellung und Ihren Berechtigungen ab):
@@ -88,10 +88,10 @@ Die folgenden Schritte beschreiben den Prozess zur Verwendung von Speicherklasse
 
 . *Speicherklassenrichtlinien erstellen* – Richtlinien definieren die einzelnen Dimensionen des Speicherverhaltens (Leistungsziele, Kapazitätseinstellungen, Sicherheitsanforderungen, Datensicherungszeitpläne). Richtlinien werden erstellt, bevor eine Speicherklasse aufgebaut wird.
 . *Speicherklasse erstellen* – Eine Speicherklasse wird zusammengestellt, indem jeweils eine Richtlinie aus jeder zutreffenden Kategorie kombiniert wird. Es kann eine vordefinierte Speicherklasse verwendet oder eine benutzerdefinierte Speicherklasse für die Standards Ihrer Organisation erstellt werden.
-. *Die Speicherklasse mit einer Flotte verknüpfen* - Nach dem Erstellen einer Speicherklasse erfolgt die Verknüpfung mit der Flotte, in der sie für die Bereitstellung und die Compliance-Überwachung verwendet wird.
 . *Speicherbereitstellung mithilfe der Speicherklasse* – Beim Bereitstellen eines Volumes oder einer LUN wird eine Speicherklasse ausgewählt, anstatt einzelne Einstellungen zu konfigurieren. Die lokale Bereitstellung über die Konsole verwendet die Klasse, um die optimale Clusterplatzierung zu empfehlen, anschließend erfolgt die Bereitstellung mit den in der Klasse definierten Einstellungen.
+. *Eine Storage-Klasse einem vorhandenen Volume zuordnen* - Einem Volume, dem keine Storage-Klasse zugeordnet ist, lässt sich eine Storage-Klasse zuordnen, das Volume lässt sich in eine andere Klasse verschieben oder die Zuordnung lässt sich entfernen. link:task-storage-class-volume-associate.html["Informationen zum Zuordnen einer Storage-Klasse zu einem Volume"].
 . *Überwachung von Workloads auf Abweichungen* – Die lokale NetApp Console-Bereitstellung bewertet kontinuierlich jeden Workload anhand der in seiner Speicherklasse kodierten Standards. Treten Konfigurationsabweichungen oder eine Nichteinhaltung der Leistungsanforderungen auf, wird das Problem gekennzeichnet und möglicherweise eine Warnung ausgelöst.
-. *Abweichungen beheben, um die Konformität wiederherzustellen* - Wenn Abweichungen oder Leistungsmängel festgestellt werden, besteht die Möglichkeit, geführte Schritte zur manuellen Behebung des Problems zu nutzen, die Console lokale Bereitstellung häufige Abweichungsbedingungen automatisch beheben zu lassen oder eine Arbeitslast von ihrer Speicherklasse zu trennen, falls eine Änderung der Einstellungen erforderlich ist.
+. *Abweichungen beheben, um die Compliance wiederherzustellen* - Wenn Abweichungen erkannt werden, können Sie geführte Schritte ausführen, um das Problem manuell zu beheben, oder die Korrektur der Autogrow- oder Snapshot-Richtlinie aktivieren, damit das lokale Deployment von Console diese Abweichung korrigiert. link:task-storage-class-drift-remediate.html["Informationen zur Behebung von Speicherklassenabweichungen"].
 
 
 
@@ -99,7 +99,7 @@ Die folgenden Schritte beschreiben den Prozess zur Verwendung von Speicherklasse
 [[how-storage-classes-work-with-fleets]]
 == Wie Speicherklassen mit Flotten funktionieren
 
-Speicherklassen sind Flotten zugeordnet. Wenn eine Speicherklasse einer Flotte zugeordnet wird, steht diese Klasse für alle Bereitstellungen innerhalb der Flotte zur Verfügung. Dies stellt sicher, dass jede in der Flotte bereitgestellte Workload denselben Standards folgt, wodurch Flotten die primäre Methode sind, um ein konsistentes Speicherverhalten über verwandte Cluster hinweg durchzusetzen.
+Sie provisionieren ein Volume oder eine LUN in einer Storage-Umgebung und können für diese Workload eine Storage-Klasse auswählen. Das lokale Deployment von Console verwendet die Klasse, um Systeme in der Storage-Umgebung zu bewerten, und wendet die Klassenrichtlinien auf das Volume oder die LUN an. Sie können eine Storage-Klasse auch mit einem bereits vorhandenen Volume verknüpfen und diese Verknüpfung später wieder aufheben. Die Storage-Klasse bleibt dieser Workload zugeordnet.
 
 link:concept-manage-storage.html["Informationen zum Flottenmanagement in der lokalen NetApp Console-Bereitstellung"].
 
@@ -110,6 +110,7 @@ link:concept-manage-storage.html["Informationen zum Flottenmanagement in der lok
 
 * link:concept-manage-storage.html["Informationen zum Flottenmanagement in der lokalen NetApp Console-Bereitstellung"].
 * link:task-storage-class-manage.html["Speicherklassen und Richtlinien verwalten"].
+* link:task-storage-class-volume-associate.html["Informationen zum Zuordnen einer Storage-Klasse zu einem Volume"].
 * link:task-provisioning-manual.html["Speicher manuell bereitstellen"]
 * link:task-provisioning-automated.html["Speicher automatisch bereitstellen"]
 * link:task-provisioning-agentic.html["Speicher mit KI-Unterstützung bereitstellen"]

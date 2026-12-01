@@ -1,0 +1,175 @@
+---
+sidebar: sidebar 
+permalink: task-install-console-local-ova.html 
+keywords: install, on-premises installation, vCenter, ESXi, VMware, OVA, deployment size, small, medium, large, NetApp Console local deployment 
+summary: Die Installation des lokalen Deployment von NetApp Console in VMware vCenter erfolgt durch Bereitstellen der OVA von einem lokalen System oder aus einer Inhaltsbibliothek. 
+---
+= Installation des lokalen Deployments von NetApp Console aus einer OVA-Datei in VMware vCenter
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Das lokale Deployment von NetApp Console in VMware vCenter ermöglicht, dass Speicherverwaltungsvorgänge innerhalb der Infrastruktur Ihres Unternehmens verbleiben.
+
+Das Herunterladen der OVA oder das Kopieren ihrer URL von der NetApp Support Site.
+
+
+
+[[prepare-to-install-netapp-console-local-deployment]]
+== Vorbereitung der lokalen Bereitstellung der NetApp Console zur Installation
+
+Vor der Installation muss sichergestellt sein, dass der VM-Host die Anforderungen erfüllt und dass das NetApp Console lokale Deployment auf die erforderlichen Netzwerke zugreifen kann. Für die Nutzung von NetApp Datenservices wie NetApp Backup and Recovery müssen Cloud-Anmeldeinformationen für das NetApp Console lokale Deployment erstellt werden.
+
+
+
+[[choose-a-deployment-size-for-netapp-console-local-deployment]]
+=== Auswahl einer Bereitstellungsgröße für das lokale Deployment von NetApp Console
+
+Die Wahl der Deployment Größe hängt davon ab, wie viele ONTAP, StorageGRID und E-Series Systeme Sie managen möchten.
+
+Der Host muss über die reservierten vCPUs und den Arbeitsspeicher in der von Ihnen gewählten Größe verfügen. Sie können später auf eine größere Größe wechseln, jedoch nicht auf eine kleinere. link:task-console-local-increase-vm-size.html["Informationen zum Erhöhen der VM-Größe"].
+
+[cols="1,1,1,2"]
+|===
+| Deployment-Größe | Reservierte vCPUs | Reservierter Speicher | Systeme, die Sie managen können 
+
+
+| Klein | 12 | 48 GB | Bis zu etwa 10 Systeme 
+
+
+| Mittel | 16 | 64 GB | Etwa 10 bis 40 Systeme 
+
+
+| Groß (Vorschau) | 24 | 80 GB | Etwa 40 bis 80 Systeme 
+|===
+Die tatsächliche Kapazität hängt von der Systemgröße und der Auslastung ab. Hinweise zur Dimensionierung erhalten Sie von Ihrem NetApp Kundenbetreuer.
+
+
+NOTE: Large wird als Technologievorschau bereitgestellt. Mit diesem Vorschauangebot behält sich NetApp das Recht vor, Angebotsdetails, Inhalte und den Zeitplan vor der allgemeinen Verfügbarkeit zu ändern.
+
+
+
+[[review-vmware-host-requirements-for-netapp-console-local-deployment]]
+=== Prüfung der VMware-Hostanforderungen für das lokale Deployment von NetApp Console
+
+Vor dem Deployment von NetApp Console local muss der Host die Anforderungen erfüllen.
+
+Zusätzlich zu den für Ihre Deployment-Größe reservierten vCPUs und dem Arbeitsspeicher muss der Host folgende Anforderungen erfüllen:
+
+* CPU: die vCPUs für Ihre Deployment-Größe (reserviert)
+* RAM: der Speicher für Ihre Deployment-Größe (reserviert)
+* Speicherplatz: 900 GB (Thick Provisioning empfohlen)
+* vSphere 7.0u3 oder höher, mit virtueller Hardwareversion 19 oder höher
+
+
+[NOTE]
+====
+* CPU und Arbeitsspeicher werden auf dem ESXi-Host beim Einschalten der VM reserviert, nicht nur zugewiesen. Auf dem Zielhost müssen mindestens die vCPUs und der Arbeitsspeicher für Ihre Deployment Größe als reservierte Kapazität verfügbar sein. Vorhandene VM-Reservierungen auf dem Host reduzieren die verfügbare Kapazität.
+* Der Datenspeicher muss eine Mindestleistung beim Schreiben auf die Festplatte erbringen: fsync p99 Schreiblatenz ≤ 20 ms und 4K Random Write IOPS ≥ 200. Eine Latenz über 50 ms oder IOPS unter 30 führt zu einem Bereitstellungsfehler.
+* IPv6 wird nicht unterstützt. Eine statische IPv4-Adresse ist erforderlich.
+* Die lokale Bereitstellung der NetApp Console sollte in einer vCenter Umgebung und nicht direkt auf einem ESXi-Host erfolgen.
+
+
+====
+
+
+[[set-up-network-access-for-netapp-console-local-deployment]]
+=== Einrichtung des Netzwerkzugriffs für das lokale Deployment von NetApp Console
+
+Ihr Netzwerk sollte für die interne Kommunikation nicht die Standardadressbereiche verwenden.
+
+Standardmäßig verwendet das lokale Deployment von NetApp Console die Bereiche 10.42.0.0/16 und 10.43.0.0/16 für seine internen Pod- und Service-Netzwerke. Vor dem Deployment sollten diese Bereiche auf den VLANs, die vom lokalen Deployment von Console verwendet werden, keinen anderen VMs, DHCP-Bereichen, DNS-Einträgen oder VIP-Pools von Load Balancern zugewiesen sein. Ist dies der Fall, können Sie zunächst das lokale Deployment von Console durchführen und anschließend die CIDRs der Pod- und Service-Netzwerke ändern. link:task-console-local-vm-config.html#change-pod-service-network-cidrs["Informationen zum Ändern der CIDRs des Pod- und Service-Netzwerks"].
+
+Wenn in Ihrer Umgebung eine externe Firewall-Richtlinie für die VM gilt, finden Sie weitere Informationen unter link:reference-ports-on-prem.html#allowed-inbound-ports["Zulässige eingehende Ports für das lokale Deployment von NetApp Console"].
+
+
+
+[[install-netapp-console-local-deployment-in-vmware-vcenter]]
+== Installation des lokalen Deployments von NetApp Console in VMware vCenter
+
+Sie setzen die vorkonfigurierte OVA-Datei in Ihrer VMware vCenter Umgebung ein.
+
+
+
+[[download-the-netapp-console-local-deployment-ova]]
+=== Herunterladen der NetApp Console OVA für das lokale Deployment
+
+. Die Software für das lokale Console Deployment kann von der https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["NetApp Support Site"^]heruntergeladen werden.
+
+
+
+
+[[deploy-the-netapp-console-local-deployment-ova-in-vmware-vcenter]]
+=== Einsatz der OVA für das lokale Deployment von NetApp Console in VMware vCenter
+
+Die Anmeldung bei VMware vCenter ist erforderlich, um das lokale Deployment von NetApp Console einzusetzen.
+
+.Schritte
+. Das selbstsignierte Zertifikat kann in die vertrauenswürdigen Zertifikate hochgeladen werden, falls dies in Ihrer Umgebung erforderlich ist. Dieses Zertifikat kann nach der Installation ersetzt werden.
+. Das Einsetzen der OVA-Datei kann von einem lokalen System oder aus einer Content Library erfolgen.
++
+[cols="1,3"]
+|===
+| Quelle | Schritte 
+
+
+| Lokales System  a| 
+.. Per Rechtsklick wählen Sie *Deploy OVF template...* aus.
+.. Die OVA-URL eingeben oder zu ihrem Speicherort navigieren und anschließend *Weiter* auswählen.
+
+
+
+
+| Content-Bibliothek  a| 
+.. Die Console OVA ist in Ihrer Inhaltsbibliothek auszuwählen.
+.. Auszuwählen ist *Aktionen > Neue VM aus dieser Vorlage*.
+
+
+|===
+. Der Assistent für das Deployment der OVF-Vorlage wird vervollständigt.
+. Für die VM werden ein Name und ein Ordner ausgewählt; anschließend wird *Weiter* ausgewählt.
+. Nach der Auswahl einer Rechenressource wird *Weiter* ausgewählt.
+. Nach Prüfung der Vorlagendetails erfolgt die Auswahl von *Weiter*.
+. Nach dem Akzeptieren der Lizenzvereinbarung erfolgt die Auswahl von *Weiter*.
+. Unter *Konfiguration* erfolgt die Auswahl der Größe des Deployment für Ihre Umgebung, anschließend die Auswahl von *Weiter*.
+. Es ist ein expliziter Proxy, ein transparenter Proxy oder kein Proxy auszuwählen.
+. Anschließend wählen Sie einen Datenspeicher aus, der die Anforderungen des Hosts erfüllt, und dann *Weiter*.
+. Sie wählen ein IPv4-Netzwerk mit ausgehendem Zugriff auf die erforderlichen Endpunkte aus und anschließend *Weiter*.
+. Füllen Sie im Fenster *Vorlage anpassen* die folgenden Felder aus:
++
+** *Konfiguration der virtuellen Maschine*
++
+*** *Wartungspasswort*: Das Passwort für den  `maint`Benutzer, der auf die lokale Deployment-Wartungs-Console von NetApp Console zugreifen kann.
+*** *NTP-Server*: Es können ein oder mehrere NTP-Server für die Zeitsynchronisierung angegeben werden. link:reference-ports-on-prem.html#required-outbound-ntp-port["Informationen zum erforderlichen ausgehenden NTP-Port"].
+*** *Hostname*: Als Hostname ist der Hostname der VM ohne die Suchdomäne anzugeben. Beispielsweise ist `console10` für den FQDN `console10.searchdomain.company.com` einzugeben.
+*** *Primärer DNS*: Der primäre DNS-Server für die Namensauflösung.
+*** *Sekundärer DNS*: Hier wird der sekundäre DNS-Server für die Namensauflösung angegeben.
+*** *Suchdomänen*: Anzugeben ist die Suchdomäne, die zur Auflösung des Hostnamens verwendet wird. Beispielsweise wird  `searchdomain.company.com` für den FQDN `console10.searchdomain.company.com` verwendet.
+*** *IPv4-Adresse*: Die dem Hostnamen zugeordnete IP-Adresse ist einzugeben.
+*** *IPv4 Subnetzmaske*: Dieses Feld dient zur Eingabe der Subnetzmaske für die IPv4-Adresse.
+*** *IPv4 Gateway-Adresse*: Für die IPv4-Adresse ist das Gateway anzugeben.
+
+
+
+
+. *Weiter* auswählen.
+. Nach der Prüfung der Seite *Bereit zum Abschließen* folgt die Auswahl von *Fertigstellen*.
++
+Die vSphere Taskleiste zeigt den Bereitstellungsfortschritt an.
+
+. Die VM wird eingeschaltet.
+
+
+
+
+[[replace-the-self-signed-certificate-with-a-ca-signed-https-certificate]]
+== Ersetzen des selbstsignierten Zertifikats durch ein von einer Zertifizierungsstelle signiertes HTTPS-Zertifikat
+
+Zum Erfüllen der Sicherheitsanforderungen Ihres Unternehmens empfiehlt sich, das standardmäßige selbstsignierte Zertifikat durch ein von einer Zertifizierungsstelle signiertes HTTPS-Zertifikat zu ersetzen.
+
+link:task-install-ca-cert.html["Informationen zur Installation eines CA-signierten HTTPS-Zertifikats"].

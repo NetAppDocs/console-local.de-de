@@ -1,0 +1,196 @@
+---
+sidebar: sidebar 
+permalink: task-labels-manage.html 
+keywords: labels, label catalog, labeling rules, netapp console local 
+summary: Das Erstellen und Managen des Labelkatalogs und der Labeling-Regeln im lokalen Deployment von NetApp Console. 
+---
+= Verwalten von Labels im lokalen NetApp Console Deployment
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Im lokalen Deployment von NetApp Console lassen sich Labels verwalten, um Systemen, SVMs, Volumes und LUNs Geschäftskontext wie Standort, Umgebung und Applikation zuzuordnen. In Ihrem Unternehmen lassen sich die verfügbaren Schlüssel und Werte definieren, und mit Labeling-Regeln lässt sich die Anwendung von Labels automatisieren.
+
+
+
+[[before-you-begin]]
+== Bevor Sie beginnen
+
+* Zusätzlich zu Ihrer bestehenden Zugriffsrolle ist die Zuweisung der Rolle „Label admin“ oder „Label user“ erforderlich, damit Sie Labels anwenden können. Für das Erstellen oder Verwalten des Label-Katalogs und der Label-Regeln ist außerdem die Rolle „Label admin“ erforderlich. link:reference-iam-labels-roles.html["Informationen zu Labelzugriffsrollen"].
+* Es sollte mindestens ein ONTAP System erkannt worden sein, damit Ressourcen zum Kennzeichnen vorhanden sind.
+
+
+
+
+[[manage-the-label-catalog]]
+== Etikettenkatalog managen
+
+Der Etikettenkatalog definiert, welche Schlüssel in Ihrem Unternehmen zur Verwendung verfügbar sind. Jeder Schlüssel hat seine eigenen Werte.
+
+
+
+[[create-a-label]]
+=== Etikett erstellen
+
+Ein Label-Schlüssel und dessen Werte werden so definiert, dass Ihr Team Storage-Ressourcen in einheitlichen Geschäftsbegriffen beschreiben kann.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Etiketten*.
+. Die Auswahl erfolgt über *Label catalog*.
+. Im nächsten Schritt erfolgt die Auswahl von *Etikett erstellen*.
+. Im Dialogfeld *Etikett erstellen* sind folgende Angaben einzugeben:
++
+** *Schlüsselname*: Für den Beschriftungsschlüssel wird ein eindeutiger Name eingegeben, zum Beispiel `Environment`.
+** *Beschreibung*: (Optional) Hier kann eine Beschreibung des Label-Schlüssels eingegeben werden.
+** *Werte*: Für diesen Schlüssel sind ein oder mehrere Werte auszuwählen oder einzugeben, zum Beispiel `Dev`, `Test` und `Production`.
+
+
+. *Erstellen* auswählen.
+
+
+
+
+[[edit-or-delete-a-label]]
+=== Label bearbeiten oder löschen
+
+Ihr Etikettenkatalog bleibt aktuell, wenn Sie Werte ändern oder Etiketten außer Verwendung nehmen, die Ihr Unternehmen nicht mehr verwendet.
+
+Sie können eine Bezeichnung bearbeiten oder löschen, solange sie nicht aktuell von einer Bezeichnungsregel verwendet oder einer Storage Ressource zugeordnet ist. Beim Bearbeiten einer Bezeichnung können Sie außerdem einzelne Werte für diese Bezeichnung hinzufügen oder entfernen.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Etiketten*.
+. Die Auswahl erfolgt über *Label catalog*.
+. Für die Bezeichnung, die Sie aktualisieren möchten, erfolgt die Auswahl des Aktionsmenüs image:icon-action.png["Ein Symbol, das aus drei nebeneinanderliegenden Punkten besteht"], und danach von *Bearbeiten* oder *Löschen*.
++
+** Durch Auswahl von *Bearbeiten* öffnet sich der Dialog *Bezeichnung bearbeiten*, in dem Sie die Beschreibung oder die Werteliste aktualisieren können (neue Werte hinzufügen oder nicht mehr benötigte Werte entfernen). Der Schlüsselname kann nach dem Erstellen der Bezeichnung nicht mehr geändert werden.
+** Mit der Auswahl von *Löschen* entfernen Sie die gesamte Bezeichnung einschließlich all ihrer Werte.
+
+
+. Anschließend erfolgt die Bestätigung Ihrer Änderungen.
++
+
+NOTE: Sie können keine Bezeichnung löschen, auf die durch eine Bezeichnungsregel verwiesen wird oder die derzeit einer Storage Ressource zugeordnet ist. Die Referenz muss zunächst aus der Regel oder der Ressource entfernt werden, danach kann die Bezeichnung gelöscht werden. Ein einzelner Wert kann ebenfalls nicht entfernt werden, solange eine Bezeichnungsregel ihn verwendet, und der letzte verbleibende Wert kann nicht aus einer Bezeichnung entfernt werden; löschen Sie stattdessen die Bezeichnung. Bei Schlüsselnamen wird nicht zwischen Groß- und Kleinschreibung unterschieden. Daher können Sie keine neue Bezeichnung erstellen, die sich von einer vorhandenen nur durch die Groß-/Kleinschreibung unterscheidet.
+
+
+
+
+
+[[download-the-label-catalog]]
+=== Herunterladen des Etikettenkatalogs
+
+Es empfiehlt sich, eine Kopie Ihrer Label-Schlüssel und -Werte zu speichern, damit Sie sie außerhalb des lokalen Console Deployments überprüfen können.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Etiketten*.
+. Die Auswahl erfolgt über *Label catalog*.
+. (Optional) Die Suche nach den einzuschließenden Zeilen ist möglich.
+. (Optional) Rechts neben der Tabellenüberschrift haben Sie die Möglichkeit, die Spaltenliste zu öffnen, die einzuschließenden Spalten auszuwählen und *Anwenden* zu wählen.
+. Anschließend erfolgt die Auswahl des Download-Symbols.
++
+Die CSV-Datei enthält die in der Tabelle angezeigten Zeilen und Spalten.
+
+
+
+
+
+[[manage-labeling-rules]]
+== Kennzeichnungsregeln managen
+
+Eine Kennzeichnungsregel weist Ressourcen eines bestimmten Typs (System, SVM, Volume oder LUN), die den von Ihnen definierten Bedingungen entsprechen, automatisch eine Kennzeichnung zu. Jeder Ressourcentyp hat seine eigenen Kriterien, zum Beispiel:
+
+* *Systeme*: Systemtyp, System, IP-Adresse und Systemversion.
+* *SVMs*: Name, System und zulässige Protokolle.
+* *Volumes*: Name, Gesamtdatenkapazität, Storage VM, System und lokales Tier.
+* *LUNs*: übergeordneter Systemtyp, Name, Gesamtkapazität und System.
+
+
+Sie können einer Regel mehrere Bedingungen hinzufügen, um ihren Geltungsbereich einzugrenzen, zum Beispiel eine Regel, die Systeme abgleicht, bei denen *System type* *On-premises ONTAP* ist, um alle Ihre On-premises ONTAP Systeme zu kennzeichnen. Sie können außerdem bestimmte Ressourcen mithilfe von Ausnahmen von der Regel ausschließen, selbst wenn diese Ressourcen den Bedingungen der Regel entsprechen.
+
+
+
+[[create-a-labeling-rule]]
+=== Eine Kennzeichnungsregel erstellen
+
+Ressourcen, die Ihren Bedingungen entsprechen, erhalten automatisch ein Label, sodass ein einzelnes Labeln der Ressourcen nicht erforderlich ist.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Etiketten*.
+. *Regeln* auswählen.
+. Die Option *Create rule* wird ausgewählt.
+. Folgendes eingeben:
++
+** *Regelname*: Für die Regel ist ein eindeutiger Name einzugeben.
+** *Storage-Ressourcen*: Auswahl des Ressourcentyps, auf den sich diese Regel bezieht (System, SVM, Volume oder LUN).
+** *Auf untergeordnete Objekte anwenden*: (Optional) Das Label dieser Regel wird auch auf die Ressourcen unterhalb der übereinstimmenden Ressource angewendet. Bei einem System erstreckt sich dies auf seine SVMs, deren Volumes und die LUNs dieser Volumes (bei ONTAP) bzw. direkt auf seine LUNs (bei E-Series). Ein StorageGRID System hat keine mit Labels versehbaren untergeordneten Objekte, daher hat diese Einstellung für StorageGRID keine Auswirkung. Diese Einstellung ist für eine Regel auf einer LUN nicht verfügbar, da eine LUN immer das Ende der Hierarchie ist.
+** *Regelhäufigkeit*: Bei *Automatisch ausführen* gilt das Label jetzt für alle übereinstimmenden Ressourcen sowie künftig für alle Ressourcen, die übereinstimmen, und bei *Einmal ausführen* gilt das Label nur für Ressourcen, die zu diesem Zeitpunkt übereinstimmen. Eine *Einmal ausführen*-Regel wendet nach der Ausführung keine Labels mehr an, bis sie erneut ausgeführt wird.
+** *Bedingungen*: Eine oder mehrere Bedingungen, die für den Ressourcentyp spezifisch sind und die eine Ressource erfüllen muss, damit die Regel angewendet wird.
+** *Anzuwendendes Label*: Auszuwählen sind der Label-Schlüssel und der Label-Wert, auf die diese Regel für übereinstimmende Ressourcen angewendet wird, zum Beispiel `Site=RTP`.
+** *Ausnahmen*: (Optional) Bestimmte Ressourcen werden mit denselben Bedingungen von der Regel ausgeschlossen, auch wenn sie den Bedingungen entsprechen.
+
+
+. Mit *Test rule* lässt sich eine Vorschau der Ressourcen anzeigen, auf die sich die Regel auswirken wird, sowie des neuen Labels und aller Labels, die diesen Ressourcen bereits zugeordnet sind.
+. *Erstellen* auswählen.
+
+
+
+
+[[manage-an-existing-labeling-rule]]
+=== Eine bestehende Kennzeichnungsregel managen
+
+Damit die Bezeichnungen, die eine Regel anwendet, auch bei Änderungen Ihrer Umgebung korrekt bleiben, sollten Sie die Regel anpassen, pausieren oder entfernen.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Etiketten*.
+. *Regeln* auswählen.
+. Für die zu aktualisierende Regel erfolgt die Auswahl des Aktionsmenüs image:icon-action.png["Ein Symbol, das aus drei nebeneinanderliegenden Punkten besteht"] und anschließend einer der folgenden Optionen:
++
+** *Bearbeiten* oder *Löschen*.
+** *Aktivieren* oder *Deaktivieren*: Durch das Deaktivieren einer Regel vom Typ *Automatisch ausführen* wird verhindert, dass neue Labels angewendet werden, bereits zugewiesene Labels bleiben jedoch unverändert.
+** *Erneut ausführen*: Verfügbar für *Einmal ausführen*-Regeln. Wendet die Regel erneut auf Ressourcen an, die aktuell ihren Bedingungen entsprechen.
+
+
+. Anschließend erfolgt die Bestätigung Ihrer Änderungen.
++
+
+NOTE: Sie können den Ressourcentyp oder die Einstellung „Auf untergeordnete Objekte anwenden“ einer Regel nach deren Erstellung nicht mehr ändern. Zum Ändern dieser Einstellungen muss die Regel gelöscht und mit den gewünschten Einstellungen neu erstellt werden. Beim Löschen einer Regel werden die von dieser Regel angewendeten Label entfernt, einschließlich der Label, die sie auf untergeordnete Objekte angewendet hat. Beim Bearbeiten des Namens, der Bedingungen, der Ausnahmen oder des Labels einer Regel wird die Regel erneut ausgeführt: Ressourcen, die nicht mehr übereinstimmen, verlieren das Label dieser Regel, und neue Übereinstimmungen erhalten es. Label, die von anderen Regeln angewendet oder manuell hinzugefügt wurden, bleiben davon unberührt.
+
+
+
+
+
+[[download-labeling-rules]]
+=== Beschriftungsregeln herunterladen
+
+Es empfiehlt sich, eine Kopie Ihrer Kennzeichnungsregeln zu speichern, damit Sie nachvollziehen können, welche Kennzeichnungen automatisch angewendet werden.
+
+.Schritte
+. Die Auswahl erfolgt über *Administration > Etiketten*.
+. *Regeln* auswählen.
+. (Optional) Die Suche nach den einzuschließenden Zeilen ist möglich.
+. (Optional) Rechts neben der Tabellenüberschrift haben Sie die Möglichkeit, die Spaltenliste zu öffnen, die einzuschließenden Spalten auszuwählen und *Anwenden* zu wählen.
+. Anschließend erfolgt die Auswahl des Download-Symbols.
++
+Die CSV-Datei enthält die in der Tabelle angezeigten Zeilen und Spalten.
+
+
+
+
+
+[[manage-labels-from-inventory]]
+== Etiketten aus dem Inventar verwalten
+
+Die Labels einer Ressource lassen sich direkt in Ihrer Inventaransicht hinzufügen, aktualisieren oder entfernen, damit sie aktuell bleiben.
+
+Sie können Labels direkt in *Inventory* hinzufügen, aktualisieren oder entfernen, ohne die Seite zu verlassen. Dies funktioniert unabhängig davon, ob eine Ressource bereits Labels hat, vor der Einführung von Labels erfasst wurde oder noch keine Labels besitzt. Sie können nur manuell angewendete Labels hinzufügen, aktualisieren oder entfernen. Ein Label, das durch eine Labeling-Regel angewendet wurde, ist sichtbar, aber gesperrt und kann nur durch Bearbeiten oder Löschen dieser Regel entfernt werden. Wenn Sie nicht über die Rolle Label admin oder Label user verfügen, die Ressource aber öffnen können, können Sie dennoch ihre Label-Spalte sehen, den Label-Filter verwenden und ihre Label-Chips lesen, sie jedoch nicht hinzufügen, aktualisieren oder entfernen.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. *Inventar* auswählen.
+. Auszuwählen sind das System, die SVM, das Volume oder die LUN, das bzw. die gekennzeichnet werden soll.
+. Für diese Ressource können die Labels ausgewählt sowie bei Bedarf Label-Schlüssel und -Werte hinzugefügt, aktualisiert oder entfernt werden.
+

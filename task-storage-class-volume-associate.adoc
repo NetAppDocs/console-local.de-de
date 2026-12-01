@@ -1,0 +1,82 @@
+---
+sidebar: sidebar 
+permalink: task-storage-class-volume-associate.html 
+keywords: associate storage class, update storage class, disassociate storage class, volume, storage class, netapp console local 
+summary: In einem NetApp Console lokalen Deployment lässt sich einem vorhandenen Volume eine Speicherklasse zuordnen sowie diese Zuordnung ändern oder entfernen. 
+---
+= Zuordnen einer Storage-Klasse zu einem Volume im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Die Zuordnung einer Speicherklasse zu einem vorhandenen Volume ermöglicht die Überwachung des Volumes anhand dieser Klasse.
+
+
+
+[[associate-a-storage-class]]
+== Zuordnen einer Storage-Klasse
+
+Einem Storage Volume, dem noch keine Storage-Klasse zugewiesen ist, kann eine solche hinzugefügt werden, damit diese Klasse das Volume steuert.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. *Inventar* auswählen.
+. Die Registerkarte *Volumes* wird ausgewählt.
+. Für das Volume erfolgt die Auswahl von *Storage-Klasse zuordnen* im Aktionsmenü image:icon-action.png["Ein Symbol mit drei Punkten"].
+. Durch Erweitern einer Storage-Klasse lassen sich die zugehörigen Einstellungen überprüfen.
++
+Eine benutzerdefinierte Storage-Klasse zeigt den Hinweis *Benutzerdefinierte Richtlinienmonitore werden noch nicht unterstützt.* an.
+
+. Auswahl einer Storage-Klasse.
+. *Associate* wird ausgewählt.
+. Im Dialogfeld *Speicherklasse zuordnen* lassen sich die *aktuellen* und *neuen* Werte für jede Einstellung überprüfen.
+. *Anwenden* auswählen.
+
+
+
+
+[[change-the-storage-class-for-a-volume]]
+== Ändern der Storage-Klasse für ein Volume
+
+Wenn sich die Anforderungen eines Volume ändern, wechselt es in eine andere Storage-Klasse, sodass es der neuen Klasse folgt.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. *Inventar* auswählen.
+. Die Registerkarte *Volumes* wird ausgewählt.
+. Die Auswahl für das Volume erfolgt im Aktionsmenü image:icon-action.png["Ein Symbol mit drei Punkten"] über *Storage-Klasse aktualisieren*.
+. Durch Erweitern einer Storage-Klasse lassen sich die zugehörigen Einstellungen überprüfen.
++
+Eine benutzerdefinierte Storage-Klasse zeigt den Hinweis *Benutzerdefinierte Richtlinienmonitore werden noch nicht unterstützt.* an.
+
+. Die Auswahl einer anderen Storage-Klasse ist erforderlich.
++
+Die aktuelle Klasse des Volumes ist bereits ausgewählt, und *Associate* bleibt so lange nicht verfügbar, bis Sie eine andere Klasse auswählen.
+
+. *Associate* wird ausgewählt.
+. Im Dialogfeld *Speicherklasse zuordnen* lassen sich die *aktuellen* und *neuen* Werte für jede Einstellung überprüfen.
+. *Anwenden* auswählen.
+
+
+
+
+[[remove-a-storage-class-from-a-volume]]
+== Entfernen einer Storage-Klasse aus einem Volume
+
+Eine Storage-Klasse kann aus einem Volume entfernt werden, wenn diese Klasse nicht mehr dafür gelten soll.
+
+.Schritte
+. Die Auswahl erfolgt unter *Storage > Fleets*.
+. *Inventar* auswählen.
+. Die Registerkarte *Volumes* wird ausgewählt.
+. Für das Volume erfolgt die Auswahl von *Speicherklasse trennen* im Menü „Aktionen“ image:icon-action.png["Ein Symbol mit drei Punkten"].
+. Im Dialogfeld *Storage-Klasse trennen?* steht die Option *Storage-Klasse trennen* zur Auswahl.
++
+Das Volume behält seine aktuellen Einstellungen bei, übernimmt jedoch keine Performance-, Kapazitäts-, Datenschutz- oder Sicherheitsrichtlinien mehr von seiner Storage-Klasse.
+
+

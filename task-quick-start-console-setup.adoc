@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: task-quick-start-console-setup.html 
 keywords: quick start, setup, set up, console local, admin setup, getting started, folders, fleets, rbac, members, data services, netapp console 
-summary: Die lokale Bereitstellung der NetApp Console wird eingerichtet, indem die Software installiert, die Organisation geplant und erstellt, Integrationen konfiguriert und Datendienste eingerichtet werden. 
+summary: Die lokale Deployment von NetApp Console umfasst die Installation der Software, die Erstellung Ihres Unternehmens, die Konfiguration von Integrationen und die Einrichtung von Datenservices. 
 ---
-= Schnellstart für die Einrichtung der lokalen NetApp Console-Bereitstellung
+= Schnellstart für die Einrichtung des lokalen Deployment von NetApp Console
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,7 +14,7 @@ summary: Die lokale Bereitstellung der NetApp Console wird eingerichtet, indem d
 
 
 [role="lead"]
-Nach der Installation der lokalen NetApp Console-Bereitstellung wird die Organisation so eingerichtet, dass die richtigen Teams die entsprechenden Speicherressourcen sicher verwalten können. Diese Checkliste dient zur Planung der Struktur, Organisation der Ressourcen, Hinzufügung von Mitgliedern, Konfiguration von Integrationen und Aktivierung von Datendiensten.
+Nach der Installation des lokalen Deployments von NetApp Console richten Sie Ihr Unternehmen so ein, dass die richtigen Teams die richtigen Storage-Ressourcen sicher managen können. Dazu gehören die Planung Ihrer Struktur, das Organisieren von Ressourcen, das Hinzufügen von Mitgliedern, das Konfigurieren von Integrationen und das Aktivieren von Datenservices.
 
 .Erforderliche Zugriffsrollen
 Super Admin oder Organisationsadministrator. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
@@ -22,34 +22,37 @@ Super Admin oder Organisationsadministrator. link:reference-iam-predefined-roles
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Eins"]Lokale Bereitstellung der NetApp Console-Installation
 [role="quick-margin-list"]
 * Der Installationsablauf bietet einen Überblick über den Bereitstellungsprozess. link:concept-deploy-netapp-console-local.html["Informationen zum Installationsablauf für die lokale Bereitstellung der NetApp Console"].
-* Die lokale Bereitstellung der NetApp Console in Ihrem vCenter installieren. link:task-install-agent-on-prem-ova.html["Lokale Bereitstellung der NetApp Console Installation"].
+* Die lokale Bereitstellung der NetApp Console in Ihrem vCenter installieren. link:task-install-console-local-ova.html["Lokale Bereitstellung der NetApp Console Installation"].
+* Bei der ersten Anmeldung. Der erste Benutzer, der sich anmeldet, erhält automatisch die Rollen *Organization admin* und *Console operations admin*. link:task-iam-fleet-mgmt-get-started.html#sign-in-for-the-first-time["Was der erste Benutzer tun kann"].
 
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Zwei"]Organisation planen
 [role="quick-margin-list"]
 * Wie Ordner und Flotten Ihre Ressourcen organisieren. link:concept-folders-fleets-overview.html["Informationen zu Ordnern und Flotten"].
 * Es wird erläutert, wie rollenbasierte Zugriffssteuerung (RBAC) Mitgliedern die benötigten Zugriffsrechte gewährt. link:concept-iam-rbac.html["Informationen zur rollenbasierten Zugriffssteuerung in der lokalen NetApp Console-Bereitstellung"].
-* Der Workflow für Identitäts- und Zugriffsmanagement wird dargestellt. link:task-iam-fleet-mgmt-get-started.html["Erste Schritte mit IAM für Flotten- und Ressourcenmanagement"].
+* Es gilt zu entscheiden, welche Rollen jedes Mitglied benötigt. link:concept-iam-choose-roles.html["Auswahl der Zugriffsrollen"].
 
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Drei"]Organisation einrichten
+[role="quick-margin-para"]
+Diese Aufgaben sind der Reihe nach auszuführen. link:task-iam-fleet-mgmt-get-started.html["Erste Schritte mit Identität und Zugriff"] erläutert den Arbeitsablauf genauer.
+
 [role="quick-margin-list"]
-* Fügen Sie Ihre Speichersysteme zur lokalen NetApp Console-Bereitstellung hinzu. link:task-add-systems.html["Speichersysteme hinzufügen"].
 * Die Ordner- und Flottenhierarchie wird entsprechend Ihrer Unternehmensstruktur erstellt. link:task-iam-manage-folders-fleets.html["Ordner und Flotten erstellen"].
-* Ressourcen den richtigen Ordnern und Flotten zuordnen. link:task-iam-manage-resources.html["Ressourcen Ordnern und Flotten zuordnen"].
+* Zuordnung Ihrer Storage-Systeme zu den richtigen Storage-Umgebungen link:task-add-systems.html["Speichersysteme hinzufügen"].
+* Die Konfiguration eines E-Mail-Servers ist erforderlich, da das lokale Console Deployment Mitgliedereinladungen darüber versendet link:task-console-configure-notifications-delivery.html#configure-an-email-server["E-Mail-Server konfigurieren"].
+* Die Integration mit Active Directory ist erforderlich, wenn Verzeichnisbenutzer auf das lokale Deployment von Console zugreifen sollen. link:task-iam-active-directory-integrate.html["Integrieren in Active Directory"].
 * Fügen Sie Mitglieder hinzu und weisen Sie ihnen ihre anfänglichen Rollen zu. link:task-iam-manage-members-permissions.html["Mitglieder hinzufügen und Rollen zuweisen"].
 
 
 .image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Vier"]Integrationen und Services konfigurieren
 [role="quick-margin-list"]
-* Mit Active Directory integrieren, damit Verzeichnisbenutzer auf die lokale NetApp Console-Bereitstellung zugreifen können. link:task-iam-active-directory-integrate.html["Integrieren in Active Directory"].
 * Verbinden Sie Ihr großes Sprachmodell (LLM), um den Konsolenassistenten und die KI-gestützte Verwaltung zu aktivieren. link:task-llm-connect.html["LLM verbinden"].
-* Konfiguriert wird, wie die lokale NetApp Console-Bereitstellung Benachrichtigungen zustellt. link:task-console-configure-notifications-delivery.html["Benachrichtigungszustellung konfigurieren"].
+* Weitere Möglichkeiten für die Zustellung von Benachrichtigungen wie Webhooks durch das lokale Deployment von Console konfigurieren link:task-console-configure-notifications-delivery.html["Benachrichtigungszustellung konfigurieren"].
 
 
-.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Fünf"] NetApp Backup and Recovery einrichten
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Fünf"] Einrichtung von Datenservices
 [role="quick-margin-list"]
-* link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-licensing.html#use-a-netapp-backup-and-recovery-byol-license["Eine Lizenz für NetApp Backup und Recovery erhalten"^]. Sie können diesen Schritt überspringen, wenn Sie keinen Zugriff auf erweiterte Sicherungs- und Wiederherstellungsdienste benötigen.
-* Die NetApp Backup and Recovery-Lizenz zur lokalen NetApp Console-Bereitstellung hinzufügen. link:task-manage-licenses.html["Verwaltung von Lizenzen in der lokalen Bereitstellung von NetApp Console"].
-* link:https://docs.netapp.com/us-en/data-services-backup-recovery/br-rbac-setup.html["Benutzern Zugriff auf NetApp Backup und Wiederherstellung gewähren"].
+* Sicherung und Wiederherstellung Ihrer ONTAP Workloads link:task-backup-rec-setup.html["NetApp Backup and Recovery einrichten"].
+* Die Wiederherstellung Ihrer VMware- und Kubernetes-Anwendungen nach einem Ausfall, einer Störung oder einer geplanten Wartung link:task-disaster-rec-setup.html["Einrichten von NetApp Disaster Recovery"].
 

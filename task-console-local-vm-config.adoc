@@ -1,10 +1,10 @@
 ---
 sidebar: sidebar 
 permalink: task-console-local-vm-config.html 
-keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host 
-summary: Nach der Bereitstellung der Console local deployment können Änderungen an Ihrem bestehenden VCenter- oder ESXi-Host vorgenommen werden. 
+keywords: Console local VM, vcenter, esxi, vm maintenance, Console local maintenance, Console local operating system, Console local host, maintenance console, static routes, search domains, CIDR, pod CIDR, service CIDR, pod network, service network, IP range conflict, 10.42.0.0, 10.43.0.0, maint password 
+summary: Wartung der lokalen Deployment-VM von NetApp Console über die Wartungskonsole, einschließlich des Wartungskennworts, der Routen, Suchdomänen, CIDRs und Diagnose-Tools. 
 ---
-= Pflegen Sie Ihren vCenter oder ESXi-Host für die lokale Bereitstellung der NetApp Console
+= Wartung der lokalen NetApp Console Deployment VM
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 
@@ -14,27 +14,22 @@ summary: Nach der Bereitstellung der Console local deployment können Änderunge
 
 
 [role="lead"]
-In der lokalen NetApp Console-Bereitstellung können nach der Bereitstellung Änderungen an Ihrem bestehenden VCenter- oder ESXi-Host vorgenommen werden.
+Die VM, auf der das lokale NetApp Console Deployment ausgeführt wird, bleibt sicher und erreichbar, wenn das Wartungskennwort geändert, die Netzwerkeinstellungen aktualisiert und Diagnose-Tools geöffnet werden.
 
-Diese Wartungsaufgaben lassen sich über die VM-Webkonsole ausführen:
-
-* Die lokale NetApp Console-Bereitstellung neu starten
-* Statische Routen aktualisieren
-* Suchdomänen aktualisieren
-
+Um CPU oder Arbeitsspeicher hinzuzufügen, link:task-console-local-increase-vm-size.html["die VM-Größe erhöhen"].
 
 .Einschränkungen
-Über die Wartungskonsole können Sie lediglich Informationen zur IP-Adresse, zum DNS und zu den Gateways anzeigen (nicht aktualisieren).
+Die Managementplattform zeigt die IP-Adresse, DNS und die Gateways an. Diese können nicht über die Managementplattform geändert werden.
 
 
 
-[[access-the-vm-maintenance-console]]
-== Zugriff auf die VM-Wartungskonsole
+[[access-the-maintenance-console-of-the-console-local-deployment-vm]]
+== Zugriff auf die Wartungskonsole der lokalen Console Deployment VM
 
-Über den vSphere Client ist ein Zugriff auf die Wartungskonsole möglich.
+Über die Wartungsmenüs lassen sich Einstellungen ändern und Diagnosen auf der VM ausführen, die das lokale Console Deployment hostet.
 
 .Schritte
-. Öffnen Sie den vSphere Client und melden Sie sich bei Ihrem vCenter an.
+. Öffnen Sie den vSphere-Client und melden Sie sich bei Ihrem vCenter an.
 . Wählen Sie die VM-Instanz aus, die die lokale NetApp Console-Bereitstellung hostet.
 . *Webkonsole starten* auswählen.
 . Melden Sie sich bei der VM-Instanz mit dem Benutzernamen und dem Passwort an, die Sie bei der Erstellung der VM-Instanz angegeben haben. Der Benutzername ist  `maint` und das Passwort ist dasjenige, das Sie bei der Erstellung der VM-Instanz angegeben haben.
@@ -42,29 +37,38 @@ Diese Wartungsaufgaben lassen sich über die VM-Webkonsole ausführen:
 
 
 
-[[change-the-maint-user-password]]
-=== Das Wartungsbenutzerpasswort ändern
+[[change-the-maint-user-password-for-the-console-local-deployment-vm]]
+== Änderung des Wartungsbenutzerkennworts für die lokale Deployment-VM der Console
 
-Sie können das Passwort für den  `maint` Benutzer ändern.
+Das maint Passwort muss den Sicherheitsstandards Ihres Unternehmens entsprechen, wofür möglicherweise eine regelmäßige Passwortrotation erforderlich ist.
 
 .Schritte
-. Öffnen Sie den vSphere Client und melden Sie sich bei Ihrem vCenter an.
+. Öffnen Sie den vSphere-Client und melden Sie sich bei Ihrem vCenter an.
 . Wählen Sie die VM-Instanz aus, die die lokale NetApp Console-Bereitstellung hostet.
 . *Webkonsole starten* auswählen.
 . Melden Sie sich bei der VM-Instanz mit dem Benutzernamen und dem Passwort an, die Sie bei der Erstellung der VM-Instanz angegeben haben. Der Benutzername ist  `maint` und das Passwort ist dasjenige, das Sie bei der Erstellung der VM-Instanz angegeben haben.
 . Geben Sie  `1` ein, um das  `System Configuration` Menü anzuzeigen.
-. Geben Sie  `1` ein, um das Wartungsbenutzerpasswort zu ändern, und folgen Sie den Anweisungen auf dem Bildschirm.
+. Mit  `1` wird *Wartungskennwort aktualisieren* ausgewählt; anschließend können Sie den Anweisungen auf dem Bildschirm folgen.
 
+
+
+
+[[restart-console-local-deployment]]
+== Neustart des lokalen Console Deployments
+
+Falls das lokale Console Deployment nicht reagiert, sorgt ein Neustart dafür, dass es wieder verwendet werden kann.
+
+Ein Neustart des lokalen Console Deployments kann bei Bedarf mit Ihren VM-Tools erfolgen.
 
 
 
 [[view-network-settings-for-the-console-local-deployment-vm]]
-=== Netzwerkeinstellungen für die lokale Console-Bereitstellungs-VM anzeigen
+== Netzwerkeinstellungen für die lokale Console-Bereitstellungs-VM anzeigen
 
-Die Netzwerkeinstellungen der Console lokalen Bereitstellungs-VM im VSphere-Client können angezeigt werden, um Netzwerkprobleme zu bestätigen oder zu beheben. Es können lediglich die folgenden Netzwerkeinstellungen angezeigt werden (kein Update möglich): IP-Adresse und DNS-Details.
+Die IP-Adresse, DNS und Gateways können angezeigt werden, um ein Netzwerkproblem auf der VM zu beheben.
 
 .Schritte
-. Öffnen Sie den vSphere Client und melden Sie sich bei Ihrem vCenter an.
+. Öffnen Sie den vSphere-Client und melden Sie sich bei Ihrem vCenter an.
 . Wählen Sie die VM-Instanz aus, die die lokale NetApp Console-Bereitstellung hostet.
 . *Webkonsole starten* auswählen.
 . Melden Sie sich bei der VM-Instanz mit dem Benutzernamen und dem Passwort an, die Sie bei der Erstellung der VM-Instanz angegeben haben. Der Benutzername ist  `maint` und das Passwort ist dasjenige, das Sie bei der Erstellung der VM-Instanz angegeben haben.
@@ -74,14 +78,15 @@ Die Netzwerkeinstellungen der Console lokalen Bereitstellungs-VM im VSphere-Clie
 
 
 
-[[update-the-static-routes-for-the-console-local-deployment-vm]]
-=== Die statischen Routen für die lokale NetApp Console-Bereitstellungs-VM aktualisieren
+[[update-static-routes-for-the-console-local-deployment-vm]]
+== Aktualisierung der statischen Routen für die lokale Deployment VM der Console
 
-Statische Routen für die lokale NetApp Console-Bereitstellungs-VM können nach Bedarf hinzugefügt, aktualisiert oder entfernt werden.
+Sie können eine statische Route hinzufügen, aktualisieren oder entfernen, damit die VM den von Ihnen angegebenen Pfad verwendet.
 
 .Schritte
-. Öffnen Sie den vSphere Client und melden Sie sich bei Ihrem vCenter an.
+. Öffnen Sie den vSphere-Client und melden Sie sich bei Ihrem vCenter an.
 . Wählen Sie die VM-Instanz aus, die die lokale NetApp Console-Bereitstellung hostet.
+. Sie sollten einen Snapshot der VM erstellen, damit bei Problemen durch die Änderung ein Wiederherstellungspunkt vorhanden ist. Sie sollten das Quiescing des Gastdateisystems aktivieren, sofern VMware Tools und Ihre Umgebung dies unterstützen.
 . *Webkonsole starten* auswählen.
 . Melden Sie sich bei der VM-Instanz mit dem Benutzernamen und dem Passwort an, die Sie bei der Erstellung der VM-Instanz angegeben haben. Der Benutzername ist  `maint` und das Passwort ist dasjenige, das Sie bei der Erstellung der VM-Instanz angegeben haben.
 . Geben Sie  `2` ein, um das  `Network Configuration` Menü anzuzeigen.
@@ -93,17 +98,18 @@ Statische Routen für die lokale NetApp Console-Bereitstellungs-VM können nach 
 
 
 
-[[update-domain-search-settings-for-the-console-local-deployment-vm]]
-=== Domänensucheinstellungen für die lokale NetApp Console-Bereitstellungs-VM aktualisieren
+[[update-search-domains-for-the-console-local-deployment-vm]]
+== Aktualisierung der Suchdomänen für die lokale Deployment VM der Console
 
-Sie können die Suchdomäneneinstellungen für die lokale NetApp Console VM-Instanz aktualisieren.
+Die Suchdomänen müssen so aktualisiert werden, dass die VM Namen in den von Ihnen angegebenen Domänen auflöst.
 
 .Schritte
-. Öffnen Sie den vSphere Client und melden Sie sich bei Ihrem vCenter an.
+. Öffnen Sie den vSphere-Client und melden Sie sich bei Ihrem vCenter an.
 . Wählen Sie die VM-Instanz aus, die die lokale NetApp Console-Bereitstellung hostet.
+. Sie sollten einen Snapshot der VM erstellen, damit bei Problemen durch die Änderung ein Wiederherstellungspunkt vorhanden ist. Sie sollten das Quiescing des Gastdateisystems aktivieren, sofern VMware Tools und Ihre Umgebung dies unterstützen.
 . *Webkonsole starten* auswählen.
 . Melden Sie sich bei der VM-Instanz mit dem Benutzernamen und dem Passwort an, die Sie bei der Erstellung der VM-Instanz angegeben haben. Der Benutzername ist  `maint` und das Passwort ist dasjenige, das Sie bei der Erstellung der VM-Instanz angegeben haben.
-. Geben Sie  `2`` ein, um das  `Network Configuration` Menü anzuzeigen.
+. Geben Sie  `2` ein, um das  `Network Configuration` Menü anzuzeigen.
 . Geben Sie  `8` ein, um die Einstellungen für die Domänensuche zu aktualisieren, und folgen Sie den Anweisungen auf dem Bildschirm.
 . Drücken Sie die Eingabetaste.
 . Optional sind weitere Änderungen möglich.
@@ -112,14 +118,39 @@ Sie können die Suchdomäneneinstellungen für die lokale NetApp Console VM-Inst
 
 
 
-[[access-the-console-local-deployment-diagnostic-tools]]
-[[connect-vcenter-host]]
-=== Zugriff auf die lokalen Bereitstellungsdiagnosetools der Konsole
+[[change-the-pod-and-service-network-cidrs-for-console-local-deployment]]
+[[change-pod-service-network-cidrs]]
+== Änderung der Pod- und Service-Netzwerk-CIDRs für das lokale Console Deployment
 
-Diagnosetools stehen zur Verfügung, um Probleme mit der lokalen Console-Bereitstellung zu beheben. NetApp Support kann darum bitten, dies im Rahmen der Fehlerbehebung zu tun.
+Bei Konflikten mit Adressen in Ihrem Netzwerk sind die Pod- und Service-Netzwerke aus den Standardbereichen 10.42.0.0/16 und 10.43.0.0/16 zu verlegen.
+
+
+CAUTION: Durch das Ändern der Bereiche werden die interne Plattform neu installiert und die VM neu gestartet. Das lokale Console Deployment ist erst nach Abschluss des Neustarts wieder verfügbar.
 
 .Schritte
-. Öffnen Sie den vSphere Client und melden Sie sich bei Ihrem vCenter an.
+. Öffnen Sie den vSphere-Client und melden Sie sich bei Ihrem vCenter an.
+. Wählen Sie die VM-Instanz aus, die die lokale NetApp Console-Bereitstellung hostet.
+. Sie sollten einen Snapshot der VM erstellen, damit bei Problemen durch die Änderung ein Wiederherstellungspunkt vorhanden ist. Sie sollten das Quiescing des Gastdateisystems aktivieren, sofern VMware Tools und Ihre Umgebung dies unterstützen.
+. *Webkonsole starten* auswählen.
+. Melden Sie sich bei der VM-Instanz mit dem Benutzernamen und dem Passwort an, die Sie bei der Erstellung der VM-Instanz angegeben haben. Der Benutzername ist  `maint` und das Passwort ist dasjenige, das Sie bei der Erstellung der VM-Instanz angegeben haben.
+. Geben Sie  `1` ein, um das  `System Configuration` Menü anzuzeigen.
+. Mit der Eingabetaste `5` wird *Update Pod/Service Network CIDR* ausgewählt.
+. In den Eingabeaufforderungen erfolgt die Eingabe des neuen CIDR für das Pod-Netzwerk und des neuen CIDR für das Service-Netzwerk.
+. Stellen Sie sicher, dass die Vorabprüfung `No reachability detected to configured ranges.` meldet
+. Die Bestätigung der Änderung erfolgt mit der Eingabetaste `yes`.
+. Warten Sie, bis die VM neu gestartet ist.
+
+
+
+
+[[access-the-console-local-deployment-diagnostic-tools]]
+[[connect-vcenter-host]]
+== Zugriff auf die lokalen Bereitstellungsdiagnosetools der Konsole
+
+Die Diagnosetools sollten geöffnet werden, damit ein Problem behoben werden kann, falls NetApp Support Sie dazu auffordert.
+
+.Schritte
+. Öffnen Sie den vSphere-Client und melden Sie sich bei Ihrem vCenter an.
 . Wählen Sie die VM-Instanz aus, die die lokale NetApp Console-Bereitstellung hostet.
 . *Webkonsole starten* auswählen.
 . Melden Sie sich bei der VM-Instanz mit dem Benutzernamen und dem Passwort an, die Sie bei der Erstellung der VM-Instanz angegeben haben. Der Benutzername ist  `maint` und das Passwort ist dasjenige, das Sie bei der Erstellung der VM-Instanz angegeben haben.
@@ -130,18 +161,16 @@ Diagnosetools stehen zur Verfügung, um Probleme mit der lokalen Console-Bereits
 
 
 [[access-the-console-local-deployment-diagnostic-tools-remotely]]
-=== Remote-Zugriff auf die lokalen Bereitstellungsdiagnosetools der Konsole
+== Remote-Zugriff auf die lokalen Bereitstellungsdiagnosetools der Konsole
 
-Mit einem Tool wie PuTTY ist der Remote-Zugriff auf Diagnosetools möglich. Der SSH-Zugriff auf die lokale VM der Console-Bereitstellung wird durch die Vergabe eines Einmalpassworts ermöglicht.
-
-SSH-Zugriff ermöglicht erweiterte Terminalfunktionen wie Kopieren und Einfügen.
+Es ist ein Einmalpasswort festzulegen, damit die Diagnosetools von Ihrem eigenen Computer aus ausgeführt werden können.
 
 .Schritte
-. Öffnen Sie den vSphere Client und melden Sie sich bei Ihrem vCenter an.
+. Öffnen Sie den vSphere-Client und melden Sie sich bei Ihrem vCenter an.
 . Wählen Sie die VM-Instanz aus, die die lokale NetApp Console-Bereitstellung hostet.
 . *Webkonsole starten* auswählen.
 . Melden Sie sich bei der VM-Instanz mit dem Benutzernamen und dem Passwort an, die Sie bei der Erstellung der VM-Instanz angegeben haben. Der Benutzername ist  `maint` und das Passwort ist dasjenige, das Sie bei der Erstellung der VM-Instanz angegeben haben.
 . Geben Sie  `3` ein, um das  `Support and Diagnostics` Menü anzuzeigen.
-. Geben Sie  `2` ein, um auf die Diagnosetools zuzugreifen, und folgen Sie den Anweisungen auf dem Bildschirm, um ein Einmalpasswort zu konfigurieren, das nach 24 Stunden abläuft.
+. Nach Betätigen von Enter `2` kann ein Einmalpasswort festgelegt werden; danach führen die Anweisungen auf dem Bildschirm durch die weiteren Schritte. Das Passwort ist 24 Stunden gültig.
 . Verwenden Sie ein SSH-Tool wie Putty, um mit dem Benutzernamen `diag` und dem von Ihnen konfigurierten Einmalpasswort eine Verbindung zur lokalen VM-Bereitstellung der Konsole herzustellen.
 

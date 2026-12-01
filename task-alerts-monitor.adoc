@@ -16,7 +16,7 @@ summary: Aktive Warnmeldungen für Ihre gesamte Organisation oder für eine best
 [role="lead"]
 Warnmeldungen in der lokalen NetApp Console-Bereitstellung werden überwacht und untersucht, um die Speicherintegrität zu gewährleisten und Störungen zu minimieren.
 
-Aktive Warnmeldungen im gesamten Unternehmen oder für eine bestimmte Flotte werden angezeigt, sie lassen sich nach Schweregrad und Auswirkungsbereich priorisieren und die Ursachen können untersucht werden, sodass Probleme behoben werden, bevor sie sich verschärfen. Wenn eine Warnmeldung eine empfohlene Maßnahme oder eine Fix It-Option enthält, ist ein direkter Übergang von der Untersuchung zur Behebung möglich.
+Aktive Warnmeldungen in Ihrem gesamten Unternehmen oder in einer bestimmten Storage-Umgebung lassen sich nach Schweregrad und Auswirkungsbereich priorisieren, und die Ursachen lassen sich untersuchen, damit Probleme behoben werden können, bevor sie eskalieren. Wenn eine Warnmeldung *Review and fix* enthält, können Sie direkt von der Untersuchung zur Problembehebung übergehen.
 
 .Erforderliche Zugriffsrolle
 Alle Rollen. Warnmeldungen werden nur für Ressourcen angezeigt, zu deren Anzeige Sie berechtigt sind. Wenn eine Ressource nicht in der Liste der verfügbaren Ressourcen erscheint, besteht keine Berechtigung, deren Warnmeldungen anzuzeigen. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
@@ -36,9 +36,12 @@ NOTE: Sie können auch Benachrichtigungsregeln einrichten, um Benachrichtigungen
 [[available-alerts]]
 == Verfügbare Benachrichtigungen
 
-NetApp Console lokale Bereitstellung unterstützt Warnmeldungen für ONTAP und NetApp Backup and Recovery.
+NetApp Console lokales Deployment unterstützt Warnmeldungen für ONTAP, E-Series, StorageGRID und NetApp Backup and Recovery.
 
 * link:reference-ontap-alerts.html["Informationen zu ONTAP Warnungen in der lokalen NetApp Console-Bereitstellung"]
+* link:reference-e-series-alerts.html["Informationen zu E-Series Warnungen in der lokalen NetApp Console Deployment"]
+* link:reference-storagegrid-alerts.html["Informationen zu StorageGRID Warnungen im lokalen Deployment von NetApp Console"]
+* link:reference-vm-alerts.html["Informationen zu Console lokalen Deployment-VM-Warnungen"]
 * link:https://docs.netapp.com/us-en/data-services-backup-recovery/reference-audit-actions.html["Weitere Informationen zu NetApp Backup and Recovery-Warnungen."^]
 
 
@@ -47,7 +50,7 @@ NetApp Console lokale Bereitstellung unterstützt Warnmeldungen für ONTAP und N
 [[view-the-alerts-dashboard]]
 == Benachrichtigungsdashboard anzeigen
 
-Über das Warnmeldungs-Dashboard erhalten Sie einen schnellen Überblick über die aktuelle Warnmeldungsaktivität im ausgewählten Bereich. Das Dashboard fasst aktive Warnmeldungen nach Schweregrad und Auswirkungsbereich zusammen und enthält ein Diagramm, das die Warnmeldungsverteilung der letzten 24 Stunden darstellt, sodass Trends schnell erkannt werden können.
+Das Alerts Dashboard bietet einen schnellen Überblick über die aktuelle Alert-Aktivität für den ausgewählten Bereich. Das Dashboard fasst aktive Alerts nach Schweregrad und Auswirkungsbereich zusammen, und das Diagramm *Trend kritischer Alerts in den letzten 24 Stunden* zeigt, wie sich kritische Alerts verändert haben, sodass Trends schnell erkennbar sind.
 
 Das Dashboard kann gefiltert werden, um kritische Warnmeldungen oder Warnmeldungen für einen bestimmten Wirkungsbereich anzuzeigen.
 
@@ -127,7 +130,7 @@ Bei der Untersuchung einer ONTAP-Warnung ist es auch möglich, direkt zur System
 ** Eine bestimmte Flotte, für die nur Warnmeldungen für diese Flotte angezeigt werden
 
 
-. In einem der beiden Tabs kann der Name der Warnung ausgewählt werden, die untersucht werden soll, um die Details anzuzeigen.
+. Auf der Registerkarte *Warnungen* erfolgt die Auswahl des Namens der Warnung. Auf der Registerkarte *Systemstatus* erfolgt für das System die Auswahl von *Warnungen anzeigen* und anschließend des Namens der Warnung.
 +
 image:screenshot-alerts-investigate.png["Benachrichtigungsdetails"]
 
@@ -142,7 +145,7 @@ image:screenshot-alerts-details.png["Alarmdetails anzeigen und zum System Manage
 [[remediate-an-alert]]
 == Eine Warnung beheben
 
-Wenn eine Warnmeldung eine empfohlene Aktion oder eine Fix It-Option enthält, kann damit direkt von der Untersuchung zur Behebung übergegangen werden, ohne die Warnmeldungsdetails zu verlassen.
+Wenn eine Warnung *Review and fix* enthält, lässt sich darüber von der Untersuchung zur Behebung wechseln, ohne die Warnungsdetails zu verlassen.
 
 .Schritte
 . *Health > Warnungen > Übersicht* auswählen.
@@ -153,11 +156,26 @@ Wenn eine Warnmeldung eine empfohlene Aktion oder eine Fix It-Option enthält, k
 
 
 . Wählen Sie die Warnung aus, die behoben werden soll.
-. Die Details der Warnmeldung können geprüft und anschließend die empfohlene Aktion oder die Option *Problem beheben* ausgewählt werden, falls eine solche verfügbar ist.
-. Führen Sie die geführten Schritte aus, um die Korrekturmaßnahme anzuwenden, und kehren Sie dann zu den Alarmdetails zurück, um den Alarmstatus zu bestätigen.
+. Nach der Prüfung der Warnungsdetails kann *Review and fix* ausgewählt werden, sofern die Option verfügbar ist.
+. Nach der Prüfung der vorgeschlagenen Maßnahme folgt die Auswahl von *Remediate*. Anschließend erfolgt die Rückkehr zu den Alert-Details, um den Alert-Status zu bestätigen.
 
 
 Wenn die Maßnahme das Problem behebt, erscheint die Warnung für diesen Bereich nicht mehr als aktiv. Wenn die Warnung weiterhin aktiv ist, sollten die Warnungsdetails erneut überprüft und die Untersuchung fortgesetzt werden.
+
+
+
+[[apply-bulk-remediation-to-grouped-alerts]]
+== Massenbehebung auf gruppierte Warnmeldungen anwenden
+
+Die gleiche Warnung lässt sich für mehrere Objekte gleichzeitig beheben, sodass die Aktion nur einmal angewendet werden muss.
+
+.Schritte
+. *Systemstatus > Warnmeldungen > Behebbare Warnmeldungen* auswählen.
+. Nach dem Erweitern einer Warnungsgruppe folgt die Auswahl von *Überprüfen und beheben*.
+. Sie wählen die einzuschließenden Objekte aus und anschließend *Weiter*.
+. Alle Felder, die in der vorgeschlagenen Aktion angezeigt werden, sind auszufüllen. Bei *Resize volume* ist beispielsweise eine *New size* einzugeben, die größer als die aktuelle Größe ist und auf alle ausgewählten Objekte angewendet wird.
+. Die Option *Beheben* auswählen.
+
 
 
 
@@ -178,8 +196,8 @@ Bei der Untersuchung einer ONTAP-Warnung ist es auch möglich, direkt zur System
 ** Eine bestimmte Flotte, für die nur Warnmeldungen für diese Flotte angezeigt werden
 
 
-. Die Registerkarte *Systemzustand* zeigt die vollständige Liste der aktiven Warnungen für den ausgewählten Bereich an.
-. In einem der beiden Tabs kann der Name der Warnung ausgewählt werden, die untersucht werden soll, um die Details anzuzeigen.
+. Sie wählen die Registerkarte *Benachrichtigungen* aus.
+. Auswahl des Namens der Warnung, die Sie untersuchen möchten.
 +
 image:screenshot-alerts-investigate.png["Benachrichtigungsdetails"]
 

@@ -1,0 +1,109 @@
+---
+sidebar: sidebar 
+permalink: task-adding-aws-accounts.html 
+keywords: aws, amazon s3, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, access key, secret key, iam user, permissions, backup target, backup and recovery 
+summary: Das Erstellen und Managen von AWS-Anmeldeinformationen im lokalen Deployment von NetApp Console ermöglicht es NetApp Backup and Recovery, Amazon S3 Sicherungsziele zu verwenden. 
+---
+= Erstellung und Management von AWS-Anmeldeinformationen für Backup and Recovery im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Das lokale NetApp Console Deployment dient zum Hinzufügen und Pflegen von AWS-Anmeldeinformationen, damit NetApp Backup and Recovery auf Ihre autorisierten Amazon S3-Buckets zugreifen kann.
+
+.Erforderliche Zugriffsrollen
+Superadministrator, Organisationsadministrator oder Ordner- oder Flottenadministrator. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+
+
+
+[[create-an-aws-iam-user-and-access-key]]
+== Erstellung eines AWS IAM-Benutzers und eines Zugriffsschlüssels
+
+Ein IAM-Benutzer und ein Zugriffsschlüssel mit den erforderlichen Berechtigungen werden benötigt, damit das lokale Console Deployment autorisierte Backup and Recovery Ressourcen in AWS managen kann.
+
+.Schritte
+. Einen IAM-Benutzer erstellen. Weitere Informationen finden Sie in https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html["Erstellung eines IAM-Benutzers in Ihrem AWS-Konto"^].
+. Erforderlich ist eine vom Kunden verwaltete IAM-Richtlinie, die link:reference-permissions-aws.html["AWS-Berechtigungen für NetApp Backup and Recovery"] zulässt.
++
+Weitere Informationen finden Sie unter https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html["IAM-Richtlinien erstellen"^].
+
+. Die kundenseitig verwaltete Richtlinie wird dem IAM-Benutzer zugeordnet. Weitere Informationen enthält  https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html["Hinzufügen von IAM-Identitätsberechtigungen"^].
+. Einen Zugriffsschlüssel für den IAM-Benutzer erstellen. Weitere Informationen finden Sie in https://docs.aws.amazon.com/IAM/latest/UserGuide/access-keys-admin-managed.html["IAM Benutzerzugriffsschlüssel managen"^].
+. Die Zugriffsschlüssel-ID und der geheime Zugriffsschlüssel sind an einem sicheren Ort aufzubewahren. AWS zeigt den geheimen Zugriffsschlüssel nur beim Erstellen des Schlüssels an.
+
+
+Es kann einige Minuten dauern, bis neue AWS-Zugangsdaten verfügbar sind.
+
+
+
+[[add-aws-credentials-to-netapp-console-local-deployment]]
+== Hinzufügen von AWS-Anmeldeinformationen zum lokalen Deployment von NetApp Console
+
+AWS-Anmeldeinformationen im lokalen Console Deployment speichern, damit Backup and Recovery autorisierte Amazon S3-Backup-Ziele identifizieren und managen kann.
+
+.Bevor Sie beginnen
+* Die Console lokale Deployment VM muss  `sts.us-east-1.amazonaws.com` über HTTPS (TCP 443) erreichen können. Das Console lokale Deployment verwendet dies, um den Zugriffsschlüssel zu prüfen. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["Informationen zu den erforderlichen ausgehenden Domänen für AWS und Azure Anmeldeinformationen"].
+* Für die öffentliche AWS-Cloud werden Anmeldeinformationen verwendet. Das lokale Console Deployment unterstützt keine Government Clouds wie AWS GovCloud (US).
+
+
+.Schritte
+. *Administration > Anmeldeinformationen* auswählen.
+. *Cloud-Anmeldeinformationen* werden ausgewählt.
+. Anschließend erfolgt die Auswahl von *Add Credentials*.
+. Als Speicherort für die Anmeldeinformationen werden *Amazon Web Services* und das lokale Deployment der Managementplattform ausgewählt.
+. Geben Sie einen Namen für die Anmeldeinformationen, eine Zugriffsschlüssel-ID und einen geheimen Zugriffsschlüssel ein.
+. Nach dem Überprüfen der Informationen kann *Add* ausgewählt werden.
+
+
+.Ergebnis
+Im lokalen Deployment der Console werden die Anmeldeinformationen gespeichert. Nach dem Hinzufügen der Anmeldeinformationen wird der geheime Zugriffsschlüssel nicht angezeigt.
+
+
+
+[[use-aws-credentials-with-an-amazon-s3-backup-target]]
+== Verwendung von AWS-Anmeldeinformationen mit einem Amazon S3-Sicherungsziel
+
+Die Verbindung von Backup and Recovery mit autorisierten Amazon S3-Buckets ermöglicht deren Nutzung als standortferne Backup-Ziele.
+
+.Bevor Sie beginnen
+* Die Identifizierung von mindestens einer Arbeitslast in NetApp Backup and Recovery.
+* Die S3-Berechtigungen, die Backup and Recovery für den ONTAP Cluster benötigt, sollten überprüft werden. Weitere Informationen dazu finden Sie unter https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-setup.html#set-up-s3-permissions["S3-Berechtigungen für NetApp Backup and Recovery einrichten"^].
+
+
+In NetApp Backup and Recovery erfolgt die Identifizierung des Sicherungsziels sowie die Auswahl der AWS-Anmeldeinformationen, die im lokalen Console Deployment gespeichert wurden. Backup and Recovery identifiziert die Amazon S3-Buckets, für die die Anmeldeinformationen zum Zugriff autorisiert sind, und stellt sie als Sicherungsziele zur Verfügung. Die Schritte sind unter https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["Identifizierung eines Sicherungsziels in NetApp Backup and Recovery"^] beschrieben.
+
+
+
+[[update-stored-aws-credentials]]
+== Gespeicherte AWS-Anmeldeinformationen aktualisieren
+
+Nach der Rotation in AWS sollte der gespeicherte Zugriffsschlüssel ersetzt werden, damit Backup and Recovery weiterhin Ihre Amazon S3 Backup-Ziele erreichen kann.
+
+Ein lokales Console Deployment erfordert das Ersetzen des vollständigen Satzes an Anmeldeinformationen.
+
+.Schritte
+. *Administration > Anmeldeinformationen > Cloud-Anmeldeinformationen* auswählen.
+. Bei den AWS-Zugangsdaten erfolgt die Auswahl über das Aktionsmenü und anschließend über *Edit Credentials*.
+. Einzugeben sind der Name der Anmeldedaten, die Zugriffsschlüssel-ID und der geheime Zugriffsschlüssel.
+. *Anwenden* auswählen.
+
+
+
+
+[[delete-stored-aws-credentials]]
+== Löschen gespeicherter AWS-Anmeldeinformationen
+
+Ein nicht mehr verwendeter Satz von Anmeldeinformationen kann entfernt werden, damit Backup and Recovery ihn nicht mehr für den Zugriff auf das Sicherungsziel anbietet.
+
+Vor dem Löschen von Anmeldeinformationen empfiehlt es sich, jedes Sicherungsziel, das diese verwendet, auf einen anderen Satz von Anmeldeinformationen umzustellen. Weitere Informationen finden Sie unter https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["Ändern der Anmeldeinformationen für ein Sicherungsziel in NetApp Backup and Recovery"^].
+
+.Schritte
+. *Administration > Anmeldeinformationen > Cloud-Anmeldeinformationen* auswählen.
+. Für die AWS-Anmeldeinformationen erfolgt die Auswahl des Aktionsmenüs und anschließend von *Anmeldeinformationen löschen*.
+. Bestätigen Sie die Löschung.
+

@@ -1,0 +1,51 @@
+---
+sidebar: sidebar 
+permalink: task-console-events-monitor.html 
+keywords: events, events feed, event types, operational events, netapp console local 
+summary: Im Live-Ereignisfeed des lokalen NetApp Console Deployment sind einzelne Betriebsereignisse in Ihrer gesamten Datenlandschaft zu sehen. 
+---
+= Ereignisse im lokalen Deployment der NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Auf der Registerkarte „Ereignisse“ in der lokalen Deployment von NetApp Console ist ein Live-Feed einzelner betrieblicher Ereignisse in Ihrer gesamten Datenlandschaft zu sehen, getrennt von den statusbehafteten Warnungen auf der Registerkarte „Warnungen“.
+
+.Erforderliche Zugriffsrolle
+Alle Rollen. Ereignisse werden nur für Ressourcen angezeigt, die Sie anzeigen dürfen. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+
+Ein Ereignis protokolliert, dass etwas zu einem bestimmten Zeitpunkt geschehen ist, z. B. die automatische Größenänderung eines Volumes oder eine Aktion der Autonomous Engine auf einem Volume. Im Gegensatz zu einer Warnung hat ein Ereignis keinen Status wie „Offen“ oder „Behoben“; auf der Registerkarte „Ereignisse“ gibt es nichts zu bestätigen oder zu schließen. Wenn eine Warnung behoben ist, wird sie nicht als Ereignis angezeigt, sondern im eigenen Verlauf der Warnung protokolliert.
+
+
+NOTE: Der Reiter „Ereignisse“ speichert Einträge für einen gleitenden 3-Tage-Zeitraum. Dieser Zeitraum ist nicht konfigurierbar. Ereignisse, die älter als 3 Tage sind, werden automatisch gelöscht.
+
+
+
+[[view-the-events-feed]]
+== Ansicht des Ereignis-Feeds
+
+Aktuelle Ereignisse, wie automatische Größenänderungen von Volumes, zeigen, was sich in den letzten 3 Tagen an Ihren Ressourcen geändert hat.
+
+.Schritte
+. *Health > Warnungen > Übersicht* auswählen.
+. Die Registerkarte *Ereignisse* auswählen.
+. Eine Überprüfung des Feeds ist möglich. Jede Zeile zeigt den Ereignisnamen, den Dienst, die Quelle (die betroffene Ressource, verknüpft mit ihren Details), die Kategorie und den Schweregrad (Informativ, Warnung oder Kritisch).
+. Optional lassen sich die Spaltenfilter für *Service*, *Kategorie* oder *Schweregrad* verwenden, um die Liste einzugrenzen, oder das Suchsymbol, um ein bestimmtes Ereignis zu finden.
+. Über den Quelllink in einer Zeile lassen sich die Details der betroffenen Ressource anzeigen.
+
+
+
+
+[[related-information]]
+== Verwandte Informationen
+
+* link:concept-console-alerts.html["Informationen zu Warnungen und Ereignissen"]
+* link:concept-alert-event-rules.html["Informationen zu Alarm- und Ereignismonitoren"]
+* link:task-alerts-monitor.html["Warnmeldungen überwachen und untersuchen"]
+* link:task-alert-rules-manage.html["Benachrichtigungsregeln erstellen und verwalten"]
+

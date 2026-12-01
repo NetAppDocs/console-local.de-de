@@ -1,0 +1,136 @@
+---
+sidebar: sidebar 
+permalink: reference-iam-disaster-rec-roles.html 
+keywords: disaster recovery, failover, failback, replication plans, business continuity, recovery readiness, separation of duties, Disaster recovery admin, Disaster recovery failover admin, Disaster recovery application admin, Disaster recovery viewer, NetApp Disaster Recovery, data service roles 
+summary: Disaster Recovery Rollen trennen im lokalen Deployment von NetApp Console die Verantwortlichkeiten für Wiederherstellungsadministration, Failover, Replikationsplanung und Anzeige. 
+---
+= Disaster Recovery Rollen für das lokale Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Die Disaster Recovery-Rollen in der lokalen Deployment von NetApp Console trennen die Zuständigkeiten für Wiederherstellungsadministration, Failover, Replikationsplanung und Anzeigeberechtigungen, sodass jedes Mitglied nur den Zugriff hat, den seine jeweilige Aufgabe erfordert.
+
+link:concept-iam-choose-roles.html#data-service-role-examples["Informationen zur Auswahl von Rollen für Datenservices"].
+
+NetApp Disaster Recovery hat die folgenden Rollen:
+
+* [[disaster-recovery-admin]]*Disaster Recovery Administrator*: Beliebige Aktion ausführen.
+* [[disaster-recovery-failover-admin]]*Disaster Recovery Failover Admin*: Failover und Migrationen durchführen.
+* [[disaster-recovery-application-admin]]*Administrator für Disaster-Recovery-Applikationen*: Erstellen und Ändern von Replikationsplänen sowie Einleiten von Test-Failover.
+* [[disaster-recovery-viewer]]*Disaster recovery viewer*: Anzeigen von Informationen, ohne Aktionen auszuführen.
+
+
+Jede Rolle gilt nur für die Ressourcen in dem Unternehmen, dem Ordner oder der Storage-Umgebung, denen bzw. der Sie sie zuweisen.
+
+link:reference-iam-predefined-roles.html["Vergleich aller dokumentierten Zugriffsrollen"].
+
+
+
+[[disaster-recovery-role-permissions]]
+== Berechtigungen der Rolle „Disaster Recovery“
+
+Ein Vergleich der Berechtigungen der Rolle „Disaster Recovery“ zeigt, wer die Wiederherstellung verwaltet, wer Failover und Migrationen durchführt, wer die Replikation plant und wer nur Anzeigerechte hat.
+
+[cols="28,18,18,18,18"]
+|===
+| Aktion | Administrator für Disaster Recovery | Administrator für Disaster Recovery Failover | Administrator der Disaster Recovery Applikation | Viewer für Disaster Recovery 
+
+
+5+| *Aktivierung und Erkennung* 
+
+
+| Lizenz aktivieren | Ja | Nein | Ja | Nein 
+
+
+| Kostenlose Testversion starten | Ja | Nein | Nein | Nein 
+
+
+| Arbeitslasten ermitteln | Ja | Nein | Nein | Nein 
+
+
+| Dashboard und alle Registerkarten anzeigen | Ja | Ja | Ja | Ja 
+
+
+| Lizenzinformationen anzeigen | Ja | Ja | Ja | Ja 
+
+
+| Zugangsdaten anzeigen | Ja | Ja | Nein | Nein 
+
+
+| Anmeldeinformationen erstellen, aktualisieren oder löschen | Ja | Ja | Nein | Nein 
+
+
+5+| *Standorte* 
+
+
+| Standorte anzeigen | Ja | Ja | Ja | Ja 
+
+
+| Standorte oder Cluster hinzufügen, ändern oder löschen | Ja | Nein | Nein | Nein 
+
+
+| Cluster anzeigen | Ja | Nein | Nein | Nein 
+
+
+5+| *Replikationspläne* 
+
+
+| Anzeige der Replikationspläne | Ja | Ja | Ja | Ja 
+
+
+| Details des Replikationsplans anzeigen | Ja | Ja | Ja | Ja 
+
+
+| Replikationspläne erstellen oder ändern | Ja | Ja | Ja | Nein 
+
+
+| Berichte erstellen | Ja | Nein | Nein | Nein 
+
+
+| Snapshots anzeigen | Ja | Ja | Ja | Ja 
+
+
+| Durchführen von Failover-Tests | Ja | Ja | Ja | Nein 
+
+
+| Failover durchführen | Ja | Ja | Nein | Nein 
+
+
+| Failbacks durchführen | Ja | Ja | Nein | Nein 
+
+
+| Durchführung von Migrationen | Ja | Ja | Nein | Nein 
+
+
+5+| *Einstellungen* 
+
+
+| Erstellen oder ändern Sie AppVaults | Ja | Ja | Nein | Nein 
+
+
+| Ressourcentransformationen erstellen oder ändern | Ja | Ja | Nein | Nein 
+
+
+5+| *Ressourcengruppen* 
+
+
+| Ressourcengruppen anzeigen | Ja | Ja | Ja | Ja 
+
+
+| Ressourcengruppen erstellen, ändern oder löschen | Ja | Nein | Ja | Nein 
+
+
+5+| *Auftragsüberwachung* 
+
+
+| Jobs anzeigen | Ja | Nein | Ja | Ja 
+
+
+| Jobs abbrechen | Ja | Ja | Ja | Nein 
+|===

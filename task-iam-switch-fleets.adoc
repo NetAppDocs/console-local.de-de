@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-iam-switch-fleets.html 
 keywords: switch fleets, fleets, navigate between fleets, fleet navigation, iam, identity and access management, netapp console local 
-summary: Wenn Ihre Organisation mehrere Flotten umfasst und Sie Zugriff auf diese Flotten haben, ist ein Wechsel zwischen ihnen jederzeit möglich. 
+summary: Sie können zwischen den Storage-Umgebungen wechseln, auf die Sie in der lokalen Deployment von NetApp Console Zugriff haben, um mit den Ressourcen in jeder Umgebung zu arbeiten. 
 ---
 = Zwischen Flotten in der lokalen Bereitstellung der NetApp Console wechseln
 :hardbreaks:
@@ -14,7 +14,7 @@ summary: Wenn Ihre Organisation mehrere Flotten umfasst und Sie Zugriff auf dies
 
 
 [role="lead"]
-In der lokalen NetApp Console-Bereitstellung kann jederzeit zwischen mehreren Flotten gewechselt werden, sofern Zugriff auf diese besteht.
+Sie können in der lokalen Deployment von NetApp Console zu einer anderen Storage-Umgebung wechseln, um mit den zugehörigen Ressourcen zu arbeiten.
 
 
 NOTE: Sie können nicht zu einer anderen Flotte wechseln, während Sie eine der *Identitäts- und Zugriffs*-Seiten anzeigen.

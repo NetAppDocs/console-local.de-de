@@ -1,0 +1,179 @@
+---
+sidebar: sidebar 
+permalink: task-upgrade-console-local.html 
+keywords: NetApp Console local deployment upgrade, ISO upgrade, vCenter, vSphere, VM maintenance console, quiesced snapshot, deployment size, minimum disk size, disk requirements, etcd disk, Hard disk 6, 10 GiB disk 
+summary: Upgrade des lokalen NetApp Console Deployment durch Einbinden einer ISO-Datei in die VM und Verwendung der Wartungskonsole. 
+---
+= Upgrade des lokalen Deployments von NetApp Console mit einer ISO
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Anwenden einer neuen lokalen Deployment-Version von NetApp Console mit einer ISO bei gleichzeitigem Beibehalten eines VM-Snapshots für den Fall, dass eine Wiederherstellung erforderlich ist.
+
+Das Upgrade-ISO aktualisiert das VM-Betriebssystem und die lokale Deployment-Software von Console gleichzeitig.
+
+Während des Upgrades ist kein Zugriff auf die Weboberfläche des lokalen Console Deployments möglich. Nach Abschluss des Upgrades startet die VM automatisch neu. Die VM muss eingeschaltet bleiben.
+
+
+
+[[prepare-to-upgrade-netapp-console-local-deployment]]
+== Vorbereitung auf das Upgrade des lokalen NetApp Console Deployments
+
+Zur Vermeidung einer vermeidbaren Upgrade-Unterbrechung sind die Mindestgröße des Deployments, bekannte Einschränkungen und Zugriffsanforderungen zu prüfen.
+
+[WARNING]
+====
+Ein Upgrade auf Version 5.1.0 oder höher blockiert automatisch eingehende Ports außerhalb der genehmigten Allowlist, einschließlich TCP-Port 9083. Vor dem Upgrade empfiehlt sich die Identifizierung von Integrationen und Verwaltungsprozessen, die blockierte Ports verwenden. Das Upgrade warnt Sie nicht vor Verbindungen, die blockierte Ports verwenden. Für den Webzugriff ist HTTPS über TCP-Port 443 vorzusehen, und andere Abhängigkeiten sind auf unterstützte Ports umzustellen. NetApp unterstützt keine Ausnahmen von der Allowlist.
+
+Überprüfung link:reference-ports-on-prem.html#blocked-inbound-ports["blockierte eingehende Ports für das lokale Deployment von NetApp Console"].
+
+====
+* Nach dem Upgrade von MVP GA ist für das Deployment eine Größe von Medium einzuplanen. Ein Upgrade ändert weder die vCPUs noch den Arbeitsspeicher der VM.
+* Überprüfung link:reference-local-known-limitations.html["Bekannte Einschränkungen für Console lokales Deployment"].
+* Stellen Sie sicher, dass keine Vorgänge von NetApp Backup and Recovery ausgeführt werden.
+* Es ist sicherzustellen, dass Sie über vCenter Berechtigungen zum Hochladen einer ISO-Datei, zum Erstellen eines VM-Snapshots, zum Bearbeiten der VM-Einstellungen und für den Zugriff auf die VM-Managementplattform verfügen.
+* Abrufen des `maint` Benutzerpassworts.
++
+
+NOTE: Sie haben das Wartungspasswort bei der Bereitstellung der OVA festgelegt. link:task-install-console-local-ova.html["Informationen zum lokalen Deployment von NetApp Console in VMware vCenter"].
+
+* Wenn Sie nach dem Upgrade auf Release 5.1.0 eine Migration von Active IQ Unified Manager (Unified Manager) planen, sollten Sie einem Benutzer, der bereits über die Administratorrolle für das Unternehmen verfügt, die Administratorrolle für Console-Vorgänge hinzufügen. link:#assign-console-operations-admin-before-migration["Was nach dem Upgrade zu tun ist"].
+
+
+
+
+[[download-the-netapp-console-local-deployment-upgrade-iso]]
+== Herunterladen der NetApp Console Upgrade-ISO für das lokale Deployment
+
+Zum Überprüfen und Anwenden der neuen Version durch die Managementplattform ist das Herunterladen der Upgrade-ISO-Datei erforderlich.
+
+.Schritte
+. Die Console ISO für das lokale Deployment kann von der https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["NetApp Support Site"^]heruntergeladen werden.
+
+
+
+
+[[check-the-vm-size-and-add-the-disks-before-you-upgrade]]
+== VM-Größe prüfen und Festplatten vor dem Upgrade hinzufügen
+
+Die VM-Größe muss bestätigt, die Provisioner-Festplatte vergrößert und die neue Festplatte hinzugefügt werden, damit das Upgrade nicht angehalten wird.
+
+.Schritte
+. Im vSphere Client ist die Console VM für das lokale Deployment auszuwählen.
+. Stellen Sie sicher, dass die VM über mindestens 16 reservierte vCPUs und 64 GB reservierten Arbeitsspeicher verfügt, was der mittleren Deployment Größe entspricht. Falls dies nicht der Fall ist, link:task-console-local-increase-vm-size.html["die VM-Größe erhöhen"].
+. Vorhandene Snapshots auf der VM müssen gelöscht werden. VMware erlaubt keine Festplattenerweiterung, solange ein Snapshot vorhanden ist.
+. Klicken Sie mit der rechten Maustaste auf die VM und wählen Sie *Einstellungen bearbeiten*.
+. Für *Festplatte 4* wird der Wert auf `645` GB gesetzt, anschließend wird *OK* ausgewählt. Die anderen Festplatten bleiben unverändert.
++
+Das Upgrade wird abgebrochen, wenn die Bereitstellungsfestplatte kleiner als 645 GB ist. Die Festplattengröße kann nicht über das Upgrade-Menü erhöht werden.
+
+. Im vSphere Client wählen Sie *Launch Web Console* aus und melden sich dann mit dem `maint` Benutzernamen und dem Wartungspasswort an.
+. Die Eingabetaste `1` öffnet das Menü *System Configuration*; anschließend wird mit der Eingabetaste `2` *Increase disk size* ausgewählt.
+. Das Provisionierungsvolume sollte etwa 645 GB groß sein. Die Größe ist unter *Einstellungen bearbeiten* in der Liste der Festplatten zu sehen.
+. Unter *Einstellungen bearbeiten* können Sie auf demselben Controller wie die vorhandenen Festplatten eine neue 10-GiB-Festplatte hinzufügen und anschließend *OK* auswählen.
++
+Die Festplatte sollte weder formatiert noch vom Gastsystem aus neu gescannt werden. Es wird nur eine 10 GiB Festplatte hinzugefügt. Die Appliance kann die Festplatte erst erkennen, wenn das Upgrade ausgeführt wird.
+
+
+
+
+
+[[create-a-snapshot-of-the-netapp-console-local-deployment-vm]]
+== Erstellung eines Snapshots der lokalen Deployment-VM von NetApp Console
+
+Für den Fall eines Fehlers beim Upgrade dient ein konsistenter VM Snapshot als bekannter Wiederherstellungspunkt.
+
+Das Upgrade verschiebt die etcd-Datenbank auf eine neue Festplatte, und die Managementplattform kann sie nicht wieder zurückverschieben. Vor dem Start des Upgrades sollte ein Snapshot erstellt werden.
+
+.Schritte
+. Im vSphere Client ist die Console VM für das lokale Deployment auszuwählen.
+. Öffnen der Snapshot-Aktion und Auswählen von *Snapshot aufnehmen*.
+. Für den Snapshot sind ein Name und eine Beschreibung anzugeben, die ihn als Wiederherstellungspunkt vor dem Upgrade kennzeichnen.
+. Die Quiescing-Funktion für das Gastdateisystem kann aktiviert werden, sofern VMware Tools und Ihre Umgebung dies unterstützen.
+. Erstellung des Snapshot und Bestätigung, dass er in der VM Snapshot-Liste angezeigt wird.
+
+
+
+
+[[upgrade-netapp-console-local-deployment-from-the-vm-maintenance-console]]
+== Upgrade des lokalen NetApp Console Deployment über die VM-Wartungskonsole
+
+Durch Anwenden der verifizierten ISO-Datei in der VM-Wartungskonsole ist das lokale Console Deployment mit der neuen Version wieder online.
+
+.Schritte
+. Als Upload-Ziel für die Upgrade-ISO-Datei dient eine vCenter Inhaltsbibliothek oder ein Datenspeicher, auf die bzw. den die lokale Deployment VM von Console zugreifen kann.
+. Es ist zu bestätigen, dass in der VM-Web-Console im Applikationsstatus *Welcome to NetApp Console Local* angezeigt wird.
+. Im vSphere Client ist die Console VM für das lokale Deployment auszuwählen.
+. Einbinden der ISO:
++
+.. Klicken Sie mit der rechten Maustaste auf die VM und wählen Sie *Einstellungen bearbeiten*.
+.. Auszuwählen sind das CD/DVD-Laufwerk sowie die entsprechende ISO-Option für die Inhaltsbibliothek oder den Datenspeicher.
+.. Zur Upgrade-ISO-Datei wechseln und diese auswählen.
+.. Dabei ist *Connected* zu aktivieren und *OK* auszuwählen.
+
+
+. *Webkonsole starten* auswählen.
+. Die Anmeldung erfolgt mit dem `maint` Benutzernamen und dem Wartungspasswort.
+. Drücken Sie  `1`, um das Menü *System Configuration* zu öffnen.
+. Die Auswahl von *Upgrade* erfolgt mit der Eingabetaste `3`.
+. Zum Starten des Upgrades müssen Sie sicherstellen, dass Sie die richtige ISO-Datei eingebunden und die VM gesichert haben, und dann `y` an jeder Eingabeaufforderung eingeben.
++
+Die Wartungs-Managementplattform überprüft die ISO-Datei, bevor sie das Upgrade anwendet. Wenn die Überprüfung fehlschlägt, ist zu prüfen, ob das virtuelle CD/DVD-Laufwerk eine gültige Upgrade-ISO-Datei enthält.
+
++
+Das Upgrade sucht zunächst nach der neuen 10-GiB-Festplatte und verschiebt die etcd-Datenbank darauf. Das Upgrade sollte weiterlaufen.
+
+. Es ist abzuwarten, bis die Managementplattform ein erfolgreiches Upgrade meldet und die VM anschließend automatisch neu startet. Die VM muss eingeschaltet bleiben.
+. Überprüfung des Upgrades:
++
+.. Im vSphere Client ist zu überprüfen, ob der VM-Energiestatus *On* ist.
+.. Stellen Sie sicher, dass Sie auf die Weboberfläche des lokalen Console Deployment zugreifen können.
+.. Stellen Sie sicher, dass Ihre Integrations- und Managementprozesse über zugelassene Ports funktionieren.
+
+
+. Aushängen der Upgrade-ISO:
++
+.. Klicken Sie mit der rechten Maustaste auf die VM und wählen Sie *Einstellungen bearbeiten*.
+.. Das CD/DVD-Laufwerk auswählen und die ISO-Datei trennen oder *Client Device* auswählen.
+.. *OK* auswählen.
+
+
+
+
+.Ergebnis
+NetApp Console lokales Deployment erhält ein Upgrade auf die neue Version. Der Snapshot vor dem Upgrade bleibt erhalten, bis Sie bestätigt haben, dass das lokale Deployment von NetApp Console korrekt funktioniert. Anschließend erfolgt das Entfernen des Snapshots gemäß der Aufbewahrungsrichtlinie Ihres Unternehmens.
+
+
+
+[[fix-an-upgrade-that-stops]]
+== Beheben eines Upgrades, das zum Stillstand kommt
+
+Nach Behebung des Festplattenproblems, das das Upgrade verhindert hat, kann das Upgrade mit derselben ISO-Datei erneut ausgeführt werden.
+
+* Wenn die Managementplattform den Exit-Code 4 meldet und die Meldung „Upgrade fehlgeschlagen: Kontrollebene-Festplatte fehlt.“ anzeigt, fehlt die neue 10-GiB-Festplatte. Im vSphere Client muss *Festplatte 6* (10 GiB) hinzugefügt werden; ein erneuter Scan ist dabei nicht erforderlich. Anschließend kann *Upgrade* mit derselben ISO-Datei erneut ausgeführt werden.
+* Wenn die Managementplattform den Exit-Code 3 meldet und "Upgrade Failed: provisioner disk is smaller than 645 GB." anzeigt, ist *Festplatte 4* kleiner als 645 GB. *Festplatte 4* muss vergrößert werden, danach ist *Increase disk size* auszuführen, und anschließend ist *Upgrade* mit derselben ISO erneut auszuführen.
+
+
+
+
+[[assign-the-console-operations-admin-role-before-you-migrate-from-unified-manager]]
+[[assign-console-operations-admin-before-migration]]
+== Vor der Migration von Unified Manager ist die Rolle „Console operations admin“ zuzuweisen.
+
+Dem Benutzer, der Ihre Migration durchführt, sollte vor dem Start die Rolle Console operations admin zugewiesen werden, damit die Migration nicht durch fehlende Berechtigungen blockiert wird.
+
+Nach dem Upgrade auf Version 5.1.0 können Sie von Unified Manager zu einem lokalen Console Deployment migrieren. Vor der Migration muss die Console Operations Admin Rolle hinzugefügt werden. Die Reihenfolge ist: Upgrade durchführen, die Rolle hinzufügen und anschließend migrieren.
+
+Bei Neuinstallationen von Version 5.1.0 ist dieser Schritt nicht erforderlich, da der erste Benutzer, der sich anmeldet, automatisch die Rollen „Organization admin“ und „Console operations admin“ erhält. link:task-aiqum-migrate-console.html#before-you-begin["Informationen zu den Rollen, die Sie migrieren müssen"].
+
+.Schritte
+. Nach Abschluss des in diesem Thema beschriebenen Upgrades ist zu bestätigen, dass der Zugriff auf die Weboberfläche des lokalen Console Deployments möglich ist.
+. Einem Benutzer, der bereits über die Rolle „Organization admin“ verfügt, sollte zusätzlich die Rolle „Console operations admin“ zugewiesen werden, damit der Benutzer migrieren sowie Zugriff gewähren und zusätzliche Flotten erstellen kann. Die Rolle „Super admin“ sollte nur verwendet werden, wenn Ihr Unternehmen diese bereits nutzt. link:task-iam-manage-roles.html#add-an-access-role-to-an-existing-member["Hinzufügen einer Zugriffsrolle zu einem bestehenden Mitglied"].
+. Sie melden sich als dieser Benutzer an und starten anschließend die Migration. link:task-aiqum-migrate-console.html["Migration von Unified Manager zu Console lokalem Deployment"].
+

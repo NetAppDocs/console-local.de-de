@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: concept-storage-fleets.html 
-keywords: storage fleets, fleet management, storage organization, folders, ONTAP, clusters, storage systems, resource grouping, delegated administration, fleet design, netapp console local 
-summary: Eine Speicherflotte gruppiert Speichersysteme, die gemeinsam in der lokalen NetApp Console-Bereitstellung verwaltet werden. Ordner dienen dazu, zusammengehörige Flotten zu gruppieren. Richtlinien können angewendet, Zugriffsrechte vergeben und der Zustand im erforderlichen Umfang überwacht werden. 
+keywords: storage fleets, fleet management, storage organization, folders, ONTAP, StorageGRID, E-Series, clusters, storage systems, resource grouping, delegated administration, fleet design, netapp console local 
+summary: Eine Storage-Umgebung gruppiert die ONTAP Cluster, StorageGRID Grids und E-Series Arrays, die Sie gemeinsam im lokalen Deployment von NetApp Console managen. Die Gruppierung von Storage-Umgebungen erfolgt in Ordnern. 
 ---
 = Informationen zu Speicherflotten in der lokalen Bereitstellung der NetApp Console
 :hardbreaks:
@@ -14,14 +14,14 @@ summary: Eine Speicherflotte gruppiert Speichersysteme, die gemeinsam in der lok
 
 
 [role="lead"]
-Eine Speicherflotte gruppiert Speichersysteme, die gemeinsam in der lokalen NetApp Console-Bereitstellung verwaltet werden. Ordner dienen dazu, zusammengehörige Flotten zu gruppieren. Richtlinien können angewendet, Zugriffsrechte vergeben und der Zustand im erforderlichen Umfang überwacht werden.
+Eine Storage-Umgebung fasst Speichersysteme zusammen, die Sie in NetApp Console local deployment gemeinsam managen. Eine Storage-Umgebung kann ONTAP Cluster, StorageGRID Grids und E-Series-Arrays umfassen. Ordner dienen zum Gruppieren zusammengehöriger Storage-Umgebungen. Sie können Richtlinien anwenden, Zugriffsrechte gewähren und den Systemstatus im erforderlichen Umfang überwachen.
 
 
 
 [[why-fleets-matter]]
 == Warum Flotten wichtig sind
 
-Mit zunehmender Größe von Speicherumgebungen wird die isolierte Verwaltung einzelner Cluster unpraktisch. Flotten bieten eine strukturierte Möglichkeit, zusammengehörige Speichersysteme zu gruppieren, sodass sie als Einheit behandelt werden können. Anstatt Richtlinien oder Zugriffskontrollen für jeden Cluster einzeln zu konfigurieren, werden diese einmalig auf Flottenebene angewendet. Dies reduziert wiederholte administrative Aufgaben und stellt sicher, dass jeder Cluster in einer Flotte nach denselben Standards arbeitet.
+Mit zunehmender Größe von Storage-Umgebungen wird die isolierte Verwaltung einzelner Speichersysteme unpraktisch. Storage-Umgebungen bieten Ihnen eine strukturierte Möglichkeit, zusammengehörige Speichersysteme zu gruppieren, damit Sie sie als Einheit managen können. Sie gewähren Zugriffsrechte einmalig auf dem Level der Storage-Umgebung anstatt für jedes System einzeln.
 
 
 
@@ -46,9 +46,9 @@ NOTE: Ordner sind ein Organisationswerkzeug und für Mitglieder, die keine IAM-B
 Die Organisation Ihrer Flotten hängt von Ihrem Betriebsmodell ab. Gängige Ansätze sind:
 
 * *Nach Umgebung* Separate Speicherflotten für Produktions-, Entwicklungs- und Testumgebungen erstellen. So bleibt der Produktionsspeicher strengeren Leistungs- und Kapazitätsrichtlinien unterworfen, während in weniger anspruchsvollen Umgebungen mehr Flexibilität möglich ist.
-* *Nach Geschäftsbereich* Cluster, die einer bestimmten Abteilung wie Finanzen, Technik oder Personalwesen dienen, werden zu einer dedizierten Flotte gruppiert. Speicherverwaltungsaufgaben lassen sich dann Teammitgliedern innerhalb dieses Geschäftsbereichs zuweisen, ohne dass andere Flotten für sie sichtbar sind.
-* *Nach Standort oder Rechenzentrum* Wenn Cluster über verschiedene Standorte verteilt sind, ermöglicht die Organisation nach Standort die Überwachung des Zustands auf Standortebene, die Anwendung regionsspezifischer Tiering-Richtlinien und die Verfolgung des Kapazitätsverbrauchs pro Standort.
-* *Nach Applikations-Tier* Cluster, die eine bestimmte Klasse von Arbeitslasten hosten (Datenbanken, Dateifreigaben oder virtuelle Maschinen), können gruppiert werden, sodass eine auf das Leistungsprofil dieser Arbeitslast abgestimmte Speicherklasse auf die gesamte Flotte angewendet werden kann.
+* *Nach Geschäftsbereich* Storage Speichersysteme, die einer bestimmten Abteilung, Finanzen, Technik oder Personalwesen, dienen, können zu einer dedizierten Storage-Umgebung gruppiert werden. Anschließend können Teammitgliedern innerhalb dieses Geschäftsbereichs Verantwortlichkeiten für das Storage Management zugewiesen werden, ohne ihnen andere Storage-Umgebungen zugänglich zu machen.
+* *Nach Standort oder Datacenter* Wenn Storage Systeme auf mehrere Standorte verteilt sind, ermöglicht die Organisation nach Standort die Überwachung des Systemstatus, die Anwendung regionsspezifischer Tiering-Richtlinien und die Nachverfolgung des Kapazitätsverbrauchs pro Standort.
+* *Nach Applikations-Tier* werden Storage Systeme, die eine bestimmte Klasse von Workloads hosten, etwa Datenbanken, Dateifreigaben oder virtuelle Maschinen, so gruppiert, dass sich diese Workloads mit einer auf dieses Performance-Profil abgestimmten Storage-Klasse provisionieren lassen.
 
 
 
@@ -59,7 +59,7 @@ TIP: Ordner können verwendet werden, um eine weitere Organisationsebene hinzuzu
 [[how-fleets-connect-to-storage-classes]]
 == Wie Flotten mit Speicherklassen verbunden sind
 
-Wenn eine Speicherklasse einer Flotte zugeordnet wird, wendet die lokale Bereitstellung in der NetApp Console die Richtlinien dieser Klasse auf alle Speicherbereitstellungen innerhalb der Flotte an. Workloads, die innerhalb der Flotte bereitgestellt werden, übernehmen automatisch die in der Speicherklasse definierten Leistungs-, Kapazitäts- und Tiering-Regeln, ohne dass Administratoren bei der Bereitstellung Richtlinieneinstellungen auswählen oder überprüfen müssen. Flotten stellen damit die primäre Methode dar, um ein konsistentes Speicherverhalten in Clustern mit einem gemeinsamen Zweck durchzusetzen.
+Sie wählen eine Storage-Umgebung aus, wenn Sie ein Volume oder eine LUN provisionieren. Wenn Sie eine Storage-Klasse auswählen, ordnet Console local deployment die Systeme in dieser Storage-Umgebung danach, wie gut sie zur Klasse passen, und wendet die Klassenrichtlinien auf den neuen Workload an.
 
 
 
@@ -72,4 +72,4 @@ Ordner und Flotten dienen als Grenzen für den Benutzerzugriff:
 * Wenn eine Rolle auf Flottenebene zugewiesen wird, hat das Mitglied nur Zugriff auf die Speichersysteme innerhalb dieser Flotte.
 
 
-So kann die Speicherverwaltung an Teammitglieder oder Anwendungsbesitzer delegiert werden, ohne dass diesen Einblick in nicht zugehörige Teile Ihrer Infrastruktur gewährt wird. Die lokale Bereitstellung der NetApp Console bietet eine Überwachung von Zustand und Leistung auf Flottenebene, sodass der Status aller Cluster einer Flotte in einer einzigen Ansicht sichtbar ist, Probleme frühzeitig erkannt werden können und Maßnahmen ergriffen werden, bevor diese die Workloads beeinträchtigen.
+So können Sie das Storage-Management an Teammitglieder oder Applikationsverantwortliche delegieren, ohne ihnen Transparenz in nicht zusammenhängende Teile Ihrer Infrastruktur zu gewähren. Das lokale Deployment von Console bietet Monitoring von Systemstatus und Performance auf Ebene der Storage-Umgebung, sodass Sie den Status aller Storage Systeme in einer Storage-Umgebung in einer einzigen Ansicht sehen, Probleme frühzeitig erkennen und handeln können, bevor sie sich auf Workloads auswirken.

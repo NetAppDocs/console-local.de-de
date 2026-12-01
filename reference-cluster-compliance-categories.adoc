@@ -14,7 +14,7 @@ summary: Referenz für Cluster-Sicherheitskonformitätskategorien und empfohlene
 
 
 [role="lead"]
-Anhand dieser Referenz lassen sich die in der lokalen NetApp Console-Bereitstellung angezeigten Cluster-Sicherheitskonformitätskategorien einschließlich des empfohlenen Werts und der Information, ob sich die einzelnen Kategorien auf den Gesamtkonformitätsstatus auswirken, überprüfen.
+Die Kategorien der Cluster-Sicherheits-Compliance, die in der lokalen NetApp Console Deployment angezeigt werden, umfassen den empfohlenen Wert und die Angabe, ob sich jede Kategorie auf den allgemeinen Compliance-Status auswirkt.
 
 Diese Kategorien basieren auf den Sicherheitsstatusprüfungen von ONTAP.
 

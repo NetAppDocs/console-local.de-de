@@ -1,0 +1,117 @@
+---
+sidebar: sidebar 
+permalink: task-adding-azure-accounts.html 
+keywords: azure, azure blob storage, credentials, add credentials, update credentials, edit credentials, delete credentials, rotate credentials, cloud credentials, service principal, client secret, application id, tenant id, permissions, backup target, backup and recovery 
+summary: Azure-Anmeldeinformationen im lokalen Deployment von NetApp Console erstellen und managen, damit NetApp Backup and Recovery Azure Blob Storage-Sicherungsziele verwenden kann. 
+---
+= Erstellen und Managen von Azure-Anmeldeinformationen für Backup and Recovery im lokalen Deployment von NetApp Console
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Azure-Anmeldeinformationen im lokalen Deployment von NetApp Console hinzufügen und pflegen, damit NetApp Backup and Recovery auf Ihre autorisierten Azure Blob Storage-Konten zugreifen kann.
+
+.Erforderliche Zugriffsrollen
+Superadministrator, Organisationsadministrator oder Ordner- oder Flottenadministrator. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
+
+
+
+[[create-a-microsoft-entra-service-principal-and-client-secret]]
+== Erstellung eines Microsoft Entra-Dienstprinzipals und eines Clientgeheimnisses
+
+Erstellung und Autorisierung eines Microsoft Entra Dienstprinzipals, damit das lokale Console Deployment genehmigte Backup and Recovery Ressourcen in Azure managen kann.
+
+.Schritte
+. Die Registrierung einer Microsoft Entra Applikation und eines Dienstprinzipals. Weitere Informationen finden Sie in  https://learn.microsoft.com/en-us/entra/identity-platform/howto-create-service-principal-portal["Registrierung einer Microsoft Entra App und Erstellen eines Service Principal"^].
+. Zu notieren sind die Applikation-ID (Client-ID) und die Verzeichnis-ID (Mandanten-ID).
+. Es ist eine benutzerdefinierte Azure-Rolle zu erstellen, die die link:reference-permissions-azure.html["Azure-Berechtigungen für NetApp Backup and Recovery"] gewährt.
++
+Weitere Informationen finden Sie unter https://learn.microsoft.com/en-us/azure/role-based-access-control/custom-roles-portal["Erstellen oder Aktualisieren von benutzerdefinierten Azure Rollen"^].
+
+. Die Zuweisung der benutzerdefinierten Rolle an den Dienstprinzipal erfolgt im engsten Bereich, der die Backup-Storage-Ressourcen umfasst. Weitere Informationen finden Sie unter https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments-portal["Azure Rollen zuweisen"^].
+. Für die Applikation muss ein Clientgeheimnis erstellt und dessen Wert an einem sicheren Ort gespeichert werden. Microsoft zeigt den Wert des Clientgeheimnisses nur bei dessen Erstellung an.
++
+Weitere Informationen finden Sie unter https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret["Hinzufügen von Anmeldeinformationen zu einer Microsoft Entra Applikation"^].
+
+
+
+Es kann einige Minuten dauern, bis neue Azure-Anmeldeinformationen verfügbar sind.
+
+
+
+[[add-azure-credentials-to-netapp-console-local-deployment]]
+== Azure Anmeldedaten zum lokalen NetApp Console Deployment hinzufügen
+
+Azure-Anmeldeinformationen im lokalen Console Deployment speichern, damit Backup and Recovery autorisierte Azure Blob Storage Sicherungsziele identifizieren und managen kann.
+
+.Bevor Sie beginnen
+* Die Console local deployment VM muss  `login.microsoftonline.com` und  `management.azure.com` über HTTPS (TCP 443) erreichen können. Console local deployment verwendet sie, um den service principal anzumelden und die Abonnements aufzulisten, die erreicht werden können. link:reference-ports-on-prem.html#required-outbound-domains-for-cloud-credentials["Informationen zu den erforderlichen ausgehenden Domänen für AWS und Azure Anmeldeinformationen"].
+* Für die öffentliche Azure Cloud werden Anmeldeinformationen verwendet. Das lokale Console Deployment unterstützt keine Regierungs-Clouds wie Azure Government.
+
+
+.Schritte
+. *Administration > Anmeldeinformationen* auswählen.
+. *Cloud-Anmeldeinformationen* werden ausgewählt.
+. Anschließend erfolgt die Auswahl von *Add Credentials*.
+. Als Speicherort für die Anmeldeinformationen dienen *Microsoft Azure* und das lokale Deployment der Console.
+. Ein Anmeldeinformationsname und die folgenden Service-Principal-Informationen sind einzugeben:
++
+** Anwendungs-ID (Client)
+** Verzeichnis-ID (Mandanten-ID)
+** Client-Geheimnis
+
+
+. Nach dem Überprüfen der Informationen kann *Add* ausgewählt werden.
+
+
+.Ergebnis
+Beim lokalen Deployment der Managementplattform werden die Anmeldeinformationen gespeichert. Das Client Secret wird nach dem Hinzufügen der Anmeldeinformationen nicht angezeigt.
+
+
+
+[[use-azure-credentials-with-an-azure-blob-storage-backup-target]]
+== Verwenden von Azure Anmeldeinformationen mit einem Azure Blob Storage Sicherungsziel
+
+Die Verbindung von Backup and Recovery mit autorisierten Azure Blob Storage Konten ermöglicht deren Nutzung als Offsite-Backup-Ziele.
+
+.Bevor Sie beginnen
+* Die Identifizierung von mindestens einer Arbeitslast in NetApp Backup and Recovery.
+
+
+In NetApp Backup and Recovery erfolgt die Identifizierung des Sicherungsziels sowie die Auswahl der Azure-Anmeldeinformationen, die Sie in Console local deployment gespeichert haben. Backup and Recovery identifiziert die Azure Blob Storage-Konten, für die die Anmeldeinformationen zum Zugriff autorisiert sind, und stellt sie als Sicherungsziele zur Verfügung. Die Schritte sind unter https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#discover-a-backup-target["Identifizierung eines Sicherungsziels in NetApp Backup and Recovery"^] beschrieben.
+
+
+
+[[update-stored-azure-credentials]]
+== Gespeicherte Azure-Anmeldeinformationen aktualisieren
+
+Nach der Rotation in Azure sollte das gespeicherte Client Secret ersetzt werden, damit Backup and Recovery weiterhin Ihre Azure Blob Storage Sicherungsziele erreichen kann.
+
+Ein lokales Console Deployment erfordert das Ersetzen des vollständigen Satzes an Anmeldeinformationen.
+
+.Schritte
+. *Administration > Anmeldeinformationen > Cloud-Anmeldeinformationen* auswählen.
+. Für die Azure-Anmeldeinformationen ist das Aktionsmenü auszuwählen und anschließend *Anmeldeinformationen bearbeiten*.
+. Erforderlich sind der Name der Anmeldeinformationen, die Applikations-ID (Client-ID), die Verzeichnis-ID (Mandanten-ID) und das Clientgeheimnis.
+. *Anwenden* auswählen.
+
+
+
+
+[[delete-stored-azure-credentials]]
+== Löschen von gespeicherten Azure-Anmeldeinformationen
+
+Ein nicht mehr verwendeter Satz von Anmeldeinformationen kann entfernt werden, damit Backup and Recovery ihn nicht mehr für den Zugriff auf das Sicherungsziel anbietet.
+
+Vor dem Löschen von Anmeldeinformationen empfiehlt es sich, jedes Sicherungsziel, das diese verwendet, auf einen anderen Satz von Anmeldeinformationen umzustellen. Weitere Informationen finden Sie unter https://docs.netapp.com/us-en/data-services-backup-recovery/br-start-discover-backup-targets.html#change-credentials-for-a-backup-target["Ändern der Anmeldeinformationen für ein Sicherungsziel in NetApp Backup and Recovery"^].
+
+.Schritte
+. *Administration > Anmeldeinformationen > Cloud-Anmeldeinformationen* auswählen.
+. Für die Azure-Anmeldeinformationen wird das Aktionsmenü und anschließend *Anmeldeinformationen löschen* ausgewählt.
+. Bestätigen Sie die Löschung.
+

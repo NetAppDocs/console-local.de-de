@@ -2,7 +2,7 @@
 sidebar: sidebar 
 permalink: task-dashboard-get-started.html 
 keywords: dashboards, quick start, get started, custom dashboards, predefined dashboards, monitoring, netapp console local 
-summary: Mit Dashboards in der lokalen NetApp Console-Bereitstellung vertraut machen, indem die Startseite und vordefinierte Dashboards überprüft, benutzerdefinierte Dashboards erstellt und diese aktuell gehalten werden. 
+summary: Prüfen der Startseite und vordefinierter Dashboards, Erstellen benutzerdefinierter Dashboards und deren Aktualisierung im lokalen Deployment von NetApp Console. 
 ---
 = Erste Schritte mit Dashboards in NetApp Console lokale Bereitstellung
 :hardbreaks:
