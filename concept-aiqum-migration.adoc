@@ -23,6 +23,7 @@ Die Entscheidung darüber, welche Ressourcen aus Active IQ Unified Manager (Unif
 
 * Ein Benutzer mit der Rolle Super admin oder Console operations admin kann eine Migration durchführen link:task-aiqum-migrate-console.html#before-you-begin["Informationen dazu, wie Sie die benötigte Rolle erhalten"].
 * Console lokales Deployment unterstützt die Migration von Unified Manager 9.13 oder höher sowie von Clustern mit ONTAP 9.12 oder höher.
+* Die Anzahl der Systeme in Unified Manager muss unter dem Limit für die Größe Ihres lokalen Console Deployment liegen. link:task-console-local-increase-vm-size.html["Informationen zu Deployment Größen"].
 
 
 

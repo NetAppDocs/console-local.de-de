@@ -40,6 +40,8 @@ Erfassen Sie die folgenden Details, damit Sie das lokale Deployment von Console 
 
 Es ist sicherzustellen, dass das Console lokale Deployment Ihre Unified Manager Instanz und Ihre Cluster erreichen kann.
 
+Die Anzahl der Systeme in Unified Manager muss unter dem Grenzwert für die Größe Ihres lokalen Console Deployments liegen. link:task-console-local-increase-vm-size.html["Informationen zu Deployment Größen"].
+
 Console lokales Deployment unterstützt die Migration von Unified Manager 9.13 oder höher sowie von Clustern mit ONTAP 9.12 oder höher.
 
 
@@ -72,7 +74,7 @@ Das lokale Console Deployment stellt eine Verbindung zu Unified Manager her und 
 +
 Wenn die Identifizierung fehlschlägt und Sie den Assistenten verlassen, lässt sich für den Lauf in der Tabelle *Migration* die Option *Rediscover* auswählen, um die Ressourcen erneut zu identifizieren.
 
-. Auf der Seite *Ressourcen prüfen und validieren* erfolgt die Überprüfung jedes Abschnitts sowie bei Bedarf die Aktualisierung der Auswahlen. Standardmäßig wählt Console local deployment alle geeigneten Ressourcen aus.
+. Auf der Seite „Ressourcen prüfen und validieren“ können die einzelnen Abschnitte überprüft und die Auswahlen bei Bedarf aktualisiert werden. Standardmäßig werden bei einem lokalen Console Deployment alle geeigneten Ressourcen ausgewählt. Wenn die Anzahl der Systeme in Unified Manager den Grenzwert für die Größe Ihres lokalen Console Deployments erreicht, zeigt der Assistent einen Fehler an.
 +
 .. Unter *Clusters* ist für jeden Cluster, der migriert werden soll, das ONTAP Admin-Passwort anzugeben. Der Benutzername ist standardmäßig `admin`. Ist der Benutzername leer, ist eine Eingabe erforderlich. Für alle Cluster, die nicht migriert werden sollen, ist das Kästchen zu deaktivieren.
 +
