@@ -26,7 +26,13 @@ Informationen zu den neuen Funktionen und Verbesserungen in der neuesten Version
 [[administration-features]]
 === Verwaltungsfunktionen
 
-Administrationsfunktionen helfen Ihnen beim Einrichten, Absichern und Warten des lokalen Deployments der NetApp Console, einschließlich Zugriff, Netzwerkverbindungen, Auditing, Supportdaten, Migration und der VM. Vor dem Upgrade empfiehlt sich eine Überprüfung der Änderung des eingehenden Ports, da Verbindungen über blockierte Ports nicht mehr funktionieren.
+Administrationsfunktionen helfen Ihnen beim Einrichten, Absichern und Warten des lokalen Deployments der NetApp Console, einschließlich Zugriff, Netzwerkverbindungen, Auditing, Supportdaten, Migration und der VM.
+
+
+
+==== Verbindungen vor dem Upgrade von blockierten eingehenden Ports verschieben
+
+Release 5.1.0 blockiert den gesamten eingehenden Datenverkehr für das lokale Deployment der NetApp Console mit Ausnahme der TCP-Ports 22, 443 und 6443. Integrationen und Managementprozesse, die andere Ports verwenden, wie z. B. der Zugriff auf die Weboberfläche über TCP-Port 9083, funktionieren nach der Installation oder dem Upgrade nicht mehr, und beim Upgrade erfolgt keine Warnung. Verschieben Sie diese vor dem Upgrade auf einen zulässigen Port, wie z. B. HTTPS über Port 443. Wenn nur die mindestens erforderlichen Ports geöffnet bleiben, verbessert dies Ihre Sicherheitslage erheblich. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Informationen zu Netzwerkports für NetApp Console lokales Deployment"^].
 
 
 
@@ -93,12 +99,6 @@ Sie können nun Audit-Logs aus dem lokalen Deployment von NetApp Console an Webh
 ==== Aktivierung von AutoSupport und Senden von Protokollen an den NetApp Support
 
 AutoSupport ist jetzt verfügbar und standardmäßig aktiviert. Sie können die Funktion ein- oder ausschalten und den Wochentag sowie die Uhrzeit auswählen, zu der Protokolle an den NetApp Support gesendet werden. Sie können außerdem bei Bedarf eine AutoSupport Nachricht senden https://docs.netapp.com/us-en/console-local/task-autosupport-enable.html["Informationen zur AutoSupport Konfiguration"^].
-
-
-
-==== Verbindungen vor dem Upgrade von blockierten eingehenden Ports verschieben
-
-Version 5.1.0 blockiert den gesamten eingehenden Datenverkehr zu einem lokalen NetApp Console Deployment mit Ausnahme der TCP-Ports 22, 443 und 6443. Integrationen, die andere Ports verwenden, wie z. B. TCP-Port 9083 für die Weboberfläche, funktionieren nach der Installation oder dem Upgrade nicht mehr, daher ist vor dem Upgrade eine Umstellung auf einen zulässigen Port erforderlich, z. B. auf HTTPS über Port 443. Wenn nur die mindestens erforderlichen Ports offen bleiben, verbessert das Ihre Sicherheitslage deutlich. https://docs.netapp.com/us-en/console-local/reference-ports-on-prem.html["Informationen zu Netzwerkports für NetApp Console lokales Deployment"^].
 
 
 

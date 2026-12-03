@@ -1,8 +1,8 @@
 ---
 sidebar: sidebar 
 permalink: task-proxy-configure.html 
-keywords: proxy, proxy server, proxy, internet, HTTP, http, https, console local, local deployment, transparent proxy, explicit proxy, proxy certificate 
-summary: Für das lokale Deployment von NetApp Console kann ein expliziter oder transparenter Proxyserver konfiguriert werden, damit ausgehender Internetverkehr über einen Proxy geleitet wird. 
+keywords: proxy, proxy server, internet, HTTP, HTTPS, console local, local deployment, transparent proxy, explicit proxy, proxy certificate, AutoSupport, endpoints 
+summary: Für das lokale Deployment von NetApp Console wird ein expliziter oder transparenter Proxyserver konfiguriert, um ausgehenden Internetverkehr, einschließlich AutoSupport, über einen Proxy zu leiten. 
 ---
 = Konfiguration des lokalen Deployments von NetApp Console für die Verwendung eines Proxyservers
 :hardbreaks:
@@ -19,6 +19,10 @@ Die Konfiguration eines expliziten oder transparenten Proxyservers für das loka
 .Erforderliche Zugriffsrollen
 Superadministrator, Organisationsadministrator oder Console Betriebsadministrator link:reference-iam-console-operations-roles.html["Informationen zu Rollen für Console-Vorgänge"].
 
+.Bevor Sie beginnen
+* Die Proxykonfiguration sollte Datenverkehr vom lokalen Console Deployment zu den Endpunkten zulassen, die es benötigt, z. B. `https://support.netapp.com` und `https://mysupport.netapp.com` für AutoSupport. link:reference-ports-on-prem.html#required-outbound-access["Informationen zum erforderlichen ausgehenden Zugriff"].
+
+
 
 
 [[supported-proxy-configurations]]
@@ -34,8 +38,8 @@ Für die Planung der ausgehenden Konnektivität für das lokale Console Deployme
 
 
 
-[[enable-an-explicit-proxy-for-netapp-console-local-deployment]]
-== Aktivierung eines expliziten Proxyservers für das lokale Deployment von NetApp Console
+[[configure-an-explicit-or-transparent-proxy-for-netapp-console-local-deployment]]
+== Konfiguration eines expliziten oder transparenten Proxys für das lokale Deployment von NetApp Console
 
 So lässt sich der ausgehende Internetverkehr des lokalen Console Deployment über den Proxyserver Ihres Unternehmens leiten, um Netzwerkrichtlinien zu erfüllen, die einen Zugriff über einen Proxyserver erfordern.
 
