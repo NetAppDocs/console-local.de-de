@@ -18,7 +18,7 @@ Warnmeldungen in der lokalen NetApp Console-Bereitstellung werden überwacht und
 
 Aktive Warnmeldungen in Ihrem gesamten Unternehmen oder in einer bestimmten Storage-Umgebung lassen sich nach Schweregrad und Auswirkungsbereich priorisieren, und die Ursachen lassen sich untersuchen, damit Probleme behoben werden können, bevor sie eskalieren. Wenn eine Warnmeldung *Review and fix* enthält, können Sie direkt von der Untersuchung zur Problembehebung übergehen.
 
-.Erforderliche Zugriffsrolle
+.Erforderliche Zugriffsrollen
 Alle Rollen. Warnmeldungen werden nur für Ressourcen angezeigt, zu deren Anzeige Sie berechtigt sind. Wenn eine Ressource nicht in der Liste der verfügbaren Ressourcen erscheint, besteht keine Berechtigung, deren Warnmeldungen anzuzeigen. link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
 
 Für ONTAP-Warnmeldungen stehen Tools wie System Manager und Workload Analyzer direkt auf der Warnmeldungsseite zur Verfügung, um Probleme zu untersuchen und zu beheben.

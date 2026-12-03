@@ -16,7 +16,7 @@ summary: Migration von Clustern, Benutzern, Servereinstellungen und Servicelevel
 [role="lead"]
 Ihre Cluster, Benutzer, Verzeichnisserver- und E-Mail-Server-Einstellungen sowie Performance Service Levels werden von Active IQ Unified Manager (Unified Manager) in das lokale Deployment von NetApp Console verschoben, sodass Sie diese zentral managen können. Nach erfolgreicher Migration werden 90 Tage Kapazitäts- und Performance-Verlauf importiert, damit Ihre Trenddaten erhalten bleiben.
 
-.Erforderliche Rollen
+.Erforderliche Zugriffsrollen
 Superadmin oder Console Operations-Administrator. link:reference-iam-console-operations-roles.html["Informationen zu Rollen für Console-Vorgänge"].
 
 

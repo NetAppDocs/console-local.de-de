@@ -16,7 +16,7 @@ summary: Suche in Revisionsprotokollen, Überprüfung von API-Anfragen und Workf
 [role="lead"]
 Es kann ermittelt werden, wer Ressourcen im lokalen Deployment von NetApp Console geändert hat, indem Revisionsprotokolle durchsucht, nachverfolgt, heruntergeladen und exportiert werden, um Incident-Untersuchungen und Compliance-Prüfungen zu unterstützen.
 
-.Erforderliche Rollen
+.Erforderliche Zugriffsrollen
 Superadministrator, Organisationsadministrator, Ordner- oder Storage-Umgebungsadministrator, Analyst für den operativen Support, Superbetrachter oder Organisationsbetrachter link:reference-iam-predefined-roles.html["Informationen zu Zugriffsrollen"].
 
 

@@ -32,8 +32,8 @@ Für die Planung der ausgehenden Konnektivität für das lokale Console Deployme
 
 * Transparente Proxyserver
 * Explizite Proxyserver
-* HTTP und HTTPS.
-* Der Proxyserver kann sich in der Cloud oder in Ihrem Netzwerk befinden.
+* HTTP und HTTPS
+* Proxyserver in der Cloud oder in Ihrem Netzwerk
 
 
 
@@ -53,21 +53,18 @@ So lässt sich der ausgehende Internetverkehr des lokalen Console Deployment üb
 .. HTTP-Proxyserver und Port angeben.
 .. Sofern der Proxyserver dies erfordert, können Sie eine Zertifikatsdatei im PEM-Format hochladen.
 .. Falls der Server eine Basisauthentifizierung erfordert, werden Benutzername und Passwort benötigt.
-
-
 +
 Dabei ist Folgendes zu beachten:
 
 +
-+
-
-+
-** Der Benutzer kann ein lokaler Benutzer oder ein Domänenbenutzer sein.
-** Bei einem Domänenbenutzer erfolgt die Eingabe des ASCII-Codes für \ wie folgt: domain-name%92user-name
+*** Der Benutzer kann ein lokaler Benutzer oder ein Domänenbenutzer sein.
+*** Bei einem Domänenbenutzer erfolgt die Eingabe des ASCII-Codes für \ wie folgt: domain-name%92user-name
 +
 Zum Beispiel: netapp%92proxy
 
-** Die Console unterstützt keine Passwörter, die das @-Zeichen enthalten.
+*** Das lokale Console Deployment unterstützt keine Passwörter, die das Zeichen @ enthalten.
+
+
 
 
 . Wenn Sie als Proxy-Typ transparenten Proxy ausgewählt haben:

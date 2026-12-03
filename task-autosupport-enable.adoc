@@ -21,7 +21,7 @@ Sie können bei Bedarf auch manuell AutoSupport Nachrichten senden. link:task-ge
 
 NOTE: Das lokale Deployment von Console aktiviert AutoSupport automatisch. Mit dieser Aufgabe können Sie die Konfiguration überprüfen oder ändern, wann Nachrichten gesendet werden.
 
-.Erforderliche Rollen
+.Erforderliche Zugriffsrollen
 Superadmin oder Console Operations-Administrator. link:reference-iam-console-operations-roles.html["Informationen zu Rollen für Console-Vorgänge"].
 
 .Bevor Sie beginnen
