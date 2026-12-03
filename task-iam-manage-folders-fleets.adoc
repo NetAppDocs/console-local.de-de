@@ -26,10 +26,10 @@ NetApp Console lokale Bereitstellung erstellt beim Erstellen einer Organisation 
 [[using-folders-and-fleets-to-organize-resources]]
 == Verwendung von Ordnern und Flotten zur Organisation von Ressourcen
 
-Ordner und Flotten sind die beiden Bausteine, mit denen Sie Ihre Organisation so gestalten, dass sie der tatsächlichen Arbeitsweise Ihrer Teams entspricht. Beispielsweise ein Ordner pro Region mit jeweils einer Produktions- und einer Entwicklungsflotte.
+Ordner und Storage-Umgebungen sind die beiden Bausteine, mit denen Sie Ihr Unternehmen so strukturieren, dass es der tatsächlichen Arbeitsweise Ihrer Teams entspricht. So kann beispielsweise für jede Region ein Ordner mit jeweils einer Produktions- und einer Entwicklungs-Storage-Umgebung erstellt werden.
 
 * Ordner gruppieren verwandte Flotten und unterstützen die delegierte Administration sowie die Rollenvererbung.
-* Flotten sind der Bereich, in dem Ressourcen für die Verwaltung zugeordnet werden und Benutzern operativer Zugriff gewährt wird.
+* Storage-Umgebungen sind der Bereich, in dem Ressourcen für die Verwaltung zugeordnet und Benutzern operative Zugriffsrechte gewährt werden.
 
 
 Sie können Ordner und Flotten zuerst erstellen und Ressourcen sowie Mitgliederzugriffe später hinzufügen. Dies ermöglicht die Planung Ihrer Ressourcenhierarchie, bevor Benutzer und Ressourcen in der lokalen NetApp Console-Bereitstellung hinzugefügt werden. Wenn Ihre Struktur bereits definiert ist, können Ressourcen hinzugefügt und Zugriffsrechte zugewiesen werden, wenn die Flotte erstellt wird. Flotten können jederzeit aktualisiert werden.

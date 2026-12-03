@@ -160,7 +160,7 @@ Diese Warnmeldungen weisen auf eine Laufwerks-, Batterie-, Pool- oder Hostkonfig
 | Laufwerksfirmware nicht verifiziert | Warnung | Veraltete Laufwerksfirmware erkannt 
 
 
-| Flash-Laufwerkstechnologie nicht unterstützt | Kritisch | Die Flash-Technologie des Laufwerks wird von diesem System nicht unterstützt. Beispielsweise ein NVMe-QLC-Laufwerk in einem System, das keine QLC-Laufwerke unterstützt, oder ein Nicht-QLC-Laufwerk in einem System, das QLC-Laufwerke erfordert. 
+| Flash-Laufwerkstechnologie nicht unterstützt | Kritisch | Die Flash-Technologie des Laufwerks wird von diesem System nicht unterstützt. Diese Warnung erscheint beispielsweise für ein NVMe-QLC-Laufwerk in einem System, das keine QLC-Laufwerke unterstützt, oder für ein Laufwerk ohne QLC in einem System, das QLC-Laufwerke erfordert. 
 
 
 | Inkompatible Ausrichtung für Emulationslaufwerk | Kritisch | Inkompatible Ausrichtung für Emulationslaufwerk 

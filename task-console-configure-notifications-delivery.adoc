@@ -81,7 +81,7 @@ Falls der Test fehlschlägt, sollten die eingegebenen Einstellungen erneut über
 [[configure-a-webhook]]
 == Einen Webhook konfigurieren
 
-Webhooks können eingerichtet werden, um Benachrichtigungen von der lokalen Console Bereitstellung an andere Tools oder Dienste zu senden. Es ist möglich, mehrere Webhooks zu konfigurieren, die jeweils auf einen anderen Endpunkt verweisen. Zum Beispiel einen für ein SIEM und einen weiteren für einen On-Call-Paging-Dienst.
+Webhooks können eingerichtet werden, um Benachrichtigungen vom lokalen Console Deployment an andere Tools oder Services zu senden. Es können mehrere Webhooks konfiguriert werden, die jeweils auf einen anderen Endpunkt verweisen. Beispielsweise kann einer für ein SIEM und ein weiterer für einen Bereitschaftsdienst konfiguriert werden.
 
 Webhooks können auch Revisionsprotokolle empfangen link:task-audit-console-activity.html#export-audit-logs-to-external-applications["Informationen zum Exportieren von Audit-Logs an einen Webhook"].
 
@@ -104,7 +104,7 @@ Es sollte bestätigt werden, dass die lokale Console-Bereitstellung die empfange
 ** Ein beschreibender Name für den Webhook.
 ** *Beschreibung*: Wofür der Webhook verwendet wird, z. B. für die Weiterleitung von Benachrichtigungen oder von Revisionsprotokollen.
 ** Die von der empfangenden Anwendung bereitgestellte Endpoint-URL.
-** HTTP-Methode
+** Die zu verwendende HTTP-Methode.
 ** Optional: Ein selbstsigniertes Zertifikat im PEM-Format.
 ** Alle erforderlichen Header oder Geheimnisse (Authentifizierungsdaten).
 ** Das Format, das beim Senden des Webhooks verwendet werden soll. JSON und OTEL (OpenTelemetry) werden unterstützt.

@@ -30,10 +30,10 @@ Die lokale Bereitstellung über die Console sendet LLM-Anfragen nur an den von I
 
 Bei aktivierter LLM-Integration stellt die NetApp Console lokale Bereitstellung diese Funktionen über den Console Assistant bereit:
 
-* *Storage Provisionierung* Beschreibung der Workload-Anforderungen in einfacher Sprache. Console local deployment empfiehlt einen Plan aus Ihren Storage-Klassen. Sie entscheiden, ob Sie das Volume vor seiner Erstellung überprüfen oder die Änderung ausführen lassen.
-* *Kennzahlen und Analysen* Fragen zu Speicherkapazität, Leistung und anderen unterstützten Kennzahlen im aktuellen Flottenstatus sind möglich. Diese Funktion ist schreibgeschützt.
-* *ONTAP Verwaltung* Der Assistent kann unterstützte Verwaltungsvorgänge auf registrierten ONTAP Systemen anzeigen oder durchführen.
-* *Suche und Anleitung* Es können Fragen zur Speicherumgebung oder zur ONTAP Administration gestellt werden. Die lokale NetApp Console-Bereitstellung liefert kontextbezogene Antworten aus der Dokumentation und dem aktuellen Flottenstatus.
+* *Storage Provisionierung*: Die Anforderungen an die Workload lassen sich in einfacher Sprache beschreiben. Das lokale Console Deployment empfiehlt einen Plan aus Ihren Storage Klassen. Sie entscheiden, ob Sie das Volume vor seiner Erstellung prüfen oder die Änderung ausführen lassen.
+* *Metriken und Analysen*: Fragen zur Storage Kapazität, Performance und anderen unterstützten Metriken im aktuellen Status Ihrer Storage-Umgebung. Diese Funktion ist schreibgeschützt.
+* *ONTAP Verwaltung*: Der Assistent kann unterstützte Verwaltungsvorgänge auf registrierten ONTAP Systemen anzeigen oder durchführen.
+* *Suche und Anleitung*: Mit dieser Funktion können Sie Fragen zu Ihrer Storage-Umgebung oder zur ONTAP Administration stellen. Das lokale Console Deployment gibt kontextbezogene Antworten aus der Dokumentation und dem aktuellen Status der Storage-Umgebung zurück.
 
 
 
