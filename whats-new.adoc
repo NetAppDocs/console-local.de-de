@@ -207,7 +207,7 @@ Sie können nun die Warngruppen prüfen, die sich direkt auf der Startseite der 
 
 ==== ONTAP Upgrades planen und überwachen
 
-Sie können jetzt im Dashboard „Upgrades“ die Upgrade-Bereitschaft in der gesamten Storage-Umgebung, die CVE-Exposition und die Verteilung der ONTAP Versionen anzeigen sowie Upgrades für einzelne Systeme mit automatisierten Vorab- und Nachprüfungen planen. Sie können laufende Upgrades verfolgen und den Upgrade-Verlauf in Ihrer gesamten Storage-Umgebung überprüfen. ONTAP Upgrades sind eine Technologievorschau in NetApp Console local deployment. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Informationen zu ONTAP Upgrades"^] und https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["Informationen zu Monitoring-Upgrades"^].
+Sie können jetzt die Upgrade-Bereitschaft in der gesamten Storage-Umgebung, die CVE-Exponierung und die Verteilung der ONTAP Versionen im Dashboard Upgrades anzeigen sowie Upgrades für bis zu 10 Systeme parallel mit automatisierten Vor- und Nachprüfungen planen. Laufende Upgrades lassen sich nachverfolgen, und der Upgrade-Verlauf in Ihrer gesamten Storage-Umgebung lässt sich überprüfen. ONTAP Upgrades sind eine Technologievorschau im lokalen NetApp Console Deployment. https://docs.netapp.com/us-en/console-local/concept-ontap-upgrades.html["Informationen zu ONTAP Upgrades"^] und https://docs.netapp.com/us-en/console-local/task-ontap-upgrades-monitor.html["Informationen zu Monitoring-Upgrades"^].
 
 
 

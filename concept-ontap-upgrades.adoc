@@ -26,6 +26,7 @@ Mit ONTAP Upgrades im lokalen Deployment von Console können Sie Folgendes tun:
 * Übersicht über die ONTAP Versionsverteilung und die Upgrade-Bereitschaft aller Systeme in Ihrer Storage-Umgebung.
 * Identifizierung der Systeme, die bekannten Sicherheitslücken (CVEs) ausgesetzt sind, sowie der Anzahl betroffener Systeme oder Storage-Umgebungen.
 * Vor dem Upgrade sollte für jedes System die Upgrade-Bereitschaft geprüft und etwaige Blocker behoben werden.
+* Ein oder mehrere Systeme können gleichzeitig aktualisiert werden, wobei bis zu 10 Systemaktualisierungen parallel möglich sind.
 * Den Status laufender Upgrades und die Upgrade-Historie können Sie nachverfolgen.
 
 

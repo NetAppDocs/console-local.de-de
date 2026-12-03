@@ -76,26 +76,26 @@ NOTE: Ein gesperrtes System kann erst dann für ein Upgrade ausgewählt werden, 
 
 
 
-[[upgrade-a-single-system]]
-== Upgrade eines einzelnen Systems
+[[upgrade-one-or-more-systems]]
+== Aktualisieren eines oder mehrerer Systeme
 
-Ein einzelnes System lässt sich direkt über die Registerkarte „Bereitschaft“ aktualisieren.
+Direkte Upgrades eines oder mehrerer Systeme sind über die Registerkarte „Bereitschaft“ möglich. Sie können bis zu 10 Systemaktualisierungen parallel durchführen.
 
 .Schritte
 . Die Auswahl erfolgt unter *Storage > Fleets*.
 . Die Auswahl erfolgt über *Upgrades > ONTAP Inventory*.
 . Anschließend erfolgt die Auswahl der Registerkarte *Readiness*.
-. Für das System, das aktualisiert werden soll, erfolgt die Auswahl der gewünschten *Zielversion*. Die empfohlene Version ist standardmäßig ausgewählt.
+. Für jedes System, das aktualisiert werden soll, erfolgt die Auswahl der gewünschten *Zielversion*. Die empfohlene Version ist standardmäßig ausgewählt.
 +
 
 TIP: Mit *Vorteile anzeigen* lassen sich die Zielversionsoptionen detaillierter vergleichen. Das Bedienfeld zeigt eine Zusammenfassung der Highlights jeder Version sowie eine Registerkarte *Auswirkungen auf Sicherheitslücken*, die anzeigt, welche Risiken durch die jeweilige Version behoben werden, plus eine Schaltfläche *Upgrade planen*, sodass sich direkt im selben Bedienfeld eine Version auswählen und die Planung starten lässt.
 
-. Das Kontrollkästchen für das System auswählen.
+. Für jedes System, das aktualisiert werden soll, ist das entsprechende Kontrollkästchen zu aktivieren.
 . Die Option *Plan upgrade* ist auszuwählen.
-. Das lokale Console Deployment führt eine Vorabprüfung für die ausgewählte Zielversion durch und öffnet ein Fenster mit den Ergebnissen.
+. Die lokale Console Deployment führt eine Vorabprüfung für die ausgewählten Systeme aus und öffnet ein Fenster mit den Ergebnissen.
 +
 ** Wenn keine Probleme gefunden werden, kann *Upgrade* ausgewählt werden.
-** Wenn Warnungen gefunden werden, sollten jede Warnung sowie die betroffenen Knoten und der Auswirkungsbereich überprüft werden. Anschließend kann zum Fortfahren *Upgrade mit Warnungen* oder zum Abbrechen und zum vorherigen Beheben der Warnungen *Schließen* ausgewählt werden.
+** Werden Warnungen gefunden, empfiehlt sich eine Prüfung der einzelnen Warnungen, des jeweiligen Systems, der betroffenen Knoten und des Auswirkungsbereichs; anschließend kann mit *Upgrade with warnings* fortgefahren werden, oder mit *Close* kann abgebrochen werden, um die Warnungen zunächst zu beheben.
 +
 
 NOTE: Gesperrte Systeme können überhaupt nicht für ein Upgrade ausgewählt werden, sodass bei der Vorabprüfung in diesem Schritt nur Warnungen, nicht aber Blocker angezeigt werden. Ein System wird erst auswählbar, wenn seine Blocker behoben sind. <<review-upgrade-readiness,Mehr erfahren>>.
@@ -103,8 +103,16 @@ NOTE: Gesperrte Systeme können überhaupt nicht für ein Upgrade ausgewählt we
 
 
 . Auf der Seite *Image hochladen* kann optional der Standard-*Upgrade-Name* bearbeitet werden.
-. Unter *ONTAP images* ist die URL eines selbst gehosteten Images für die Zielversion des Systems anzugeben. Falls für die Image-Quelle eine Authentifizierung erforderlich ist, ist *Image source authentication* zu aktivieren, und die Anmeldeinformationen sind anzugeben.
-. *Weiter* auswählen.
++
+
+NOTE: Vor dem Upgrade müssen Sie die Replikation, SnapMirror und Applikationsabhängigkeiten überprüfen.
+
+. Unter *ONTAP images* ist für jedes System eine URL für ein selbst gehostetes ONTAP Image erforderlich. Die URL muss eine .tgz-Datei sein. Wenn für die Imagequelle eine Authentifizierung erforderlich ist, ist *Image source authentication* zu aktivieren, und die entsprechenden Anmeldedaten sind anzugeben.
++
+
+NOTE: Vorhandene Images mit demselben Namen werden beim Upgrade überschrieben. Wenn mehrere Systeme aktualisiert werden und eine Imagequelle unterschiedliche Anmeldeinformationen erfordert, ist für diese Systeme ein separates Upgrade erforderlich.
+
+. Mit *Weiter* gelangen Sie zum Schritt *Überprüfen*.
 
 
 Der Fortschritt des Upgrades lässt sich auf der Registerkarte *Upgrade läuft* verfolgen <<monitor-upgrades-in-progress,Informationen zur Überwachung laufender Aktualisierungen>>.
