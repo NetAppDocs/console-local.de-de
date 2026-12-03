@@ -54,7 +54,7 @@ NOTE: Sie haben das Wartungspasswort bei der Bereitstellung der OVA festgelegt. 
 Zum Überprüfen und Anwenden der neuen Version durch die Managementplattform ist das Herunterladen der Upgrade-ISO-Datei erforderlich.
 
 .Schritte
-. Die Console ISO für das lokale Deployment kann von der https://mysupport.netapp.com/site/products/all/details/cloud-manager/downloads-tab["NetApp Support Site"^]heruntergeladen werden.
+. Die Console ISO für das lokale Deployment kann von der https://mysupport.netapp.com/site/products/all/details/ncl/downloads-tab["NetApp Support Site"^]heruntergeladen werden.
 
 
 
