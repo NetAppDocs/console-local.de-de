@@ -23,14 +23,14 @@ Inventory ist in erster Linie ein Informations- und Diagnosearbeitsbereich. In I
 [[access-inventory]]
 == Inventarzugriff
 
-Auf *Inventar* kann in mehreren Bereichen der lokalen NetApp Console-Bereitstellung zugegriffen werden, darunter:
+*Inventory* lässt sich über *Storage > Fleets > Inventory* öffnen. Mit dem Filter *Fleet* lässt sich eine einzelne Storage-Umgebung oder alle Storage-Umgebungen anzeigen.
+
+Sie können *Inventory* auch aus mehreren anderen Bereichen von Console local deployment öffnen, darunter:
 
 * Die Startseite
 * Flottenübersichtsseiten
 * Flottenzustandskarten und zugehörige Bestandsansichten
 
-
-Je nachdem, wo Sie *Inventar* aufrufen, kann der angezeigte Umfang auf Organisationsebene oder Flottenebene liegen.
 
 
 

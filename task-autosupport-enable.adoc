@@ -29,9 +29,10 @@ Superadmin oder Console Operations-Administrator. link:reference-iam-console-ope
 
 
 .Schritte
-. Unter *Administration > Console* ist die Seite „Systemkonfigurationen“ verfügbar.
-. Mit *Bearbeiten* auf der Kachel *AutoSupport Meldungen* öffnet sich die Konfigurationsseite für AutoSupport.
+. Die Auswahl erfolgt über *Administration > Console > Konfiguration*.
+. Auf der Seite *Systemkonfigurationen* können Sie auf der Kachel *AutoSupport* die Option *Bearbeiten* auswählen, um die Seite *Konfigurieren von AutoSupport* zu öffnen.
 . Die AutoSupport Einstellungen werden überprüft.
 . Zum Ändern der Einstellungen können Sie das Kästchen für die Aktivierung von AutoSupport Nachrichten oder den Tag und die Uhrzeit für deren Versand aktualisieren.
 . Mit *Speichern* speichern Sie die AutoSupport Konfiguration.
+. Zum Deaktivieren von AutoSupport Meldungen ist auf der Kachel *AutoSupport* *Löschen* und anschließend in der Bestätigung erneut *Löschen* auszuwählen. Dadurch werden AutoSupport Meldungen deaktiviert und der wöchentliche Zeitplan gelöscht.
 

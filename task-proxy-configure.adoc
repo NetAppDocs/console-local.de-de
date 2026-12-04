@@ -44,13 +44,12 @@ Für die Planung der ausgehenden Konnektivität für das lokale Console Deployme
 So lässt sich der ausgehende Internetverkehr des lokalen Console Deployment über den Proxyserver Ihres Unternehmens leiten, um Netzwerkrichtlinien zu erfüllen, die einen Zugriff über einen Proxyserver erfordern.
 
 .Schritte
-. *Administration > Konsole* auswählen.
-. Auf der Seite *System configurations* erfolgt die Auswahl von *Edit* in der Kachel *Proxy*.
+. Die Auswahl erfolgt über *Administration > Console > Konfiguration*.
+. Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Konfigurieren* auf der Kachel *Proxy*.
 . Auswahl eines Proxy-Typs. Zur Auswahl stehen die Typen explizit und transparent. Der gewählte Typ bestimmt die nachfolgenden Konfigurationsschritte.
 . Wenn Sie als Proxy-Typ expliziten Proxy ausgewählt haben:
 +
-.. Die Option *Proxy aktivieren* auswählen.
-.. HTTP-Proxyserver und Port angeben.
+.. Angabe von Netzwerkproxy und Port.
 .. Sofern der Proxyserver dies erfordert, können Sie eine Zertifikatsdatei im PEM-Format hochladen.
 .. Falls der Server eine Basisauthentifizierung erfordert, werden Benutzername und Passwort benötigt.
 +
@@ -72,7 +71,7 @@ Zum Beispiel: netapp%92proxy
 .. Für den transparenten Proxyserver können Sie eine Zertifikatsdatei im PEM-Format hochladen.
 
 
-. *Speichern* auswählen.
+. *Konfigurieren* auswählen.
 
 
 
@@ -85,8 +84,8 @@ Der Internetzugang des lokalen Console Deployment sowie die AutoSupport Delivery
 Wenn sich die Proxy-Konfiguration Ihres Netzwerks ändert, verliert Ihre lokale Console Deployment möglicherweise den Zugang zum Internet und kann keine AutoSupport Nachrichten mehr senden. Beispielsweise könnte jemand das Passwort für den Proxyserver ändern oder das Zertifikat aktualisieren.
 
 .Schritte
-. *Administration > Konsole* auswählen.
-. Auf der Seite *System configurations* erfolgt die Auswahl von *Edit* in der Kachel *Proxy*.
-. Der Proxy-Typ, die Serveradresse, der Port oder die Details zur Authentifizierung werden bei Bedarf aktualisiert.
+. Die Auswahl erfolgt über *Administration > Console > Konfiguration*.
+. Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Bearbeiten* in der Kachel *Proxy*.
+. Bei Bedarf lassen sich Proxy-Typ, Netzwerk-Proxy, Port oder Details zur Authentifizierung aktualisieren.
 . *Speichern* auswählen, um die Änderungen zu übernehmen.
 

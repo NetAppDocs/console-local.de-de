@@ -216,7 +216,7 @@ image:screenshot-alerts-analyze.png["Alarmdetails anzeigen und zum Workload Anal
 Die Warnmeldungenliste in der lokalen NetApp Console-Bereitstellung kann für eine Offline-Analyse oder Berichterstellung in eine CSV-Datei exportiert werden. Der Export spiegelt den aktuellen Geltungsbereich (Organisation oder Flotte), den Suchtext und die Filter wider.
 
 .Schritte
-. Wählen Sie *Health > Warnungen* und dann die Registerkarte *Warnungen* aus.
+. Die Auswahl erfolgt über *Health > Warnungen > Übersicht* und anschließend über die Registerkarte *Warnungen*.
 . Den Umfang (Organisation oder Flotte) festlegen und alle gewünschten Filter oder Suchtexte anwenden, die in den Export einbezogen werden sollen.
 . Das Download-Symbol ermöglicht den Export der Warnmeldungsliste in eine CSV-Datei.
 

@@ -808,11 +808,9 @@
   <block id="06587e130f2573d73d4c83b07927ac0a" category="summary">Die Bestandsverwaltung dient zur Überwachung des Flottenzustands und zur Untersuchung der Speicherressourcen in der lokalen Bereitstellung der NetApp Console.</block>
   <block id="e56474be30ef1a35f6e451dfc589e00a" category="doc">Flotten mithilfe des Inventars in der lokalen NetApp Console-Bereitstellung überwachen</block>
   <block id="5e1ae8951678fa66ac9ad0234257477f" category="section-title">Inventarzugriff</block>
-  <block id="6eefe6ec902f2dd4b60f82062bd3d595" category="paragraph">Auf *Inventar* kann in mehreren Bereichen der lokalen NetApp Console-Bereitstellung zugegriffen werden, darunter:</block>
   <block id="053344bd7bfa9504698192aed30ee67f" category="list-text">Die Startseite</block>
   <block id="8f2dbb67d4204ea53303d86e5e75da25" category="list-text">Flottenübersichtsseiten</block>
   <block id="8587734e760fdaa43d1c5a4b8281b6fe" category="list-text">Flottenzustandskarten und zugehörige Bestandsansichten</block>
-  <block id="6c7e3469a42cee98a00b34a53b670e03" category="paragraph">Je nachdem, wo Sie *Inventar* aufrufen, kann der angezeigte Umfang auf Organisationsebene oder Flottenebene liegen.</block>
   <block id="25257a9223fd29d78403aead226f8849" category="section-title">Inventaransichten</block>
   <block id="0ff92b7c7f54997022764e54ba8045f0" category="paragraph">*Inventory* bietet verschiedene Ansichten, die bei der Analyse unterschiedlicher Aspekte Ihrer Storage-Umgebung unterstützen.</block>
   <block id="5fa8031bf6eb0c775e31c6abbbe4eecd" category="list-text">Kapazitätsauslastung anzeigen und Systeme, Volumes sowie andere Speicherobjekte identifizieren, die Speicherressourcen verbrauchen.</block>
@@ -1909,7 +1907,6 @@
   <block id="caf31aad62e1cb6818026d94f0cddefc" category="list-text">Geben Sie den Zeitraum ein, in dem die Warnung ausgelöst wurde, und wählen Sie dann *Analysieren*, um die Analyseergebnisse anzuzeigen. <block ref="8abfd8e6ef83a7a1339d62c46936fd02" category="inline-link-macro-rx"></block></block>
   <block id="b5476a3332991d6422e9463b2f6caccf" category="section-title">Benachrichtigungen als CSV exportieren</block>
   <block id="8b31001f30769b4338db3f44bc924eb7" category="paragraph">Die Warnmeldungenliste in der lokalen NetApp Console-Bereitstellung kann für eine Offline-Analyse oder Berichterstellung in eine CSV-Datei exportiert werden. Der Export spiegelt den aktuellen Geltungsbereich (Organisation oder Flotte), den Suchtext und die Filter wider.</block>
-  <block id="1d95ecbe14ee47d67e205ee33e36a686" category="list-text">Wählen Sie *Health &gt; Warnungen* und dann die Registerkarte *Warnungen* aus.</block>
   <block id="d6cc7ecaf99ebedc1619694f02484ed1" category="list-text">Den Umfang (Organisation oder Flotte) festlegen und alle gewünschten Filter oder Suchtexte anwenden, die in den Export einbezogen werden sollen.</block>
   <block id="e63999cd2f19bd68b28ba52d45cdb298" category="list-text">Das Download-Symbol ermöglicht den Export der Warnmeldungsliste in eine CSV-Datei.</block>
   <block id="59dc8bb89584be10cae9ffbd4a839df8" category="summary">Das Kapazitäts- und Snapshot-Wachstum eines Volumes kann mithilfe des Workload Analyzers untersucht werden, um physischen Speicherplatz, Speichereffizienz und Trends bei der Snapshot-Reserve nachzuvollziehen.</block>
@@ -2000,9 +1997,6 @@
   <block id="5ed73c40c759e235b6776aafe3813777" category="paragraph">Nachdem Benachrichtigungskanäle eingerichtet wurden, lassen sich Benachrichtigungsregeln konfigurieren und verschiedenen Kanälen zuweisen. <block ref="7300cc03ff3e804a2fad02a3adcfe081" category="inline-link-macro-rx"></block>.</block>
   <block id="520bcdd4e9c97f976d806d169b2c92c7" category="section-title">E-Mail-Server konfigurieren</block>
   <block id="52ac57e0f953eeb5df6e0ab4a90de365" category="paragraph">Wenn ein E-Mail-Server konfiguriert ist, sendet Console local deployment Benachrichtigungen, Warnungen und Benutzereinladungen darüber. Console local deployment unterstützt SMTP-E-Mail-Server, die entweder Ihr bestehender Unternehmens-E-Mail-Server oder ein E-Mail-Dienst eines Drittanbieters sein können.</block>
-  <block id="e0b35a2102d6acbde6cc6c48c907a9cc" category="list-text">*Administration &gt; Konsole* auswählen.</block>
-  <block id="62b62e1ea6d89dd39354ef8d48d8eb85" category="list-text">*Konfiguration* öffnet die Seite „Systemkonfigurationen“.</block>
-  <block id="53b0b3180c8d1b71f5bf25972bf2bd21" category="list-text">Im Abschnitt *E-Mail-Server* auf *Konfigurieren* auswählen.</block>
   <block id="5b466741240128b49568655d40d4fa0f" category="list-text">Geben Sie die Verbindungsdetails für Ihren E-Mail-Server ein:</block>
   <block id="f46d7dd63b2a152a1cc8571ad0dc9aa4" category="list-text">Einen Absendernamen und eine Absender-E-Mail-Adresse hinzufügen.</block>
   <block id="161cd7899d5d1b9041ea920ea8b157f8" category="list-text">Der *SMTP-Host*: Hostname oder IP-Adresse Ihres SMTP-Servers. Bei mehreren Servern ist der primäre anzugeben.</block>
@@ -2019,7 +2013,6 @@
   <block id="6a254a34bb4844c3f68630aa0250b116" category="section-title">Einen Webhook konfigurieren</block>
   <block id="40654a9753bb71b1c30d40fe1fcb0377" category="paragraph">Nachdem ein Webhook erstellt wurde, können Benutzer mit der Rolle Storage admin diesen bestimmten Alarmregeln zuweisen. Beispielsweise ist es möglich, kritische Alarme per E-Mail zu versenden, während alle Alarme über einen Webhook an ein Drittanbieter-Überwachungstool weitergeleitet werden.</block>
   <block id="c76ed5bb2c235cb306a09b26dd9c4d3b" category="paragraph">Es sollte bestätigt werden, dass die lokale Console-Bereitstellung die empfangende Anwendung über das Netzwerk erreichen kann, und die Endpunkt-URL, die HTTP-Methode sowie alle von dieser Anwendung benötigten Authentifizierungs- oder Zertifikatsdetails sollten erfasst werden.</block>
-  <block id="932e8d77de28ff9bd7d0da9a495ef9af" category="list-text">Im Abschnitt *Webhook-Integration* auf *Konfigurieren* auswählen.</block>
   <block id="4a36456d1fa99ad38c72dfb91c86863b" category="list-text">Geben Sie die erforderlichen Details für den Webhook ein:</block>
   <block id="b4daad23334b6e013506d0fa4d94c56c" category="list-text">Ein beschreibender Name für den Webhook.</block>
   <block id="d426db0290c87b64679b95c913ab1863" category="list-text">Die von der empfangenden Anwendung bereitgestellte Endpoint-URL.</block>
@@ -4887,8 +4880,6 @@
   <block id="0ee43194a9fd0db0cd832caba2ccb8be" category="inline-link-macro">Informationen zum manuellen Senden von Protokolldateien, um sie mit dem NetApp Support zu teilen</block>
   <block id="12f583767ed477531fadae4052fd6356" category="paragraph">Sie können bei Bedarf auch manuell AutoSupport Nachrichten senden. <block ref="16d9b6f5f536d173eab47f292623aa96" category="inline-link-macro-rx"></block>.</block>
   <block id="bc26d96eac07f25559a4b39fade9a9da" category="admonition">Das lokale Deployment von Console aktiviert AutoSupport automatisch. Mit dieser Aufgabe können Sie die Konfiguration überprüfen oder ändern, wann Nachrichten gesendet werden.</block>
-  <block id="820e2401cd628a6dc49063b80fcfc944" category="list-text">Unter *Administration &gt; Console* ist die Seite „Systemkonfigurationen“ verfügbar.</block>
-  <block id="ae710cf7d300d59bd5d3056f35631fd6" category="list-text">Mit *Bearbeiten* auf der Kachel *AutoSupport Meldungen* öffnet sich die Konfigurationsseite für AutoSupport.</block>
   <block id="bb6270ca8f40cd04fa4cabae76a7185b" category="list-text">Die AutoSupport Einstellungen werden überprüft.</block>
   <block id="b8ebf6711f4de47683d6355e5000d8d2" category="list-text">Zum Ändern der Einstellungen können Sie das Kästchen für die Aktivierung von AutoSupport Nachrichten oder den Tag und die Uhrzeit für deren Versand aktualisieren.</block>
   <block id="c0b8a1574b3725119a11b1b72beb959a" category="list-text">Mit *Speichern* speichern Sie die AutoSupport Konfiguration.</block>
@@ -4974,8 +4965,6 @@
   <block id="016c9e726d8d0f0f2fb824d2f7a070c0" category="paragraph">Webhooks können auch Revisionsprotokolle empfangen <block ref="d2e0a3d8152d248f898f879b31e346e5" category="inline-link-macro-rx"></block>.</block>
   <block id="4113de2531ea56cfe9b60b237819e58c" category="admonition">Das lokale Console Deployment erzwingt keine Zugriffskontrolle für Webhook-Endpunkte. Jeder Benutzer oder jedes System, das die Endpunkt-URL erreichen kann, erhält die Warn- oder Revisionsdaten. Die empfangende Applikation sollte den Zugriff mithilfe ihrer eigenen Zugriffskontrollen auf autorisierte Benutzer beschränken.</block>
   <block id="f13546ccf9cd2bcfb88ee0f6efa6c874" category="paragraph">Webhook-Zugangsdaten wie Authentifizierungsheader und Token werden im Secrets Vault des Console lokalen Deployments gespeichert. Nur Benutzer mit der Rolle „Super admin“ oder „Organization admin“ können die Werte der Zugangsdaten einsehen; andere Rollen sehen nur den Webhook-Namen, den Endpunkt und den Delivery-Status. Die Rotation einer Webhook-Zugangsdaten ist eine manuelle, vom Administrator initiierte Aktion, das Console lokale Deployment rotiert Zugangsdaten nicht automatisch.</block>
-  <block id="e9e08b839bc6adaf1efbfcf9835695ce" category="list-text">*Beschreibung*: Wofür der Webhook verwendet wird, z. B. für die Weiterleitung von Benachrichtigungen oder von Revisionsprotokollen.</block>
-  <block id="ccef0630b9f66d8df2f559be3f13652a" category="paragraph">Jeder konfigurierte Webhook zeigt den Zeitpunkt der letzten erfolgreichen Delivery, den letzten Fehler mit einer Fehlerzusammenfassung und die Erfolgsrate der Deliverys in den letzten 24 Stunden an, sodass Sie bestätigen können, dass ein Webhook funktioniert, ohne die Konfigurationsseite verlassen zu müssen.</block>
   <block id="148b41bd458b5a309a4fdd578a74a415" category="paragraph">Durch das Aktualisieren des Endpunkts, des Zertifikats, der Header oder des Formats eines Webhooks erhält die empfangende Applikation weiterhin Revisionsprotokolle.</block>
   <block id="ca5c197cd7d8a29e70b62eb6148b06ee" category="list-text">Am Ende der Zeile für den Webhook erfolgt die Auswahl des Menüs *...* und anschließend von *Ziel bearbeiten*.</block>
   <block id="6483489cea9a5e4874949c5deb05478a" category="list-text">Sie haben die Möglichkeit, die Endpunkt-URL, das Zertifikat, die Header oder das Format zu ändern.</block>
@@ -5243,7 +5232,6 @@
   <block id="bb405ba652d0d1a2ee9da13cad2212af" category="paragraph">Sie können in der Console eine Zertifikatsignierungsanforderung (CSR) erstellen oder ein vorhandenes, von einer Zertifizierungsstelle signiertes Zertifikat installieren.</block>
   <block id="c78e638bcf0018fb4621874e247f81e5" category="section-title">Erstellung einer CSR und Installation eines CA-signierten Zertifikats</block>
   <block id="4fbaadd85fbc518c089ec4947c683c68" category="paragraph">Wenn in der Console eine certificate signing request (CSR) generiert wird, speichert diese das Schlüsselpaar im lokalen Deployment der Console und ruft den privaten Schlüssel beim Installieren des Zertifikats ab.</block>
-  <block id="8a0af1884ceca11591a68df35f8301a0" category="list-text">Auf der Seite *Konfiguration* erfolgt die Auswahl von *Bearbeiten* in der Kachel *Zertifikat*.</block>
   <block id="7b0d4c807c96efe64fe9e2f153bf157f" category="list-text">Auf der Seite *Sicherheitszertifikat konfigurieren* folgt die Eingabe des Hostnamens oder DNS des lokalen Deployment-Hosts der Console (sein Common Name); anschließend wird *CSR generieren* ausgewählt.</block>
   <block id="b3c05dd8a4c3f6c88f019657a79fed51" category="paragraph">Die Console zeigt eine Zertifikatsignierungsanforderung an.</block>
   <block id="b8f30cb8519b769ff7f46573bd898cb2" category="list-text">Der CSR dient dazu, eine Zertifikatsanforderung an eine CA zu senden.</block>
@@ -5259,7 +5247,6 @@
   <block id="9cffd816b9e9fb7ae773568721480953" category="list-text">Die Schritte in <block ref="a64b7311c112ce7514ed8cc1d84856e0" category="inline-xref-macro-rx"></block> oder <block ref="d937f292002440c9fb46cc5c8a1034ec" category="inline-xref-macro-rx"></block> sind zu befolgen.</block>
   <block id="49c0f39343668c71b712a091bc336528" category="section-title">Details zum CA-signierten Zertifikat</block>
   <block id="c5804492e3f80d61627e61ba1b745ecb" category="paragraph">Sie können die Details des CA-signierten Zertifikats einsehen, um das Ablaufdatum und andere relevante Informationen zu überprüfen.</block>
-  <block id="d616915579515ba611c74b97bd87a131" category="list-text">Auf der Seite *Konfiguration* erfolgt die Auswahl von *Ansicht* in der Kachel *Zertifikat*.</block>
   <block id="4cce1feb59fb7acbc059ad71c9f7d0c3" category="summary">Die Installation des lokalen Deployment von NetApp Console in VMware vCenter erfolgt durch Bereitstellen der OVA von einem lokalen System oder aus einer Inhaltsbibliothek.</block>
   <block id="8134d1223459058f211e5a6511aa4c3d" category="doc">Installation des lokalen Deployments von NetApp Console aus einer OVA-Datei in VMware vCenter</block>
   <block id="4ca23535cdb5307fc6f8ddcb4c08ee80" category="paragraph">Das lokale Deployment von NetApp Console in VMware vCenter ermöglicht, dass Speicherverwaltungsvorgänge innerhalb der Infrastruktur Ihres Unternehmens verbleiben.</block>
@@ -5477,11 +5464,8 @@
   <block id="d161c1aa38fabc3fa35ff46142dd493c" category="list-text">Transparente Proxyserver</block>
   <block id="20c50b1303f46b849a5d667d9db392e2" category="list-text">Explizite Proxyserver</block>
   <block id="80fd6217f4dc844237ffec0bfb0d419a" category="paragraph">So lässt sich der ausgehende Internetverkehr des lokalen Console Deployment über den Proxyserver Ihres Unternehmens leiten, um Netzwerkrichtlinien zu erfüllen, die einen Zugriff über einen Proxyserver erfordern.</block>
-  <block id="4b5dc5bfda11b03a7ad45c5736449130" category="list-text">Auf der Seite *System configurations* erfolgt die Auswahl von *Edit* in der Kachel *Proxy*.</block>
   <block id="479d6bcd2a194e5b11592b74d8011868" category="list-text">Auswahl eines Proxy-Typs. Zur Auswahl stehen die Typen explizit und transparent. Der gewählte Typ bestimmt die nachfolgenden Konfigurationsschritte.</block>
   <block id="f0440f65a65876fb5efcc18a80268319" category="list-text">Wenn Sie als Proxy-Typ expliziten Proxy ausgewählt haben:</block>
-  <block id="dabc8d2c79f6529ca393b4b3d4f75805" category="list-text">Die Option *Proxy aktivieren* auswählen.</block>
-  <block id="434e285b9f68e201d6349ad600cd38ad" category="list-text">HTTP-Proxyserver und Port angeben.</block>
   <block id="3eb6820c57a71b9639c0b19f4b90b622" category="list-text">Sofern der Proxyserver dies erfordert, können Sie eine Zertifikatsdatei im PEM-Format hochladen.</block>
   <block id="171f8a49eb979bf28bd9fc46b3995e2e" category="list-text">Falls der Server eine Basisauthentifizierung erfordert, werden Benutzername und Passwort benötigt.</block>
   <block id="80bba58d673fb4fcbcf926f928bf80c7" category="list-text">Bei einem Domänenbenutzer erfolgt die Eingabe des ASCII-Codes für \ wie folgt: domain-name%92user-name</block>
@@ -5490,7 +5474,6 @@
   <block id="519475341c147daf5e8caabf3e90f66d" category="list-text">Für den transparenten Proxyserver können Sie eine Zertifikatsdatei im PEM-Format hochladen.</block>
   <block id="9f4e240a79fd8d5f792046baf3a7e4bc" category="section-title">Aktualisierung des Proxyservers, der für das lokale Console Deployment verwendet wird</block>
   <block id="1ba0131e464bb2a4506d68c5c4ca9a79" category="paragraph">Der Internetzugang des lokalen Console Deployment sowie die AutoSupport Delivery bleiben auch bei Änderungen der Proxy-Einstellungen erhalten, wenn die Konfiguration an Ihr Netzwerk angepasst wird.</block>
-  <block id="4c77e98918d6d304ad23355ad01f917e" category="list-text">Der Proxy-Typ, die Serveradresse, der Port oder die Details zur Authentifizierung werden bei Bedarf aktualisiert.</block>
   <block id="75b01958c6e05268ce4d2df4330a0a23" category="list-text">*Speichern* auswählen, um die Änderungen zu übernehmen.</block>
   <block id="ac805856cd521af8945374201df6d649" category="summary">Die lokale Deployment von NetApp Console umfasst die Installation der Software, die Erstellung Ihres Unternehmens, die Konfiguration von Integrationen und die Einrichtung von Datenservices.</block>
   <block id="442c2b34db4d1c752dc611d257205940" category="doc">Schnellstart für die Einrichtung des lokalen Deployment von NetApp Console</block>
@@ -5761,4 +5744,20 @@
   <block id="217b721941aec82a600bd6e06b9e20ef" category="list-text">Die Systeme, die sich bereits im lokalen Deployment in Console befinden, plus die Systeme, die Sie migrieren, müssen unter dem Grenzwert für die Größe Ihres Deployment liegen: weniger als 10 für Small, weniger als 40 für Medium und weniger als 80 für Large (Preview). <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
   <block id="23cf51760a45ebc873219b09609e6189" category="paragraph">Es muss sichergestellt sein, dass die Systeme, die sich bereits im Console local deployment befinden, zusammen mit den Systemen, die Sie zur Migration auswählen, unter dem Grenzwert für Ihre Deployment-Größe liegen: weniger als 10 für Small, weniger als 40 für Medium und weniger als 80 für Large (Preview). <block ref="637dfa89eee0cf5960569d0cfc4074e4" category="inline-link-macro-rx"></block>.</block>
   <block id="30ef76c3ee7e72f7113b13f10b5abf51" category="list-text">Auf der Seite *Review and validate resources* wird jeder Abschnitt überprüft und die Auswahl bei Bedarf aktualisiert. Standardmäßig wählt Console local deployment alle geeigneten Ressourcen aus. Wenn die bereits in Console local deployment vorhandenen Systeme zusammen mit den von Ihnen ausgewählten Systemen die Grenze für Ihre Deployment Größe erreichen, wird im Abschnitt *Clusters* ein Fehler angezeigt, und *Validate* sowie *Next* werden blockiert. Das Kästchen für Cluster muss deaktiviert werden, bis die Gesamtzahl unter dem Grenzwert liegt; anschließend ist *Validate* auszuwählen.</block>
+  <block id="0fc9278ea68e2fab643b9987600caed5" category="paragraph">*Inventory* lässt sich über *Storage &gt; Fleets &gt; Inventory* öffnen. Mit dem Filter *Fleet* lässt sich eine einzelne Storage-Umgebung oder alle Storage-Umgebungen anzeigen.</block>
+  <block id="48f86d7259ba5f8b09ddc23e76fd28fb" category="paragraph">Sie können *Inventory* auch aus mehreren anderen Bereichen von Console local deployment öffnen, darunter:</block>
+  <block id="9a9c6a4512e8e21f6234a522529fda0e" category="list-text">Die Auswahl erfolgt über *Health &gt; Warnungen &gt; Übersicht* und anschließend über die Registerkarte *Warnungen*.</block>
+  <block id="54f88a1e0f77b451b987e349f1f928db" category="list-text">Die Auswahl erfolgt über *Administration &gt; Console &gt; Konfiguration*.</block>
+  <block id="6c4c19f9c6b5a876d1d22d6006932782" category="list-text">Auf der Seite *Systemkonfigurationen* können Sie auf der Kachel *AutoSupport* die Option *Bearbeiten* auswählen, um die Seite *Konfigurieren von AutoSupport* zu öffnen.</block>
+  <block id="3a7588aa245a5d3f75f945a4b3aa9ad9" category="list-text">Zum Deaktivieren von AutoSupport Meldungen ist auf der Kachel *AutoSupport* *Löschen* und anschließend in der Bestätigung erneut *Löschen* auszuwählen. Dadurch werden AutoSupport Meldungen deaktiviert und der wöchentliche Zeitplan gelöscht.</block>
+  <block id="775b4930fb50e980f5070c2db001479a" category="list-text">Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Konfigurieren* auf der Kachel *E-Mail-Server*.</block>
+  <block id="52b45668765ea94b1b530fa13c94bfc8" category="list-text">Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Bearbeiten* auf der Kachel *E-Mail-Server*.</block>
+  <block id="67350c2ec37e255939c92f41e7bcee2d" category="list-text">Auf der Seite *Systemkonfigurationen* wird auf der Kachel *Webhooks* die Option *Konfigurieren* ausgewählt.</block>
+  <block id="42db73a0658b1ec3ef9c072d80224f8f" category="list-text">Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Konfigurieren* auf der Kachel *Sicherheitszertifikat*.</block>
+  <block id="f8f6169f2be8040b72abbef27a6b7015" category="list-text">Auf der Seite *Systemkonfigurationen* kann auf der Kachel *Sicherheitszertifikat* die Option *Zertifikat anzeigen* ausgewählt werden.</block>
+  <block id="0e8db7e22ecd7bf3e8753391fd7b20ba" category="list-text">Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Konfigurieren* auf der Kachel *Proxy*.</block>
+  <block id="24297f3de4a3afefa4835e93a930143b" category="list-text">Angabe von Netzwerkproxy und Port.</block>
+  <block id="c4eb224b20c8201b8b2872700d6ecb90" category="list-text">*Konfigurieren* auswählen.</block>
+  <block id="fd47822c90e3f37a5de782c6f7fa095e" category="list-text">Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Bearbeiten* in der Kachel *Proxy*.</block>
+  <block id="807c886dc9894a46e3d24c59872523a0" category="list-text">Bei Bedarf lassen sich Proxy-Typ, Netzwerk-Proxy, Port oder Details zur Authentifizierung aktualisieren.</block>
 </blocks>

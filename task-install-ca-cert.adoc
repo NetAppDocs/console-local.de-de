@@ -29,8 +29,8 @@ Sie können in der Console eine Zertifikatsignierungsanforderung (CSR) erstellen
 Wenn in der Console eine certificate signing request (CSR) generiert wird, speichert diese das Schlüsselpaar im lokalen Deployment der Console und ruft den privaten Schlüssel beim Installieren des Zertifikats ab.
 
 .Schritte
-. *Administration > Konsole* auswählen.
-. Auf der Seite *Konfiguration* erfolgt die Auswahl von *Bearbeiten* in der Kachel *Zertifikat*.
+. Die Auswahl erfolgt über *Administration > Console > Konfiguration*.
+. Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Konfigurieren* auf der Kachel *Sicherheitszertifikat*.
 . Auf der Seite *Sicherheitszertifikat konfigurieren* folgt die Eingabe des Hostnamens oder DNS des lokalen Deployment-Hosts der Console (sein Common Name); anschließend wird *CSR generieren* ausgewählt.
 +
 Die Console zeigt eine Zertifikatsignierungsanforderung an.
@@ -51,8 +51,8 @@ Es ist sicherzustellen, dass das von Ihnen installierte Zertifikat im Privacy En
 Wenn Sie die CSR außerhalb der Console erstellt haben, müssen Sie bei der Installation das Zertifikat und den extern gespeicherten privaten Schlüssel angeben.
 
 .Schritte
-. *Administration > Konsole* auswählen.
-. Auf der Seite *Konfiguration* erfolgt die Auswahl von *Bearbeiten* in der Kachel *Zertifikat*.
+. Die Auswahl erfolgt über *Administration > Console > Konfiguration*.
+. Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Konfigurieren* auf der Kachel *Sicherheitszertifikat*.
 . Auf der Seite *Sicherheitszertifikat konfigurieren* erfolgt die Auswahl von *CA-signiertes Zertifikat installieren*.
 +
 Es ist sicherzustellen, dass das von Ihnen installierte Zertifikat im Privacy Enhanced Mail (PEM) Base-64-kodierten X.509-Format vorliegt.
@@ -68,8 +68,8 @@ Es ist sicherzustellen, dass das von Ihnen installierte Zertifikat im Privacy En
 Eine Erneuerung des Zertifikats vor seinem Ablauf vermeidet eine Warnung, wenn Benutzer auf das lokale Deployment von NetApp Console zugreifen.
 
 .Schritte
-. *Administration > Konsole* auswählen.
-. Auf der Seite *Konfiguration* erfolgt die Auswahl von *Bearbeiten* in der Kachel *Zertifikat*.
+. Die Auswahl erfolgt über *Administration > Console > Konfiguration*.
+. Auf der Seite *Systemkonfigurationen* erfolgt die Auswahl von *Konfigurieren* auf der Kachel *Sicherheitszertifikat*.
 +
 Details zur Zertifikatsanzeige, einschließlich des Ablaufdatums.
 
@@ -84,8 +84,8 @@ Details zur Zertifikatsanzeige, einschließlich des Ablaufdatums.
 Sie können die Details des CA-signierten Zertifikats einsehen, um das Ablaufdatum und andere relevante Informationen zu überprüfen.
 
 .Schritte
-. *Administration > Konsole* auswählen.
-. Auf der Seite *Konfiguration* erfolgt die Auswahl von *Ansicht* in der Kachel *Zertifikat*.
+. Die Auswahl erfolgt über *Administration > Console > Konfiguration*.
+. Auf der Seite *Systemkonfigurationen* kann auf der Kachel *Sicherheitszertifikat* die Option *Zertifikat anzeigen* ausgewählt werden.
 +
 Details zur Zertifikatsanzeige, einschließlich des Ablaufdatums.
 
