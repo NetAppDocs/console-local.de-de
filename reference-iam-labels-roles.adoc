@@ -42,6 +42,13 @@ Ein Vergleich der Berechtigungen von Label admin und Label user zeigt, wer den L
 3+| *Etikettenkatalog* 
 
 
+| Etikettenkatalog anzeigen  a| 
+Ja
+ a| 
+Ja
+
+
+
 | Label erstellen, bearbeiten oder löschen  a| 
 Ja
  a| 
@@ -50,6 +57,13 @@ Nein
 
 
 3+| *Beschriftungsregeln* 
+
+
+| Kennzeichnungsregeln anzeigen  a| 
+Ja
+ a| 
+Ja
+
 
 
 | Eine Kennzeichnungsregel erstellen, bearbeiten, löschen, aktivieren oder deaktivieren  a| 

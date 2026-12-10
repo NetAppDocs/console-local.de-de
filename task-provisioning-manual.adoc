@@ -63,7 +63,7 @@ NOTE: Die ausgewählte Storage-VM bestimmt, welche Protokolle unter *Host (NAS)-
 .. Für den SMB/CIFS-Zugriff wählen Sie das Kontrollkästchen *Freigabe über SMB/CIFS* aus, geben anschließend einen Freigabenamen ein, legen die Benutzer oder Gruppen fest, denen Zugriff gewährt werden soll, und wählen ein Berechtigungslevel (Vollzugriff, Lesen+Schreiben, Nur Lesen oder Kein Zugriff).
 
 
-. (Optional) Weisen Sie dem Volume ein oder mehrere Labels zu, um den Geschäftskontext, z. B. Applikation oder Umgebung, zu erfassen. Die Systemdetails zeigen die Labels an, die bereits auf dem übergeordneten System vorhanden sind. Labels, die Sie in diesem Schritt anwenden, werden dem Volume hinzugefügt. Weitere Informationen unter link:task-labels-manage.html["Etiketten verwalten"].
+. (Optional) Weisen Sie dem Volume ein oder mehrere Labels zu, um den Geschäftskontext, z. B. Applikation oder Umgebung, zu erfassen. Labels, die Sie in diesem Schritt anwenden, werden dem Volume hinzugefügt. Weitere Informationen sind unter link:task-labels-manage.html["Etiketten verwalten"] zu finden.
 . Wählen Sie *Add*.
 
 

@@ -60,7 +60,7 @@ Ein Label-Schlüssel und dessen Werte werden so definiert, dass Ihr Team Storage
 
 Ihr Etikettenkatalog bleibt aktuell, wenn Sie Werte ändern oder Etiketten außer Verwendung nehmen, die Ihr Unternehmen nicht mehr verwendet.
 
-Sie können eine Bezeichnung bearbeiten oder löschen, solange sie nicht aktuell von einer Bezeichnungsregel verwendet oder einer Storage Ressource zugeordnet ist. Beim Bearbeiten einer Bezeichnung können Sie außerdem einzelne Werte für diese Bezeichnung hinzufügen oder entfernen.
+Sie können die Beschreibung eines Labels jederzeit bearbeiten oder neue Werte hinzufügen. Ein Label kann nicht gelöscht und ein einzelner Wert nicht entfernt werden, solange es von einer Labeling-Regel verwendet oder einem Storage Objekt zugeordnet ist.
 
 .Schritte
 . Die Auswahl erfolgt über *Administration > Etiketten*.
@@ -74,7 +74,7 @@ Sie können eine Bezeichnung bearbeiten oder löschen, solange sie nicht aktuell
 . Anschließend erfolgt die Bestätigung Ihrer Änderungen.
 +
 
-NOTE: Sie können keine Bezeichnung löschen, auf die durch eine Bezeichnungsregel verwiesen wird oder die derzeit einer Storage Ressource zugeordnet ist. Die Referenz muss zunächst aus der Regel oder der Ressource entfernt werden, danach kann die Bezeichnung gelöscht werden. Ein einzelner Wert kann ebenfalls nicht entfernt werden, solange eine Bezeichnungsregel ihn verwendet, und der letzte verbleibende Wert kann nicht aus einer Bezeichnung entfernt werden; löschen Sie stattdessen die Bezeichnung. Bei Schlüsselnamen wird nicht zwischen Groß- und Kleinschreibung unterschieden. Daher können Sie keine neue Bezeichnung erstellen, die sich von einer vorhandenen nur durch die Groß-/Kleinschreibung unterscheidet.
+NOTE: Sie können keine Bezeichnung löschen, auf die durch eine Bezeichnungsregel verwiesen wird oder die an ein Storage-Objekt angehängt ist. Im Dialogfeld „Bezeichnung löschen“ sind die Regeln aufgeführt, die die Bezeichnung verwenden; die Referenzen müssen zuerst von den Seiten „Regeln“ und „Inventar“ entfernt werden, danach kann die Bezeichnung gelöscht werden. Sie können auch keinen einzelnen Wert entfernen, solange er von einer Bezeichnungsregel oder einem Storage-Objekt verwendet wird, und Sie können nicht den letzten verbleibenden Wert aus einer Bezeichnung entfernen; stattdessen ist die Bezeichnung zu löschen. Bei Schlüsselnamen und Werten wird die Groß-/Kleinschreibung nicht berücksichtigt, daher können Sie keinen neuen Bezeichnungsschlüssel oder -wert erstellen, der sich von einem vorhandenen nur durch die Groß-/Kleinschreibung unterscheidet.
 
 
 
@@ -118,18 +118,21 @@ Sie können einer Regel mehrere Bedingungen hinzufügen, um ihren Geltungsbereic
 
 Ressourcen, die Ihren Bedingungen entsprechen, erhalten automatisch ein Label, sodass ein einzelnes Labeln der Ressourcen nicht erforderlich ist.
 
+.Bevor Sie beginnen
+Im Labelkatalog muss mindestens ein Label erstellt werden. Das lokale Console Deployment umfasst keine vordefinierten Labels, und *Create rule* ist erst verfügbar, wenn mindestens ein Label vorhanden ist.
+
 .Schritte
 . Die Auswahl erfolgt über *Administration > Etiketten*.
 . *Regeln* auswählen.
 . Die Option *Create rule* wird ausgewählt.
 . Folgendes eingeben:
 +
-** *Regelname*: Für die Regel ist ein eindeutiger Name einzugeben.
-** *Storage-Ressourcen*: Auswahl des Ressourcentyps, auf den sich diese Regel bezieht (System, SVM, Volume oder LUN).
-** *Auf untergeordnete Objekte anwenden*: (Optional) Das Label dieser Regel wird auch auf die Ressourcen unterhalb der übereinstimmenden Ressource angewendet. Bei einem System erstreckt sich dies auf seine SVMs, deren Volumes und die LUNs dieser Volumes (bei ONTAP) bzw. direkt auf seine LUNs (bei E-Series). Ein StorageGRID System hat keine mit Labels versehbaren untergeordneten Objekte, daher hat diese Einstellung für StorageGRID keine Auswirkung. Diese Einstellung ist für eine Regel auf einer LUN nicht verfügbar, da eine LUN immer das Ende der Hierarchie ist.
-** *Regelhäufigkeit*: Bei *Automatisch ausführen* gilt das Label jetzt für alle übereinstimmenden Ressourcen sowie künftig für alle Ressourcen, die übereinstimmen, und bei *Einmal ausführen* gilt das Label nur für Ressourcen, die zu diesem Zeitpunkt übereinstimmen. Eine *Einmal ausführen*-Regel wendet nach der Ausführung keine Labels mehr an, bis sie erneut ausgeführt wird.
-** *Bedingungen*: Eine oder mehrere Bedingungen, die für den Ressourcentyp spezifisch sind und die eine Ressource erfüllen muss, damit die Regel angewendet wird.
-** *Anzuwendendes Label*: Auszuwählen sind der Label-Schlüssel und der Label-Wert, auf die diese Regel für übereinstimmende Ressourcen angewendet wird, zum Beispiel `Site=RTP`.
+** *Regelname*: Hier wird ein Name für die Regel eingegeben.
+** *Speicherressourcen*: Unter *Speicherressourcen* erfolgt die Auswahl des Ressourcentyps, auf den diese Regel abzielt (System, SVM, Volume oder LUNs/E-Series Volumes).
+** *Auf untergeordnete Objekte anwenden*: (Optional, standardmäßig ausgewählt) Das Label dieser Regel wird auch auf die Ressourcen unterhalb der übereinstimmenden Ressource angewendet. Bei einem System wird dies auf seine SVMs, deren Volumes und die LUNs dieser Volumes (für ONTAP) bzw. direkt auf seine LUNs (für E-Series) angewendet. Ein StorageGRID System hat keine untergeordneten Objekte, die mit Labels versehen werden können, daher hat diese Einstellung für StorageGRID keine Auswirkung. Diese Einstellung ist für eine Regel für eine LUN nicht verfügbar, da eine LUN immer das Ende der Hierarchie ist.
+** *Regelhäufigkeit*: Mit *Automatisch ausführen* wird das Label nach einem 15-Minuten-Zeitplan auf vorhandene und zukünftige übereinstimmende Ressourcen angewendet, mit *Einmal ausführen* wird das Label sofort auf Ressourcen angewendet, die zu diesem Zeitpunkt übereinstimmen. Nach der Ausführung bleibt eine *Einmal ausführen*-Regel deaktiviert, bis sie erneut ausgeführt wird.
+** *Bedingung*: Eine oder mehrere für den Ressourcentyp spezifische Bedingungen, die eine Ressource erfüllen muss, damit die Regel gilt. Bei der Textübereinstimmung wird die Groß-/Kleinschreibung berücksichtigt.
+** *Bezeichnung festlegen*: Der Bezeichnungsschlüssel und -wert wird auf die übereinstimmenden Ressourcen angewendet, für die diese Regel gilt, beispielsweise `Site=RTP`. Mit *Bezeichnung hinzufügen* lässt sich mehr als eine Bezeichnung anwenden.
 ** *Ausnahmen*: (Optional) Bestimmte Ressourcen werden mit denselben Bedingungen von der Regel ausgeschlossen, auch wenn sie den Bedingungen entsprechen.
 
 
@@ -147,17 +150,16 @@ Damit die Bezeichnungen, die eine Regel anwendet, auch bei Änderungen Ihrer Umg
 .Schritte
 . Die Auswahl erfolgt über *Administration > Etiketten*.
 . *Regeln* auswählen.
-. Für die zu aktualisierende Regel erfolgt die Auswahl des Aktionsmenüs image:icon-action.png["Ein Symbol, das aus drei nebeneinanderliegenden Punkten besteht"] und anschließend einer der folgenden Optionen:
+. Für die Regel, die Sie aktualisieren möchten, kommt eine der folgenden Vorgehensweisen infrage:
 +
-** *Bearbeiten* oder *Löschen*.
-** *Aktivieren* oder *Deaktivieren*: Durch das Deaktivieren einer Regel vom Typ *Automatisch ausführen* wird verhindert, dass neue Labels angewendet werden, bereits zugewiesene Labels bleiben jedoch unverändert.
-** *Erneut ausführen*: Verfügbar für *Einmal ausführen*-Regeln. Wendet die Regel erneut auf Ressourcen an, die aktuell ihren Bedingungen entsprechen.
+** Das Aktivieren oder Deaktivieren einer *Automatisch ausführen*-Regel erfolgt über den Schalter *Aktiv* in der Zeile der Regel und anschließend über *Aktivieren* oder *Deaktivieren* im Bestätigungsdialog. Das Deaktivieren einer Regel verhindert die Anwendung neuer Labels; bereits zugewiesene Labels bleiben jedoch unverändert.
+** Zum Bearbeiten, Löschen oder erneuten Ausführen einer Regel dient das Aktionsmenü image:icon-action.png["Ein Symbol, das aus drei nebeneinanderliegenden Punkten besteht"], anschließend stehen *Bearbeiten*, *Löschen* oder *Erneut ausführen* zur Auswahl (verfügbar für *Einmal ausführen*-Regeln, um die Regel erneut auf Ressourcen anzuwenden, die derzeit den Bedingungen entsprechen).
 
 
 . Anschließend erfolgt die Bestätigung Ihrer Änderungen.
 +
 
-NOTE: Sie können den Ressourcentyp oder die Einstellung „Auf untergeordnete Objekte anwenden“ einer Regel nach deren Erstellung nicht mehr ändern. Zum Ändern dieser Einstellungen muss die Regel gelöscht und mit den gewünschten Einstellungen neu erstellt werden. Beim Löschen einer Regel werden die von dieser Regel angewendeten Label entfernt, einschließlich der Label, die sie auf untergeordnete Objekte angewendet hat. Beim Bearbeiten des Namens, der Bedingungen, der Ausnahmen oder des Labels einer Regel wird die Regel erneut ausgeführt: Ressourcen, die nicht mehr übereinstimmen, verlieren das Label dieser Regel, und neue Übereinstimmungen erhalten es. Label, die von anderen Regeln angewendet oder manuell hinzugefügt wurden, bleiben davon unberührt.
+NOTE: Sie können den Ressourcentyp einer Regel oder die Einstellung *Auf untergeordnete Objekte anwenden* nach der Erstellung nicht mehr ändern. Zum Ändern einer dieser beiden Einstellungen muss die Regel gelöscht und mit den gewünschten Einstellungen neu erstellt werden. Beim Löschen einer Regel werden die von dieser Regel angewendeten Labels entfernt, einschließlich aller Labels, die sie auf untergeordnete Objekte angewendet hat. Beim Bearbeiten einer aktivierten Regel *Automatisch ausführen* werden die Änderungen bei der nächsten geplanten Ausführung wirksam (bis zu 15 Minuten): Ressourcen, die nicht mehr übereinstimmen, verlieren das Label dieser Regel, und neue Übereinstimmungen erhalten es. Beim Bearbeiten einer Regel *Einmal ausführen* ändern sich vorhandene Labels erst, wenn die Regel erneut ausgeführt wird. Von anderen Regeln angewendete oder manuell angewendete Labels sind davon nicht betroffen.
 
 
 
@@ -186,11 +188,12 @@ Die CSV-Datei enthält die in der Tabelle angezeigten Zeilen und Spalten.
 
 Die Labels einer Ressource lassen sich direkt in Ihrer Inventaransicht hinzufügen, aktualisieren oder entfernen, damit sie aktuell bleiben.
 
-Sie können Labels direkt in *Inventory* hinzufügen, aktualisieren oder entfernen, ohne die Seite zu verlassen. Dies funktioniert unabhängig davon, ob eine Ressource bereits Labels hat, vor der Einführung von Labels erfasst wurde oder noch keine Labels besitzt. Sie können nur manuell angewendete Labels hinzufügen, aktualisieren oder entfernen. Ein Label, das durch eine Labeling-Regel angewendet wurde, ist sichtbar, aber gesperrt und kann nur durch Bearbeiten oder Löschen dieser Regel entfernt werden. Wenn Sie nicht über die Rolle Label admin oder Label user verfügen, die Ressource aber öffnen können, können Sie dennoch ihre Label-Spalte sehen, den Label-Filter verwenden und ihre Label-Chips lesen, sie jedoch nicht hinzufügen, aktualisieren oder entfernen.
+Sie können Labels direkt in *Inventory* hinzufügen, aktualisieren oder entfernen. Dies funktioniert unabhängig davon, ob eine Ressource bereits Labels hat, erfasst wurde, bevor es Labels gab, oder noch keine Labels hat. Sie können nur manuell angewendete Labels hinzufügen, aktualisieren oder entfernen. Ein Label, das durch eine Labeling-Regel angewendet wurde, ist sichtbar, aber gesperrt und kann nur entfernt werden, indem diese Regel bearbeitet oder gelöscht wird. Wenn Sie nicht über die Rolle Label admin oder Label user verfügen, die Ressource aber öffnen können, können Sie ihre Labels dennoch in der Spalte *Labels* sehen und nach Label-Schlüssel oder -Wert suchen, aber Sie können sie nicht hinzufügen, aktualisieren oder entfernen.
 
 .Schritte
 . Die Auswahl erfolgt unter *Storage > Fleets*.
-. *Inventar* auswählen.
-. Auszuwählen sind das System, die SVM, das Volume oder die LUN, das bzw. die gekennzeichnet werden soll.
-. Für diese Ressource können die Labels ausgewählt sowie bei Bedarf Label-Schlüssel und -Werte hinzugefügt, aktualisiert oder entfernt werden.
+. Unter *Inventory* lässt sich die Registerkarte *Systems*, *SVMs*, *Volumes* oder *LUNs or E-Series volumes* öffnen.
+. In der Spalte *Labels* der Ressource stehen *Add* oder *Manage* zur Auswahl.
+. Unter *Labels* erfolgt die Auswahl von *Add label*, um einen *Key name* und eine oder mehrere *Value*-Optionen auszuwählen oder vorhandene manuelle Labels zu aktualisieren oder zu entfernen.
+. *Speichern* auswählen.
 

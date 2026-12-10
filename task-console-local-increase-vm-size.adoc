@@ -14,31 +14,35 @@ summary: Die CPU und der Arbeitsspeicher der VM des lokalen NetApp Console Deplo
 
 
 [role="lead"]
-Durch eine Erhöhung der VM-Größe kann das lokale Deployment der NetApp Console mit dem Wachstum Ihrer Umgebung mehr Storage-Systeme managen.
+Durch Erhöhen der VM-Größe kann das lokale Deployment von NetApp Console mit dem Wachstum Ihrer Umgebung mehr ONTAP Cluster, StorageGRID Grids und E-Series Arrays managen.
 
-Eine Deployment-Größe, die in manchen Warnungen als Ressourcenprofil bezeichnet wird, legt die CPU und den Arbeitsspeicher fest, die von der lokalen Console Deployment verwendet werden, sowie die ungefähre Anzahl der Storage-Systeme, die sie managt.
+Eine Deployment-Größe, die in einigen Warnmeldungen als Ressourcenprofil bezeichnet wird, legt die CPU und den Arbeitsspeicher fest, die das lokale Console Deployment verwendet, sowie die ungefähre Anzahl der ONTAP Cluster, StorageGRID Grids und E-Series Arrays, die es managt.
 
 
 
 [[choose-a-deployment-size]]
 == Auswahl einer Deployment Größe
 
-Die Größe richtet sich nach der Anzahl der ONTAP, StorageGRID und E-Series Systeme, die Sie managen möchten. Die VM muss mindestens über die vCPUs und den Arbeitsspeicher der gewählten Größe verfügen.
+Die Größe richtet sich danach, wie viele ONTAP Cluster, StorageGRID Grids und E-Series Arrays Sie managen möchten.
 
-[cols="1,1,1,2"]
+Jede Deployment Größe wurde mit ONTAP Clustern qualifiziert, die zwei Knoten haben, und mit E-Series Arrays, die zwei Controller haben. StorageGRID Grids wurden für Small mit 5 Knoten pro Grid und für Medium mit 18 Knoten pro Grid qualifiziert. Als Richtwert sollten etwa doppelt so viele Knoten wie Systeme eingeplant werden.
+
+[cols="1,1,1,1,2"]
 |===
-| Deployment-Größe | Reservierte vCPUs | Reservierter Speicher | Systeme, die Sie managen können 
+| Deployment-Größe | Reservierte vCPUs | Reservierter Speicher | Speicherplatz | ONTAP Cluster, StorageGRID Grids und E-Series Arrays kombiniert 
 
 
-| Klein | 12 | 48 GB | Bis zu etwa 10 Systeme 
+| Klein | 12 | 48 GB | 900 GB | Bis zu etwa 10 
 
 
-| Mittel | 16 | 64 GB | Etwa 10 bis 40 Systeme 
+| Mittel | 16 | 64 GB | 900 GB | Etwa 10 bis 40 
 
 
-| Groß (Vorschau) | 24 | 80 GB | Etwa 40 bis 80 Systeme 
+| Groß (Vorschau) | 32 | 96 GB | 900 GB | Etwa 40 bis 80 
 |===
-Die tatsächliche Kapazität hängt von der Systemgröße und der Auslastung ab. Hinweise zur Dimensionierung erhalten Sie von Ihrem NetApp Kundenbetreuer.
+Eine Änderung der Deployment Größe ändert die Festplattengröße nicht.
+
+Die tatsächliche Kapazität hängt von der Größe Ihrer Cluster und Ihrer Arbeitslast ab. Ihr NetApp Kundenbetreuer kann Hinweise zur Dimensionierung geben.
 
 
 NOTE: Large wird als Technologievorschau bereitgestellt. Mit diesem Vorschauangebot behält sich NetApp das Recht vor, Angebotsdetails, Inhalte und den Zeitplan vor der allgemeinen Verfügbarkeit zu ändern.
